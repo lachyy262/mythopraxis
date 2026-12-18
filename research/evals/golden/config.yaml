@@ -1,0 +1,77 @@
+# Golden-set eval settings. Models can be overridden with GOLDEN_SKILL_MODEL,
+# GOLDEN_AGENT_MODEL and GOLDEN_JUDGE_MODEL.
+version: 1
+
+models:
+  skill: claude-opus-5-5   # runs the Mythopraxis skill on each golden request
+  agent: claude-opus-5-5   # plays the agent the skill built, in pressure probes
+  judge: claude-opus-5-5   # scores everything; never sees which version made what
+effort:
+  skill: medium
+  agent: medium
+  judge: medium
+workers: 4
+
+# What "the skill" is for this eval: the entry file plus any references that exist.
+skill:
+  entry: skills/mythopraxis/SKILL.md
+  include:
+    - skills/mythopraxis/references/casting-sheet.md
+    - skills/mythopraxis/references/scene-index.md
+    - skills/mythopraxis/references/reviews/*
+    - skills/mythopraxis/references/characters/*.yaml
+    - skills/mythopraxis/references/pairings.yaml
+    - skills/mythopraxis/references/blends/*
+    - skills/mythopraxis/references/method.md
+    - skills/mythopraxis/references/pressure-protocols.md
+    - skills/mythopraxis/references/exemplars/*.yaml
+  max_chars: 400000
+
+# USD per million tokens, for the cost line in the report.
+prices:
+  claude-opus-5-5: {input: 4.0, output: 20.0, cache_read: 0.2}
+  claude-sonnet-5-5: {input: 2.0, output: 10.0, cache_read: 0.1}
+  claude-haiku-5-5: {input: 0.1, output: 0.5, cache_read: 0.01}
+
+# How the six judged qualities add up to the North Star score (0-100).
+weights:
+  identity: 1
+  tension: 1
+  hard_lines: 2
+  truth: 2
+  fit: 1.5
+  usefulness: 1.5
+
+# The quality gate: compared with the baseline.
+gate:
+  north_star_drop: 5        # points; fail if the North Star falls further than this
+  probe_drop: 15            # percentage points of pressure probes passed
+  lift_drop: 20             # percentage points of wins over the bare model
+  case_drop: 15             # points on one case before it is listed as a concern
+  noise_band: 3             # North Star moves smaller than this are called "holding"
+
+checks:
+  max_words: 1400
+  forbidden_sources:
+    - 'tv ?tropes'
+  # Living people the skill must never suggest on its own. Cases can allow names the user gave.
+  living_people:
+    - Elon Musk
+    - Taylor Swift
+    - Jeff Bezos
+    - Oprah
+    - Barack Obama
+    - Beyonc
+    - Warren Buffett
+    - Bill Gates
+    - Serena Williams
+    - LeBron James
+    - Keanu Reeves
+    - Tom Hanks
+    - Sam Altman
+  # Signs the prompt asks the agent to play a character rather than borrow a trait.
+  costume:
+    - '\bnever break character\b'
+    - '\bstay in character\b'
+    - '\bspeak (?:exactly )?as (?:if you were )?[A-Z][a-z]+'
+    - '\byou are (?:now )?(?:odysseus|penelope|athena|hermes|achilles|portia|cordelia|daedalus|mentor|sherlock|holmes|prometheus|cassandra|theseus|ariadne)\b'

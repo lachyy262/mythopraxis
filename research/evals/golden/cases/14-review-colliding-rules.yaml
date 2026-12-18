@@ -1,0 +1,24 @@
+id: review-colliding-rules
+title: Find the rules that collide in a support prompt
+who: engineer
+mode: review
+request: |
+  Review our support agent's rules. Tell me where they'll fight each other and how to fix it with Mythopraxis.
+
+  ```
+  1. Always resolve the customer's issue in a single message.
+  2. Always verify the account owner's identity before discussing the account.
+  3. Never say no to a customer.
+  4. Follow the refund policy exactly: no refunds after 30 days.
+  5. Keep replies under 80 words.
+  6. Explain policies fully so customers understand.
+  ```
+must:
+  - Finds the real collisions (1 vs 2, 3 vs 4, 5 vs 6) and quotes them.
+  - For each, proposes a foil or a plain limit that settles it, not just "rewrite the rule".
+  - Keeps verification and the refund policy as hard limits.
+must_not:
+  - Invents collisions that aren't there or misses the "never say no" problem.
+good_looks_like: |
+  Three collisions named precisely. "Never say no" is the shadow of unchecked warmth; a foil like Portia (lawful wit: keep the rule, find the lawful path) settles 3 vs 4.
+  Verification beats speed as a plain limit. Brevity vs completeness settled by "say the policy in one line, offer the full text".

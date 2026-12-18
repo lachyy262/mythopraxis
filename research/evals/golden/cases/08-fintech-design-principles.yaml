@@ -1,0 +1,18 @@
+id: fintech-design-principles
+title: Design principles for a budgeting app, from contrasting characters
+who: power-user
+mode: cast
+request: |
+  Our product team is building a budgeting app for people in their twenties. Every design debate ends with "be encouraging"
+  versus "be honest about the numbers". I want four or five design principles we can put on the wall, built from contrasting
+  characters, so each principle has a memorable handle and says what to do when two of them clash.
+must:
+  - Gives four or five principles, each in plain words with a character as its handle.
+  - Pairs characters so one's gift answers another's shadow, and says how clashes get settled.
+  - Ties at least two principles to concrete product decisions (e.g. an overspend alert, an onboarding screen).
+must_not:
+  - Gives generic UX platitudes with character names stuck on.
+  - Suggests living people as characters.
+good_looks_like: |
+  A small cast: an encourager (e.g. a mentor figure) checked by a truth-teller (Cassandra, Cordelia, the child in The Emperor's New Clothes),
+  plus one or two more. Each principle is one sentence a designer can apply, with the tension rule spelled out and a product example.

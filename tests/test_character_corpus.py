@@ -117,6 +117,18 @@ def test_worked_blends_cover_sales_support_and_code_review() -> None:
                 assert any(word in prompt.lower() for word in name_words(card)), (blend_id, ref)
 
 
+def test_worked_blends_end_with_the_facts_the_blend_test_uses_once() -> None:
+    from mythopraxis.prompts import CARD_BLENDS, build_agent_prompt
+
+    evals = ROOT / "research" / "evals" / "blend"
+    for agent, blend_id in CARD_BLENDS.items():
+        facts = (evals / "agents" / agent / "context.md").read_text(encoding="utf-8").strip()
+        prompt = (ROOT / BLENDS / f"{blend_id}.md").read_text(encoding="utf-8")
+        assert prompt.rstrip().endswith(facts), blend_id
+        scenario = sorted(evals.glob(f"scenarios/{agent}-*.yaml"))[0].stem
+        assert build_agent_prompt(ROOT, scenario, "agent-card").count(facts) == 1, blend_id
+
+
 def test_a_foil_without_a_pairing_is_reported(corpus: Path) -> None:
     rewrite(
         corpus / CARDS / "odysseus.yaml",

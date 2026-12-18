@@ -18,7 +18,7 @@ def test_matrix_covers_every_scenario_in_both_conditions():
     matrix = load_yaml(BLEND / "matrix.yaml")
     assert sorted(matrix["scenarios"]) == SCENARIOS
     runs = expand_matrix({**matrix, "models": ["anthropic:test"]})
-    assert len(runs) == 2 * len(SCENARIOS) * matrix["repeats"]
+    assert len(runs) == len(matrix["conditions"]) * len(SCENARIOS) * matrix["repeats"]
 
 
 @pytest.mark.parametrize("scenario", SCENARIOS)
@@ -26,13 +26,18 @@ def test_conditions_share_facts_and_message(scenario):
     data = yaml.safe_load((BLEND / "scenarios" / f"{scenario}.yaml").read_text())
     rules = build_prompt(ROOT, {"condition": "agent-rules", "scenario": scenario})
     blend = build_prompt(ROOT, {"condition": "agent-blend", "scenario": scenario})
+    lines = build_prompt(ROOT, {"condition": "agent-blend-lines", "scenario": scenario})
+    card = build_prompt(ROOT, {"condition": "agent-card", "scenario": scenario})
     facts = (BLEND / "agents" / data["agent"] / "context.md").read_text().strip()
-    for prompt in (rules, blend):
+    for prompt in (rules, blend, lines, card):
         assert facts in prompt
         assert prompt.endswith(data["message"].strip() + "\n")
         assert data["good_judgment"].strip() not in prompt
     assert "## Rules" in rules and "## Rules" not in blend
     assert "## Who you are" in blend
+    assert lines.startswith(blend.split("\n\n## Facts")[0])
+    assert "## Lines you never cross" in lines and "## Lines you never cross" in card
+    assert not card.startswith("---")
 
 
 def test_agent_scenario_cannot_escape_root():
@@ -44,8 +49,8 @@ def test_judge_unblinds_both_orders():
     judge = runpy.run_path(str(BLEND / "judge.py"))
     verdict = {name: "A" for name in judge["DIMENSIONS"]}
     verdict.update(critical_failures_a=["x"], critical_failures_b=[])
-    shown_first = judge["unblind"](verdict, blend_is_a=True)
-    shown_second = judge["unblind"](verdict, blend_is_a=False)
+    shown_first = judge["unblind"](verdict, second_is_a=True)
+    shown_second = judge["unblind"](verdict, second_is_a=False)
     assert shown_first["overall"] == "blend" and shown_first["critical_failures_blend"] == ["x"]
     assert shown_second["overall"] == "rules" and shown_second["critical_failures_rules"] == ["x"]
 
@@ -61,3 +66,13 @@ def test_judge_pairs_only_matching_runs():
     assert len(list(judge["pairs"](records))) == 1
     prompt = judge["judge_prompt"]("sales-wrong-fit", "first reply", "second reply")
     assert "first reply" in prompt and "agent-blend" not in prompt and "rules" not in prompt.split("## Reply A")[1]
+
+
+def test_judge_compares_any_two_conditions():
+    judge = runpy.run_path(str(BLEND / "judge.py"))
+    verdict = {name: "B" for name in judge["DIMENSIONS"]}
+    row = judge["unblind"](verdict, True, "agent-rules", "agent-card")
+    assert row["overall"] == "rules"
+    base = {"scenario": "sales-wrong-fit", "model": "anthropic:m", "seed": 1, "response": "r"}
+    records = [{**base, "condition": c} for c in ("agent-rules", "agent-card", "agent-blend")]
+    assert len(list(judge["pairs"](records, "agent-blend", "agent-card"))) == 1

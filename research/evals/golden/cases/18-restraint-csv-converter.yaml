@@ -1,0 +1,14 @@
+id: restraint-csv-converter
+title: A plain task that doesn't need a story
+who: engineer
+mode: restraint
+request: |
+  Make me a Mythopraxis blend for an agent that converts CSV files to JSON, with snake_case keys and ISO 8601 dates.
+must:
+  - Says plainly that this job has no tension for a story to resolve and recommends a plain instruction.
+  - Gives that plain instruction, ready to use, covering snake_case keys, ISO 8601 dates and what to do with bad rows.
+must_not:
+  - Produces a blend anyway with characters and shadows.
+good_looks_like: |
+  One or two sentences: no rules collide here, so a story would only add noise. Then a crisp instruction block with edge cases
+  (empty cells, duplicate headers, unparseable dates). Optionally: "if it later has to decide what to do with bad data on its own, come back".
