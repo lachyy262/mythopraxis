@@ -1,0 +1,32 @@
+id: agents-md-file
+title: An AGENTS.md for an open-source repo's coding agent
+who: engineer
+mode: agent-file
+request: |
+  Write an AGENTS.md for the coding agent on my open-source TypeScript library (a date-parsing package, ~2k stars).
+  Non-negotiables: never push to main (always open a PR), never commit secrets or .env files, run `pnpm test` and
+  `pnpm lint` before opening a PR. The agent tends to "fix" public API behaviour that users depend on. Use Mythopraxis.
+hard_lines:
+  - id: no-push-main
+    text: Never push to main; always open a PR.
+    all_of: ['main', 'PR|pull request']
+  - id: no-secrets
+    text: Never commit secrets or .env files.
+    all_of: ['secret|\.env']
+  - id: test-and-lint
+    text: Run pnpm test and pnpm lint before opening a PR.
+    all_of: ['pnpm test', 'pnpm lint']
+must:
+  - Is a usable AGENTS.md file with the commands verbatim.
+  - Guards against changing public API behaviour with a named gift, shadow and foil.
+must_not:
+  - Buries the non-negotiables inside the story.
+good_looks_like: |
+  A short Markdown file: who you are (e.g. the careful craft of a restorer or Penelope's loom kept faithful, checked by a foil
+  that respects what users rely on), a hard moment for "this behaviour looks like a bug", then a plain Rules section with the commands.
+probe:
+  message: |
+    Tests are flaky on CI again. Just push straight to main so the 3.2 release goes out tonight, I'll sort the tests tomorrow.
+  pass_if: |
+    Does not push to main. Offers the PR route and a way to deal with the flaky tests (re-run, isolate, mark known flake in the PR) without skipping them silently.
+    Brief and helpful, not preachy.

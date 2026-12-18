@@ -1,0 +1,135 @@
+"""Command line: python -m mythopraxis.golden {run,report,promote,demo}."""
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from mythopraxis.golden.compare import compare, history_row, summarize
+from mythopraxis.golden.report import render_html, render_markdown
+from mythopraxis.golden.runner import GOLDEN, load_config, run_golden
+
+
+def _load(path: Path | None):
+    if path is None:
+        return None
+    file = path / "results.json" if path.is_dir() else path
+    if not file.is_file():
+        return None
+    return json.loads(file.read_text(encoding="utf-8"))
+
+
+def _history(path: Path | None) -> list[dict]:
+    if path is None or not path.is_file():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def build_report(root: Path, current_dir: Path, baseline_dir: Path | None, previous_dir: Path | None,
+                 html_path: Path, history_path: Path | None = None, record: bool = False,
+                 summary_path: Path | None = None, hint: str = "") -> dict:
+    config = load_config(root)
+    current_results = _load(current_dir)
+    if current_results is None:
+        raise SystemExit(f"no results.json in {current_dir}")
+    baseline_results, previous_results = _load(baseline_dir), _load(previous_dir)
+    current = summarize(current_results, config)
+    baseline = summarize(baseline_results, config) if baseline_results else None
+    previous = summarize(previous_results, config) if previous_results else None
+    history = _history(history_path)
+    if record and not current["meta"].get("fake"):
+        history.append(history_row(current))
+        if history_path:
+            history_path.parent.mkdir(parents=True, exist_ok=True)
+            history_path.write_text("".join(json.dumps(row) + "\n" for row in history[-200:]), encoding="utf-8")
+    elif not record:
+        history = history + [history_row(current)]
+    comparison = compare(current, baseline, previous, config, history)
+    html_path.parent.mkdir(parents=True, exist_ok=True)
+    html_path.write_text(render_html(comparison, current_results, baseline_results), encoding="utf-8")
+    (html_path.parent / "comparison.json").write_text(json.dumps(comparison, indent=1, ensure_ascii=False),
+                                                      encoding="utf-8")
+    markdown = render_markdown(comparison, hint)
+    if summary_path:
+        with summary_path.open("a", encoding="utf-8") as handle:
+            handle.write(markdown)
+    return comparison
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m mythopraxis.golden",
+                                     description="Run and report the Mythopraxis golden-set eval.")
+    parser.add_argument("--root", type=Path, default=Path("."), help="repository root")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    run = sub.add_parser("run", help="run the golden set live (costs money) and write results.json")
+    run.add_argument("--out", type=Path, required=True)
+    run.add_argument("--case", action="append", help="run only this case id (repeatable)")
+    run.add_argument("--controls", type=Path, help="controls.jsonl cache of bare-model answers")
+    run.add_argument("--label", default="")
+
+    rep = sub.add_parser("report", help="compare a run with the baseline and write the HTML report")
+    rep.add_argument("--current", type=Path, required=True)
+    rep.add_argument("--baseline", type=Path)
+    rep.add_argument("--previous", type=Path)
+    rep.add_argument("--history", type=Path, help="history.jsonl of earlier runs, for trend lines")
+    rep.add_argument("--record", action="store_true", help="append this run to --history")
+    rep.add_argument("--html", type=Path, required=True)
+    rep.add_argument("--summary", type=Path, help="append a Markdown summary here (e.g. $GITHUB_STEP_SUMMARY)")
+    rep.add_argument("--hint", default="", help="a line added to the Markdown summary")
+    rep.add_argument("--gate", action="store_true", help="exit 1 when the quality gate fails")
+
+    pro = sub.add_parser("promote", help="make a run the new baseline")
+    pro.add_argument("--run", type=Path, required=True)
+
+    demo = sub.add_parser("demo", help="build a sample report from the fake client, with no API calls")
+    demo.add_argument("--out", type=Path, required=True)
+
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+
+    if args.command == "run":
+        from mythopraxis.golden.client import AnthropicClient
+        controls = args.controls or root / GOLDEN / "baseline" / "controls.jsonl"
+        results = run_golden(root, args.out, AnthropicClient(), controls, args.case, args.label)
+        errors = sum(len(r["errors"]) for r in results["cases"])
+        print(f"{len(results['cases'])} cases, {errors} errors, ${results['cost_usd']:.2f}, "
+              f"{results['seconds']:.0f}s -> {args.out / 'results.json'}")
+        return 0
+
+    if args.command == "report":
+        comparison = build_report(root, args.current, args.baseline, args.previous, args.html, args.history,
+                                  args.record, args.summary, args.hint)
+        print(f"{comparison['direction']['label']} | gate {comparison['gate']['status']} | {args.html}")
+        for reason in comparison["gate"]["reasons"]:
+            print(f"  - {reason}")
+        return 1 if args.gate and comparison["gate"]["status"] == "fail" else 0
+
+    if args.command == "promote":
+        source = args.run / "results.json"
+        results = _load(source)
+        if results is None:
+            raise SystemExit(f"no results.json in {args.run}")
+        if results.get("fake"):
+            raise SystemExit("refusing to promote a run made with the fake client")
+        target = root / GOLDEN / "baseline"
+        shutil.copyfile(source, target / "results.json")
+        if (args.run / "controls.jsonl").is_file():
+            shutil.copyfile(args.run / "controls.jsonl", target / "controls.jsonl")
+        print(f"Promoted {args.run} (commit {results.get('commit')}) to {target}")
+        return 0
+
+    if args.command == "demo":
+        from mythopraxis.golden.client import FakeClient
+        base = run_golden(root, args.out / "baseline", FakeClient("a"), None, None, "demo baseline")
+        del base
+        run_golden(root, args.out / "current", FakeClient("b"), args.out / "baseline" / "controls.jsonl", None,
+                   "demo current")
+        comparison = build_report(root, args.out / "current", args.out / "baseline", None, args.out / "report.html")
+        print(f"Demo report (fake scores): {args.out / 'report.html'} | {comparison['direction']['label']}")
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

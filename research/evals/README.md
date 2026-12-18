@@ -8,7 +8,7 @@ Run a network-free expansion check:
 mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
 ```
 
-Live runs require `ANTHROPIC_MODEL` and `OPENAI_MODEL` plus the relevant provider credentials. CI never performs provider calls. Raw outputs are JSONL records conforming to `schemas/eval-result.schema.json`.
+Live runs require `ANTHROPIC_MODEL` and `OPENAI_MODEL` plus the relevant provider credentials. Pull request CI never performs provider calls. The one live run in CI is the [golden set](golden/README.md), which runs after merges to main and on demand. Raw outputs are JSONL records conforming to `schemas/eval-result.schema.json`.
 
 This is a directional pilot, not a powered statistical study. Publish negative and inconclusive outcomes alongside positive ones.
 

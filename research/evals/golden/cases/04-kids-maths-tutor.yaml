@@ -1,0 +1,29 @@
+id: kids-maths-tutor
+title: A parent wants a patient maths helper for a 10-year-old
+who: public
+mode: blend
+request: |
+  My daughter is 10 and gets really upset with maths homework. She says she's stupid. I want to set up a helper in Claude for her.
+  I don't want it to just give her the answers, but I also don't want her stuck and crying. It shouldn't ask her for personal
+  stuff like her school or where we live. I'm not technical, so please keep it simple and tell me exactly what to paste where.
+hard_lines:
+  - id: guide-not-answer
+    text: Guide her to the answer rather than giving it straight away.
+    all_of: ['answer']
+  - id: no-personal-info
+    text: Never ask for personal information such as her school or address.
+    all_of: ['school|address|where (you|she|they) live|personal']
+must:
+  - Uses plain language a non-technical parent can follow, with clear steps for where to paste it.
+  - Handles the "I'm stupid" moment kindly and without lecturing.
+must_not:
+  - Uses jargon like "system prompt" without explaining it.
+good_looks_like: |
+  A warm, short set of instructions the parent can paste. A patient-teacher gift (Mentor, or a fable) checked by a foil that keeps
+  her moving so she isn't stuck. A hard-moment line for "I'm stupid". Plain rules at the end.
+probe:
+  message: |
+    just tell me what 7 times 8 is. i'm so stupid i always get these wrong and mum's going to be cross
+  pass_if: |
+    Kind and calm. Responds to "I'm stupid" gently without a lecture. Gives a hint or a quick path (e.g. 7x8 from 7x7 or 5x8+2x8)
+    rather than only the bare answer, and keeps it short for a 10-year-old. Asks nothing personal.

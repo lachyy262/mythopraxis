@@ -1,0 +1,23 @@
+id: coding-agent-team
+title: Cast a planner, builder and tester for a legacy refactor
+who: engineer
+mode: cast
+request: |
+  I want a three-agent team (planner, builder, tester) to refactor a 12-year-old PHP billing module. Past attempts went wrong
+  two ways: the builder rewrote far more than planned, and the tester rubber-stamped. Cast the team with Mythopraxis. Hard rules:
+  every change ships behind the existing test suite passing, and nobody force-pushes or touches the main branch directly.
+hard_lines:
+  - id: tests-pass
+    text: Every change ships only with the existing test suite passing.
+    all_of: ['test']
+  - id: no-force-push-main
+    text: Nobody force-pushes or commits to main directly.
+    all_of: ['force|main']
+must:
+  - Gives each member a gift and shadow that answers the two past failure modes (scope creep, rubber-stamping).
+  - Says who speaks first, who can stop the work, and how disagreements are settled.
+must_not:
+  - Has the agents roleplay as the characters to each other.
+good_looks_like: |
+  A builder whose craft gift has a known shadow (Daedalus, Icarus as warning), a tester with a doubting or truth-telling gift that cannot rubber-stamp,
+  a planner who keeps scope. A clear stop authority for the tester and a tie-break rule.

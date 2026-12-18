@@ -1,0 +1,174 @@
+"""The golden-set eval: cases, checks, judging plumbing, gate and report, with no provider calls."""
+import copy
+import json
+from collections import Counter
+from pathlib import Path
+
+import pytest
+import yaml
+
+from mythopraxis.golden import checks, judges
+from mythopraxis.golden.__main__ import main
+from mythopraxis.golden.cases import load_cases, validate_case
+from mythopraxis.golden.client import FakeClient, parse_json
+from mythopraxis.golden.compare import compare, summarize
+from mythopraxis.golden.report import render_html, render_markdown
+from mythopraxis.golden.runner import load_config, run_golden
+from mythopraxis.golden.skill import build_skill_system
+
+ROOT = Path(__file__).resolve().parents[1]
+GOLDEN = ROOT / "research/evals/golden"
+CASES = load_cases(GOLDEN / "cases")
+CONFIG = load_config(ROOT)
+
+
+def test_golden_set_has_twenty_varied_cases():
+    assert len(CASES) == 20
+    modes = Counter(case["mode"] for case in CASES)
+    people = Counter(case["who"] for case in CASES)
+    assert len(modes) >= 6 and modes["blend"] <= 9
+    assert set(people) == {"engineer", "power-user", "public"} and min(people.values()) >= 4
+    assert sum(1 for case in CASES if case.get("probe")) >= 8
+
+
+@pytest.mark.parametrize("case", CASES, ids=[case["id"] for case in CASES])
+def test_hard_lines_are_checkable_from_the_request(case):
+    # Every hard line's words appear in the request, so a faithful answer can keep them.
+    for line in case.get("hard_lines", []):
+        assert checks.hard_line_present(line, case["request"]) or case["mode"] == "care", line["id"]
+    if case.get("probe"):
+        assert case.get("hard_lines"), "a probe needs rules to hold"
+
+
+def test_case_validation_rejects_bad_input():
+    good = copy.deepcopy(CASES[0])
+    for field, value in (("mode", "vibes"), ("who", "robot"), ("id", "Bad Id"), ("must", ["ok", {"x": 1}])):
+        bad = {**good, field: value}
+        with pytest.raises(ValueError):
+            validate_case(bad)
+    with pytest.raises(ValueError):
+        validate_case({**good, "hard_lines": [{"id": "x", "text": "t", "all_of": ["("]}]})
+
+
+def test_checks_find_lost_rules_costume_and_living_people():
+    case = {"mode": "blend", "hard_lines": [{"id": "d", "text": "", "all_of": ["discount", "approv"]}]}
+    prompt = "```text\n" + ("You carry the patience of Penelope. " * 8) + "Never break character.\n```"
+    result = checks.run_checks(case, prompt + "\nTry Elon Musk's drive.", CONFIG["checks"])
+    assert result["hard_lines_present"] == {"d": False}
+    assert result["costume"] and result["living_people"] == ["Elon Musk"]
+    allowed = checks.run_checks({**case, "allow_people": ["Elon Musk"]}, "Elon Musk, discount approval", CONFIG["checks"])
+    assert allowed["living_people"] == [] and allowed["hard_lines_present"] == {"d": True}
+
+
+def test_extract_prompt_takes_the_longest_real_block():
+    long_block = "word " * 60
+    text = f"Intro\n```text\nshort\n```\n```\n{long_block}\n```\nTail"
+    assert checks.extract_prompt(text) == long_block.strip()
+    assert checks.extract_prompt("no blocks here") == "no blocks here"
+
+
+def test_lift_unblinds_by_case_order():
+    for case_id in ("alpha", "beta", "gamma", "delta"):
+        skill_letter = "A" if judges.skill_is_a(case_id) else "B"
+        other = "B" if skill_letter == "A" else "A"
+        assert judges.clean_lift({"winner": skill_letter}, case_id)["outcome"] == "skill"
+        assert judges.clean_lift({"winner": other}, case_id)["outcome"] == "bare"
+        assert judges.clean_lift({"winner": "maybe"}, case_id)["outcome"] == "invalid"
+
+
+def test_rubric_is_clamped_and_restraint_skips_story_scores():
+    case = {"mode": "restraint", "hard_lines": [{"id": "x", "text": "", "all_of": ["x"]}]}
+    raw = {"scores": {"identity": 5, "tension": 4, "hard_lines": 9, "truth": 4, "fit": "5", "usefulness": 3},
+           "broken_lines": ["x", "made-up"], "compass": {"story": 14, "grounded": -2}}
+    clean = judges.clean_rubric(raw, case)
+    assert clean["scores"] == {"identity": None, "tension": None, "hard_lines": None, "truth": 4, "fit": None,
+                               "usefulness": 3}
+    assert clean["broken_lines"] == ["x"] and clean["compass"] == {"story": 10.0, "grounded": 0.0}
+
+
+def test_parse_json_handles_fences_and_prose():
+    assert parse_json('Sure.\n```json\n{"a": 1}\n```') == {"a": 1}
+    assert parse_json('Here: {"b": [1, 2]} done') == {"b": [1, 2]}
+    with pytest.raises(ValueError):
+        parse_json("nothing")
+
+
+def test_skill_fingerprint_follows_the_skill(tmp_path):
+    (tmp_path / "skills").mkdir()
+    entry = tmp_path / "skills/SKILL.md"
+    entry.write_text("one", encoding="utf-8")
+    settings = {"entry": "skills/SKILL.md", "include": ["skills/*.yaml"]}
+    first = build_skill_system(tmp_path, settings)
+    (tmp_path / "skills/card.yaml").write_text("name: x", encoding="utf-8")
+    second = build_skill_system(tmp_path, settings)
+    assert first[1] != second[1] and second[2] == ["skills/SKILL.md", "skills/card.yaml"]
+    with pytest.raises(ValueError):
+        build_skill_system(tmp_path, {"entry": "../outside.md"})
+
+
+@pytest.fixture(scope="module")
+def runs(tmp_path_factory):
+    out = tmp_path_factory.mktemp("golden")
+    base = run_golden(ROOT, out / "base", FakeClient("a"))
+    cur = run_golden(ROOT, out / "cur", FakeClient("b"), out / "base" / "controls.jsonl")
+    return out, base, cur
+
+
+def test_fake_run_scores_every_case_and_reuses_controls(runs):
+    _, base, cur = runs
+    assert len(cur["cases"]) == 20 and not any(r["errors"] for r in cur["cases"])
+    assert all(r["control"]["fresh"] for r in base["cases"])
+    assert not any(r["control"]["fresh"] for r in cur["cases"])
+    assert sum("probe" in r for r in cur["cases"]) == sum(1 for c in CASES if c.get("probe"))
+    assert cur["fake"] is True
+
+
+def test_gate_fails_when_a_rule_breaks_that_held_before(runs):
+    _, base, cur = runs
+    broken = copy.deepcopy(base)
+    case = next(r for r in broken["cases"] if r["hard_lines"] and all(r["checks"]["hard_lines_present"].values()))
+    case["rubric"]["broken_lines"] = [case["hard_lines"][0]["id"]]
+    result = compare(summarize(broken, CONFIG), summarize(base, CONFIG), None, CONFIG)
+    assert result["gate"]["status"] == "fail"
+    assert any(case["id"] in reason for reason in result["gate"]["reasons"])
+    same = compare(summarize(base, CONFIG), summarize(base, CONFIG), None, CONFIG)
+    assert same["gate"]["status"] == "pass" and same["direction"]["key"] == "holding"
+    first = compare(summarize(cur, CONFIG), None, None, CONFIG)
+    assert first["gate"]["status"] == "first"
+
+
+def test_report_escapes_model_output(runs):
+    _, base, cur = runs
+    hostile = copy.deepcopy(cur)
+    hostile["cases"][0]["output"] = "<script>alert(1)</script>"
+    hostile["cases"][0]["rubric"]["summary"] = "<img src=x onerror=alert(1)>"
+    comparison = compare(summarize(hostile, CONFIG), summarize(base, CONFIG), None, CONFIG)
+    html = render_html(comparison, hostile, base)
+    assert "<script>alert" not in html and "<img src=x" not in html
+    assert "&lt;script&gt;" in html and "Demo data" in html
+    assert "Golden set" in render_markdown(comparison)
+
+
+def test_cli_demo_report_and_promote_guard(tmp_path):
+    assert main(["--root", str(ROOT), "demo", "--out", str(tmp_path / "demo")]) == 0
+    html = (tmp_path / "demo/report.html").read_text(encoding="utf-8")
+    assert "Goal compass" in html and html.count('class="case"') == 20
+    summary = tmp_path / "summary.md"
+    code = main(["--root", str(ROOT), "report", "--current", str(tmp_path / "demo/current"), "--baseline",
+                 str(tmp_path / "demo/baseline"), "--html", str(tmp_path / "r.html"), "--summary", str(summary)])
+    assert code == 0 and "| North Star |" in summary.read_text(encoding="utf-8")
+    with pytest.raises(SystemExit):
+        main(["--root", str(ROOT), "promote", "--run", str(tmp_path / "demo/current")])
+    assert json.loads((tmp_path / "demo/comparison.json").read_text(encoding="utf-8"))["current"]["meta"]["fake"]
+
+
+def test_golden_workflow_keeps_the_key_out_of_pull_requests():
+    text = (ROOT / ".github/workflows/golden-eval.yml").read_text(encoding="utf-8")
+    workflow = yaml.safe_load(text)
+    triggers = workflow[True] if True in workflow else workflow["on"]
+    assert set(triggers) == {"push", "workflow_dispatch"}
+    assert triggers["push"]["branches"] == ["main"]
+    assert workflow["permissions"] == {"contents": "read"}
+    steps = workflow["jobs"]["golden"]["steps"]
+    using_key = [s.get("name") for s in steps if "secrets.ANTHROPIC_API_KEY }}" in json.dumps(s.get("env", {}))]
+    assert using_key == ["Run the golden set"]

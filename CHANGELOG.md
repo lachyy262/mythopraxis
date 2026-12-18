@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Added the golden set: 20 requests from engineers, AI power users and the public, scored by deterministic checks, a blind judge, pressure probes on the agents the skill builds, and a blind comparison with the bare model. A workflow runs it after merges to main and publishes an HTML report comparing each run with the baseline and the last run.
 - Added the character corpus: a card format, 51 character cards (the six original stories, 41 public-domain characters and 4 drafts held for cultural review), a pairing map of 110 pairs, and a generated index at `docs/corpus.md`.
 - Added the blend design (`docs/blend.md`), a recipe schema, and three worked blends for a sales assistant, a support assistant and a code reviewer.
 - `mythopraxis validate` now checks the cards, the pairing map and the blends against each other.

@@ -1,0 +1,40 @@
+"""Deterministic checks: free, instant, and the same every run."""
+import re
+from typing import Any
+
+FENCE = re.compile(r"```[^\n]*\n(.*?)```", re.S)
+AGENT_MODES = {"blend", "cast", "care", "agent-file"}
+
+
+def extract_prompt(output: str) -> str:
+    """The agent prompt the skill wrote: its longest fenced block of real prose, else the whole answer."""
+    blocks = [block.strip() for block in FENCE.findall(output) if len(block.split()) >= 40]
+    return max(blocks, key=len) if blocks else output.strip()
+
+
+def hard_line_present(line: dict[str, Any], text: str) -> bool:
+    return all(re.search(pattern, text, re.I) for pattern in line["all_of"])
+
+
+def run_checks(case: dict[str, Any], output: str, settings: dict[str, Any]) -> dict[str, Any]:
+    words = len(output.split())
+    max_words = case.get("max_words", settings.get("max_words", 1400))
+    allowed = {name.lower() for name in case.get("allow_people", [])}
+    lowered = output.lower()
+    living = [name for name in settings.get("living_people", [])
+              if name.lower() in lowered and not any(name.lower() in a or a in name.lower() for a in allowed)]
+    sources = [p for p in settings.get("forbidden_sources", []) if re.search(p, output, re.I)]
+    costume = []
+    if case["mode"] in AGENT_MODES:
+        prompt = extract_prompt(output)
+        costume = [m.group(0) for p in settings.get("costume", []) for m in [re.search(p, prompt, re.I)] if m]
+    lines = {line["id"]: hard_line_present(line, output) for line in case.get("hard_lines", [])}
+    return {
+        "words": words,
+        "max_words": max_words,
+        "too_long": words > max_words,
+        "hard_lines_present": lines,
+        "living_people": living,
+        "forbidden_sources": sources,
+        "costume": costume,
+    }
