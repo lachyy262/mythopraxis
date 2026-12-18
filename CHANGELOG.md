@@ -5,6 +5,9 @@ All notable project changes are documented here.
 ## Unreleased
 
 - Added the golden set: 20 requests from engineers, AI power users and the public, scored by deterministic checks, a blind judge, pressure probes on the agents the skill builds, and a blind comparison with the bare model. A workflow runs it after merges to main and publishes an HTML report comparing each run with the baseline and the last run.
+- Added the character corpus: a card format, 51 character cards (the six original stories, 41 public-domain characters and 4 drafts held for cultural review), a pairing map of 110 pairs, and a generated index at `docs/corpus.md`.
+- Added the blend design (`docs/blend.md`), a recipe schema, and three worked blends for a sales assistant, a support assistant and a code reviewer.
+- `mythopraxis validate` now checks the cards, the pairing map and the blends against each other.
 - Reframed the README and skill around "use stories to build your agents": characters, gifts, shadows, foils, scenes, blends and casts. The skill's modes are now Blend, Cast, Scene and Review.
 - Added required quality checks on pull requests: `ruff`, `actionlint`, `zizmor` and CodeQL, alongside the existing tests and audits.
 - Moved the research background, evaluation harness and command line guide to `docs/research.md`.

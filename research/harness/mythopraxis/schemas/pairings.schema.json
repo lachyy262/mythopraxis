@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythopraxis.dev/schemas/pairings.schema.json",
+  "title": "Mythopraxis Pairing Map",
+  "description": "Which character gifts check, sharpen, rival or warn each other, with the reason and the working rule each pair settles into.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "pairs"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "pairs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "from", "to", "tension", "why", "settles_as", "good_for"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "kind": {"enum": ["checks", "sharpens", "rivals", "warns"]},
+          "from": {"$ref": "#/$defs/gift_ref"},
+          "to": {"$ref": "#/$defs/gift_ref"},
+          "tension": {"type": "string", "minLength": 5, "maxLength": 80},
+          "why": {"type": "string", "minLength": 30, "maxLength": 400},
+          "settles_as": {"type": "string", "minLength": 20, "maxLength": 240},
+          "good_for": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "gift_ref": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.[a-z0-9]+(?:-[a-z0-9]+)*$"}
+  }
+}

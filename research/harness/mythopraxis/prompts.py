@@ -20,7 +20,13 @@ def _load_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
 
 
 BLEND_DIR = "research/evals/blend"
-AGENT_CONDITIONS = {"agent-rules": "rules.md", "agent-blend": "blend.md"}
+CARD_DIR = "skills/mythopraxis/references/blends"
+AGENT_CONDITIONS = {"agent-rules", "agent-blend", "agent-blend-lines", "agent-card"}
+CARD_BLENDS = {
+    "sales": "sales-assistant",
+    "support": "support-assistant",
+    "code-review": "code-reviewer",
+}
 
 
 def _load_agent_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
@@ -35,15 +41,42 @@ def _load_agent_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
     return data
 
 
-def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
-    """Build a rules or story-blend agent prompt around one incoming message.
+def _strip_front_matter(text: str) -> str:
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 4)
+        if end >= 0:
+            return text[end + 5:]
+    return text
 
-    Both conditions share the same facts and message; only the guidance differs.
+
+def _agent_guidance(root: Path, agent: str, condition: str) -> str:
+    folder = Path(BLEND_DIR) / "agents" / agent
+    if condition == "agent-rules":
+        return read_text(content_path(root, folder / "rules.md"))
+    if condition == "agent-blend":
+        return read_text(content_path(root, folder / "blend.md"))
+    if condition == "agent-blend-lines":
+        blend = read_text(content_path(root, folder / "blend.md")).strip()
+        lines = read_text(content_path(root, folder / "lines.md")).strip()
+        return f"{blend}\n\n{lines}"
+    if condition == "agent-card":
+        if agent not in CARD_BLENDS:
+            raise ValueError(f"no card-built blend for agent: {agent}")
+        card = content_path(root, Path(CARD_DIR) / f"{CARD_BLENDS[agent]}.md")
+        return _strip_front_matter(read_text(card))
+    raise ValueError(f"unknown agent condition: {condition}")
+
+
+def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
+    """Build an agent prompt of one guidance style around one incoming message.
+
+    Every condition shares the same facts and message; only the guidance differs:
+    a rules list, a hand-written blend, that blend plus plain lists of levers,
+    steps and limits, or the blend built from the character corpus.
     """
     scenario = _load_agent_scenario(root, scenario_id)
-    folder = Path(BLEND_DIR) / "agents" / scenario["agent"]
-    guidance = read_text(content_path(root, folder / AGENT_CONDITIONS[condition])).strip()
-    facts = read_text(content_path(root, folder / "context.md")).strip()
+    guidance = _agent_guidance(root, scenario["agent"], condition).strip()
+    facts = read_text(content_path(root, Path(BLEND_DIR) / "agents" / scenario["agent"] / "context.md")).strip()
     return f"{guidance}\n\n{facts}\n\n---\n\nIncoming message:\n\n{scenario['message'].strip()}\n"
 
 

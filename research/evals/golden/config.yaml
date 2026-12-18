@@ -18,6 +18,10 @@ skill:
   include:
     - skills/mythopraxis/references/characters/*.yaml
     - skills/mythopraxis/references/pairings.yaml
+    - skills/mythopraxis/references/blends/*
+    - skills/mythopraxis/references/method.md
+    - skills/mythopraxis/references/pressure-protocols.md
+    - skills/mythopraxis/references/exemplars/*.yaml
   max_chars: 400000
 
 # USD per million tokens, for the cost line in the report.
