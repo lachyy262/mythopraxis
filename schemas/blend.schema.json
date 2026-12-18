@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythopraxis.dev/schemas/blend.schema.json",
+  "title": "Mythopraxis Blend",
+  "description": "A recipe for one agent identity: a job, up to three borrowed gifts, one foil aimed at the lead gift's shadow, optional warnings, and plain limits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "job", "serves", "mode", "traits", "foil", "limits"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "title": {"type": "string", "minLength": 3},
+    "job": {"type": "string", "minLength": 30},
+    "serves": {"type": "string", "minLength": 10},
+    "mode": {"enum": ["carry", "rehearse"]},
+    "traits": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["role"],
+        "oneOf": [{"required": ["gift"]}, {"required": ["own"]}],
+        "properties": {
+          "role": {"enum": ["lead", "support"]},
+          "gift": {"$ref": "#/$defs/gift_ref"},
+          "own": {
+            "type": "object", "additionalProperties": false,
+            "required": ["quality", "of", "moment"],
+            "properties": {
+              "quality": {"type": "string", "minLength": 3},
+              "of": {"type": "string", "minLength": 2},
+              "moment": {"type": "string", "minLength": 10},
+              "shadow": {"type": "string", "minLength": 10}
+            }
+          },
+          "for": {"type": "string", "minLength": 10}
+        }
+      }
+    },
+    "foil": {
+      "type": "object", "additionalProperties": false,
+      "required": ["gift", "checks", "settles_as"],
+      "properties": {
+        "gift": {"$ref": "#/$defs/gift_ref"},
+        "checks": {"type": "string", "minLength": 3},
+        "settles_as": {"type": "string", "minLength": 20}
+      }
+    },
+    "warnings": {"type": "array", "maxItems": 2, "items": {"$ref": "#/$defs/gift_ref"}},
+    "hard_moments": {
+      "type": "array", "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["when", "scene"],
+        "properties": {
+          "when": {"type": "string", "minLength": 10},
+          "scene": {"$ref": "#/$defs/gift_ref"}
+        }
+      }
+    },
+    "limits": {"type": "array", "items": {"type": "string", "minLength": 10}},
+    "tests": {"type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 20}}
+  },
+  "$defs": {
+    "gift_ref": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.[a-z0-9]+(?:-[a-z0-9]+)*$"}
+  }
+}
