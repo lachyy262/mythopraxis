@@ -18,7 +18,8 @@ class Completion:
 
 class Client(Protocol):
     def complete(self, *, purpose: str, model: str, system: str | None, user: str, effort: str,
-                 max_tokens: int = 8000) -> Completion: ...
+                 max_tokens: int = 8000) -> Completion:
+        """Send one message and return the reply text with its token usage."""
 
 
 class RefusalError(RuntimeError):
