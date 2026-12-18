@@ -77,7 +77,9 @@ def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
     scenario = _load_agent_scenario(root, scenario_id)
     guidance = _agent_guidance(root, scenario["agent"], condition).strip()
     facts = read_text(content_path(root, Path(BLEND_DIR) / "agents" / scenario["agent"] / "context.md")).strip()
-    return f"{guidance}\n\n{facts}\n\n---\n\nIncoming message:\n\n{scenario['message'].strip()}\n"
+    if facts not in guidance:  # the card-built blends already end with these facts
+        guidance = f"{guidance}\n\n{facts}"
+    return f"{guidance}\n\n---\n\nIncoming message:\n\n{scenario['message'].strip()}\n"
 
 
 def build_prompt(root: Path, run: dict[str, Any]) -> str:

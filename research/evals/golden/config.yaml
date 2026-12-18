@@ -16,6 +16,9 @@ workers: 4
 skill:
   entry: skills/mythopraxis/SKILL.md
   include:
+    - skills/mythopraxis/references/casting-sheet.md
+    - skills/mythopraxis/references/scene-index.md
+    - skills/mythopraxis/references/reviews/*
     - skills/mythopraxis/references/characters/*.yaml
     - skills/mythopraxis/references/pairings.yaml
     - skills/mythopraxis/references/blends/*

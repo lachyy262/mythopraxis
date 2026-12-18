@@ -144,5 +144,5 @@ One rule holds for every card whatever its status: **borrow the trait, not the c
 1. Check the story is public domain and find an edition you can cite.
 2. Copy `odysseus.yaml` and rewrite every field.
 3. Pick foils from the existing cards and add each pairing to `pairings.yaml`, with the reason and the rule the pair settles into. Unless the card is cautionary, at least one pairing must be a `checks` entry aimed at one of its gifts, so that the card can lead a blend.
-4. Rebuild the index with `python -m mythopraxis.characters > docs/corpus.md`.
+4. Rebuild the three generated pages. The commands are at the top of `research/harness/mythopraxis/characters.py`.
 5. Run `pytest tests/test_character_corpus.py`.
