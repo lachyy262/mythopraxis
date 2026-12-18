@@ -16,7 +16,7 @@ def build_comparison(root: Path, identifier: str) -> dict:
     if not SLUG.fullmatch(identifier):
         raise ValueError("example identifier must be a lowercase hyphenated slug")
     case = load_case(named_yaml(root, "cases/examples", identifier))
-    folder = Path("evals/authoring") / identifier
+    folder = Path("research/evals/authoring") / identifier
     intervention = load_intervention(content_path(root, folder / "intervention.yaml"))
     comparison = load_yaml(content_path(root, folder / "comparison.yaml"))
     text = {"type": "string", "minLength": 1, "maxLength": 4000}

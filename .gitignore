@@ -6,5 +6,5 @@ dist/
 build/
 *.egg-info/
 .env
-evals/results/*.jsonl
-!evals/results/.gitkeep
+research/evals/results/*.jsonl
+!research/evals/results/.gitkeep

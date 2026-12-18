@@ -1,7 +1,6 @@
 from pathlib import Path
 
-import json
-
+from mythopraxis.contracts import load_contract
 from mythopraxis.validation import find_broken_local_links, validate_instance, validate_repository
 
 
@@ -26,7 +25,7 @@ def test_initial_library_contains_six_exemplars() -> None:
 
 
 def test_schema_validation_reports_the_missing_field() -> None:
-    schema = json.loads((ROOT / "schemas" / "intervention.schema.json").read_text(encoding="utf-8"))
+    schema = load_contract("intervention.schema.json")
     errors = validate_instance({"id": "incomplete"}, schema)
 
     assert any("exit_cue" in error for error in errors)

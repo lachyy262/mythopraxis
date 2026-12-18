@@ -38,7 +38,7 @@ providers = [
 mythopraxis = "mythopraxis.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/mythopraxis"]
+packages = ["research/harness/mythopraxis"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

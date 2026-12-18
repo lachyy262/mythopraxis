@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_eval_dry_run_reports_expanded_count(capsys) -> None:
-    exit_code = main(["eval", "--matrix", str(ROOT / "evals" / "matrix.yaml"), "--dry-run"])
+    exit_code = main(["eval", "--matrix", str(ROOT / "research" / "evals" / "matrix.yaml"), "--dry-run"])
 
     captured = capsys.readouterr()
     assert exit_code == 0

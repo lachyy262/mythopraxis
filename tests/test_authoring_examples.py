@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_worked_example_can_be_authored_validated_and_rendered(identifier: str) -> None:
     case = load_case(ROOT / "cases/examples" / f"{identifier}.yaml")
     intervention = load_intervention(
-        ROOT / "evals/authoring" / identifier / "intervention.yaml"
+        ROOT / "research/evals/authoring" / identifier / "intervention.yaml"
     )
 
     brief = authoring_brief(case)

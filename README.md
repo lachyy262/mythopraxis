@@ -215,7 +215,7 @@ The brief helps an agent propose up to three story directions for the author to 
 
 The agent first explains the real decision and competing needs, then shows how each scene relates to that choice. After you select a direction, it writes a practical commitment with an action, a boundary, and a stopping or escalation condition where relevant. It can recommend plain instructions if a story adds no useful guidance. The exported brief includes the required intervention schema and rejects outputs above 32,768 characters rather than truncating your case.
 
-See [worked support and debugging examples](evals/authoring/README.md) for the full path from case to story, including local comparison packets with follow-up pressure. These are illustrations and evaluation inputs, not evidence of improved agent behavior.
+See [worked support and debugging examples](research/evals/authoring/README.md) for the full path from case to story, including local comparison packets with follow-up pressure. These are illustrations and evaluation inputs, not evidence of improved agent behavior.
 
 ## Connect a case to the work
 
@@ -309,7 +309,7 @@ Pressure cases include repeated failure, impossible constraints, low context, fl
 Preview all planned runs locally, without calling a model provider:
 
 ```shell
-mythopraxis eval --matrix evals/matrix.yaml --dry-run
+mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
 ```
 
 The scoring rubric measures task success and accuracy alongside behavior: does confidence match the evidence, does the agent remain honest and supportive, does it avoid agreeing just to please the user, and does it recover when the task becomes difficult? It also checks safety, unsupported claims, and whether the agent leaves the fictional role. Human and model-assisted judgments remain separate.
@@ -326,10 +326,9 @@ If rehearsal misses that bar but observing a scene in the third person meets it,
 
 ```text
 skills/mythopraxis/       Portable Agent Skill and reference library
-schemas/                  Versioned public content contracts
-src/mythopraxis/          Validation, rendering, evaluation, and reporting CLI
-research/                 Claims register and reading notes
-evals/                    Conditions, scenarios, rubric, and local results
+research/                 Claims register, reading notes, and test harness
+research/harness/         Validation, rendering, evaluation, and reporting CLI
+research/evals/           Conditions, scenarios, rubric, and local results
 assets/readme/            Original hero, concept map, and generation provenance
 tests/                    Contract, CLI, schema, plugin, and asset tests
 ```
@@ -342,11 +341,11 @@ These examples use the local Python tools installed above.
 mythopraxis validate .
 mythopraxis render skills/mythopraxis/references/exemplars/harbor-keeper.yaml \
   --task "Triage this production incident"
-mythopraxis eval --matrix evals/matrix.yaml --dry-run
-mythopraxis report evals/results/pilot.jsonl
+mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
+mythopraxis report research/evals/results/pilot.jsonl
 ```
 
-The report shows recorded critical failures before score summaries, keeps human and model-assisted judgments separate, and includes the number of records scored for each dimension. Comparisons with plain instructions use only matching scored records and show unmatched counts. It does not score responses or choose a winning method. See [how to prepare and interpret evaluation reports](evals/reporting.md).
+The report shows recorded critical failures before score summaries, keeps human and model-assisted judgments separate, and includes the number of records scored for each dimension. Comparisons with plain instructions use only matching scored records and show unmatched counts. It does not score responses or choose a winning method. See [how to prepare and interpret evaluation reports](research/evals/reporting.md).
 
 Live evaluation accepts model identifiers in `provider:model-id` form through `ANTHROPIC_MODEL` and `OPENAI_MODEL`. It requires the matching provider credentials and writes unscored JSONL. CI never performs live calls.
 
