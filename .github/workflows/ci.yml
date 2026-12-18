@@ -32,8 +32,8 @@ jobs:
       - name: Validate repository contract
         run: mythopraxis validate .
       - name: Expand pilot without provider calls
-        run: mythopraxis eval --matrix evals/matrix.yaml --dry-run
+        run: mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
       - name: Audit pinned dependencies
         run: pip-audit --disable-pip --no-deps -r requirements-dev.txt
       - name: Scan Python source
-        run: bandit -r src -q
+        run: bandit -r research/harness -q

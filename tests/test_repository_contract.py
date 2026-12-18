@@ -1,7 +1,6 @@
 from pathlib import Path
 
-import json
-
+from mythopraxis.contracts import load_contract
 from mythopraxis.validation import find_broken_local_links, validate_instance, validate_repository
 
 
@@ -14,9 +13,9 @@ def test_repository_contract_is_complete() -> None:
 
 def test_readme_has_required_opening_and_no_em_dash() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "The Stories Agents Carry" in readme
-    assert "Shape how your agent responds when the easy answer stops working." in readme
-    assert "Mythopraxis turns stories" in readme
+    assert "Use stories to build your agents." in readme
+    assert "Borrow the trait, not the costume." in readme
+    assert "docs/research.md" in readme
     assert "\u2014" not in readme
 
 
@@ -26,7 +25,7 @@ def test_initial_library_contains_six_exemplars() -> None:
 
 
 def test_schema_validation_reports_the_missing_field() -> None:
-    schema = json.loads((ROOT / "schemas" / "intervention.schema.json").read_text(encoding="utf-8"))
+    schema = load_contract("intervention.schema.json")
     errors = validate_instance({"id": "incomplete"}, schema)
 
     assert any("exit_cue" in error for error in errors)

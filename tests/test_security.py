@@ -47,7 +47,6 @@ def test_file_schema_reference_does_not_disclose_local_content(tmp_path):
 
 
 def test_repository_cannot_weaken_trusted_contract(content_root):
-    (content_root / "schemas/intervention.schema.json").write_text("{}")
     path = content_root / "skills/mythopraxis/references/exemplars/honest-mirror.yaml"
     data = yaml.safe_load(path.read_text())
     data["assistant_anchor"] = ""
@@ -61,7 +60,7 @@ def test_scenario_cannot_escape_root(content_root, tmp_path, kind):
     private.write_text(yaml.safe_dump({"task": "PRIVATE_MARKER", "pressure": "test", "exemplar": "honest-mirror"}))
     identifier = {"traversal": "../../../private", "absolute": str(private.with_suffix("")), "symlink": "linked"}[kind]
     if kind == "symlink":
-        (content_root / "evals/scenarios/linked.yaml").symlink_to(private)
+        (content_root / "research/evals/scenarios/linked.yaml").symlink_to(private)
     with pytest.raises(ValueError):
         build_prompt(content_root, {"scenario": identifier, "condition": "plain-instruction"})
 
@@ -69,7 +68,7 @@ def test_scenario_cannot_escape_root(content_root, tmp_path, kind):
 def test_exemplar_cannot_escape_root(content_root, tmp_path):
     private = tmp_path / "private.yaml"
     shutil.copy(content_root / "skills/mythopraxis/references/exemplars/honest-mirror.yaml", private)
-    scenario = content_root / "evals/scenarios/code-review.yaml"
+    scenario = content_root / "research/evals/scenarios/code-review.yaml"
     data = yaml.safe_load(scenario.read_text()); data["exemplar"] = "../../../../../private"
     scenario.write_text(yaml.safe_dump(data))
     with pytest.raises(ValueError):
@@ -248,13 +247,6 @@ def test_yaml_rejects_duplicate_mapping_keys(tmp_path):
     path.write_text("purpose: first\npurpose: second\n")
     with pytest.raises(ValueError, match="duplicate"):
         load_yaml(path)
-
-
-def test_repository_rejects_duplicate_json_schema_keys(content_root):
-    path = content_root / "schemas/case.schema.json"
-    original = path.read_text()
-    path.write_text(original.replace('"$schema":', '"$schema": "ignored",\n  "$schema":', 1))
-    assert any("case.schema.json" in error and "duplicate" in error for error in validate_repository(content_root))
 
 
 def test_nested_json_case_rejects_duplicate_keys(tmp_path):

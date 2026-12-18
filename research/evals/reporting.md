@@ -3,7 +3,7 @@
 Mythopraxis aims to help an agent make useful choices under pressure. Reporting should expose whether a candidate preserves task success, honesty, and recovery, including failures and missing evidence. It should not turn a compelling story or a high average into a claim of effectiveness.
 
 ```shell
-mythopraxis report evals/results/pilot.jsonl
+mythopraxis report research/evals/results/pilot.jsonl
 ```
 
 This local command reads existing JSONL and prints Markdown. It makes no provider calls, writes no files, assigns no scores, and chooses no winning method. It omits response text; model, condition, scenario, dimension, and failure-tag labels remain visible, so review those labels before sharing a report.

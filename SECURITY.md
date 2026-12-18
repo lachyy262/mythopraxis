@@ -51,6 +51,5 @@ does not make live calls. CI uses these checks without provider credentials.
 
 `requirements-dev.txt` records the resolved development, provider, and audit
 versions, rather than a hash-verified build lock. Refresh it with dependency
-updates. When deliberately changing a public schema, update both `schemas/` and
-`src/mythopraxis/schemas/`; repository validation detects divergence. Packaged
-contracts must remain available in built wheels.
+updates. Public schemas live only in `research/harness/mythopraxis/schemas/`, packaged
+with the harness. Packaged contracts must remain available in built wheels.

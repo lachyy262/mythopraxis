@@ -10,7 +10,7 @@ from mythopraxis.rendering import render_intervention
 
 
 def _load_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
-    path = named_yaml(root, "evals/scenarios", scenario_id)
+    path = named_yaml(root, "research/evals/scenarios", scenario_id)
     data = load_yaml(path)
     if not isinstance(data, dict):
         raise ValueError(f"invalid scenario: {scenario_id}")

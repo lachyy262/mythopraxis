@@ -26,6 +26,14 @@ from mythopraxis.runner import resolve_model_placeholders, run_evaluations
 from mythopraxis.validation import validate_repository
 
 
+def repository_root(start: Path) -> Path:
+    """Return the nearest folder above start that holds the Mythopraxis skill."""
+    for folder in (start, *start.parents):
+        if (folder / "skills" / "mythopraxis" / "SKILL.md").is_file():
+            return folder
+    raise ValueError(f"no Mythopraxis repository found above {start}")
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="mythopraxis")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -100,9 +108,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         resolved_models = resolve_model_placeholders(matrix["models"])
         for run in runs:
             run["model"] = resolved_models[matrix["models"].index(run["model"])]
-        root = matrix_path.parent.parent
+        root = repository_root(matrix_path)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        output = Path(args.output).absolute() if args.output else root / "evals" / "results" / f"pilot-{stamp}-{uuid4().hex}.jsonl"
+        output = Path(args.output).absolute() if args.output else root / "research" / "evals" / "results" / f"pilot-{stamp}-{uuid4().hex}.jsonl"
         count = run_evaluations(runs, partial(build_prompt, root), call_provider, output, max_runs=args.max_runs)
         print(f"Wrote {count} unscored runs to {output}")
         return 0

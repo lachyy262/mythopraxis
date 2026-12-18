@@ -34,7 +34,7 @@ python -m venv .venv
 source .venv/bin/activate && pip install -e ".[dev]"   # macOS or Linux
 pytest
 mythopraxis validate .
-mythopraxis eval --matrix evals/matrix.yaml --dry-run
+mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
 ```
 
 Do not run live evaluations in CI. Provider calls require explicit local credentials, model IDs, and cost authorization.
