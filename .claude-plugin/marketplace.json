@@ -3,12 +3,12 @@
   "owner": {
     "name": "Lachlan Christie"
   },
-  "description": "Narrative character engineering skills and pressure tests for AI agents.",
+  "description": "Use stories to build your agents.",
   "plugins": [
     {
       "name": "mythopraxis",
       "source": "./",
-      "description": "Turn instructions into bounded narrative rehearsals and audit agent behavior under pressure.",
+      "description": "Blend agent identities from story characters, cast contrasting teams, and review prompts for unchecked shadows.",
       "version": "0.1.0-alpha.1",
       "author": {
         "name": "Lachlan Christie"

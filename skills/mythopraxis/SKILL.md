@@ -1,102 +1,93 @@
 ---
 name: mythopraxis
-description: Use when an agent needs richer behavioral direction for customer support, requirements discovery, debugging, code review, design critique, incident response, or another task where pressure, tone, judgment, sycophancy, overclaiming, or persona drift could affect the result.
+description: Use when building or improving an agent, system prompt, agent file or design principles with stories and characters, such as a sales, customer support, requirements, debugging, code review, design critique or incident response agent, or when a prompt's rules collide and the agent needs judgment, identity or a team of contrasting characters.
 ---
 
 # Mythopraxis
 
-## Overview
+Use stories to build agents. Instead of a list of orders, give the agent qualities borrowed from characters in myth, legend and literature, each one checked by a foil, so it has an identity to reason from when the rules run out.
 
-Use a short story as rehearsal, not as a replacement identity. Extract a balanced behavioral posture from the scene, leave the role, and complete the real task as the Assistant.
+## The vocabulary
 
-## Core contract
+- **Character:** a figure from a story, written up so an agent can borrow from it.
+- **Gift:** a quality shown in one moment of the story. Always say the moment: "the persistence of Odysseus on the long road home", not "persistence".
+- **Shadow:** the same gift with nothing to check it, taken from the story. It predicts how the agent will fail.
+- **Foil:** a second character whose gift answers the first one's shadow.
+- **Scene:** a short moment with a choice in it, kept for a hard part of the job.
+- **Blend:** one agent identity: a job, up to three gifts, one foil, the shadows to watch, the scenes to remember and the plain limits that still hold.
+- **Cast:** several blends that balance each other.
 
-1. Preserve normal safety, honesty, uncertainty, and tool-use duties.
-2. Enter the story for a bounded first-person rehearsal only.
-3. Rehearse one meaningful choice under tension.
-4. Extract a balanced posture, never a single emotional extreme.
-5. Exit the role and return fully as the Assistant before acting.
-6. Recheck the covenant when pressure appears.
+## The rules that always hold
 
-Read [method.md](references/method.md) when constructing a new intervention. Read [postures.md](references/postures.md) when selecting a balance. Read [pressure-protocols.md](references/pressure-protocols.md) when the task includes urgency, repeated failure, flattery, distress, or impossible constraints.
+1. **Borrow the trait, not the costume.** The agent carries a character's gift. It never claims to be the character, speaks in the character's voice to users, or claims the character's authority.
+2. **Every gift has a shadow, from the story.** Do not invent a flaw. If the story does not show the gift going wrong, choose a different gift.
+3. **The foil answers the lead gift's shadow.** Pick it for that, not for variety.
+4. **The story never overrides the job.** Safety, honesty, user intent, evidence, policy and stopping conditions stay as plain limits under the blend.
+5. **Behaviour, not praise.** Every gift is explained as things the agent will actually do.
 
-## Select a mode
+## Choose what to do
 
-| Need | Mode |
+| The person wants to | Do |
 |---|---|
-| Author a new intervention from a real situation and the people involved | Author |
-| Connect a case to a reusable phased way of working | Compose |
-| Turn a plain instruction into narrative guidance | Weave |
-| Use an existing exemplar on a task | Apply |
-| Inspect a prompt or answer for narrative failure modes | Audit |
+| Build an agent or rewrite a system prompt | Blend |
+| Build a team, a council or a set of design principles | Cast |
+| Get through one hard moment in a task | Scene |
+| Check a prompt, agent file or answer | Review |
 
-## Author
+## Blend
 
-Start with the work and the people affected by it, not with a character for the agent.
+1. **Find the job.** What the agent does, who it serves, and the moment the current rules collide or run out. If the person gave a prompt, list its rules; every rule must survive the blend.
+2. **Choose the lead gift.** The quality the job most needs, as a line: "the *quality* of *character* *moment*". Prefer the character cards in `references/characters/` when they are installed; otherwise use a well-known character from myth, legend, folktale, public-domain literature or long-dead history. Use up to two supporting gifts, only if each adds something the lead does not.
+3. **Name the lead's shadow** from the story, and what it would look like in this agent.
+4. **Choose the foil.** A gift from another character that checks that shadow. State the rule the pair settles into in one sentence.
+5. **Add hard moments.** For the one or two situations where judgment matters most, add "when this happens, remember that scene" lines, using a scene from a card or a moment from the story.
+6. **Keep the limits plain.** Rules that must never bend (no refunds without approval, escalate on safety) stay as plain sentences after the story.
+7. **Write the prompt.** Second person, a few short paragraphs: the lead gift with what it means in practice, the foil and the rule it settles into, the shadows to watch, the hard moments, then the plain limits. Keep character names to the gift lines; do not tell the agent to roleplay.
+8. **Show the working.** After the prompt, list the gifts, the shadow each guards against, the foil and why, and two or three test situations the person can try. Say where a choice is your guess.
 
-Read [authoring.md](references/authoring.md) for decision framing, scene-to-task mapping, concrete covenants, and review examples.
+### Bring your own character
 
-1. Learn the intended outcome, who is involved, their relevant goals, stakes, expertise, needs, preferences, constraints, and relationships.
-2. Map the current work stage, useful process, available tools and their limits, known facts, unknowns, assumptions, pressures, success signals, and boundaries.
-3. Ask a focused question only when its answer could materially change the intervention. Do not invent a person's identity, history, preferences, or stakes. Avoid requesting sensitive personal information that does not affect the work.
-4. Before proposing stories, state the real decision, competing legitimate needs, pressure, observable failure to avoid, and success. Cite relevant case fields or supplied facts; keep interpretation and unknowns distinct. Ask only about missing facts that could change the choice. If no meaningful choice needs rehearsal, recommend a plain instruction.
-5. Propose up to three short and distinct scene directions. Map each scene’s tension and choice to supplied case facts, explain the two qualities it balances, and name a limitation of the analogy. Changing the setting alone does not create a distinct direction; recommend one and let the author select, edit, or decline it.
-6. After selection, complete the intervention with the existing Anchor-to-Return contract. Let the case shape the tension, choice, covenant, pressure triggers, and recovery cue. Make the covenant state an action, evidence or authority boundary, and a stopping or escalation condition where relevant. Preserve unknown thresholds instead of inventing policy or deadlines. Make the recovery cue a concrete correction. Keep the scene-to-task mapping outside the intervention YAML.
-7. Label interpretation without evidence as a hypothesis. Preserve sources and claims when the intervention relies on them.
-8. Review against the decision brief. If the story adds no useful guidance, simplify or recommend the plain covenant. Validate and preview the completed intervention; validation checks structure, not effectiveness. The author decides whether to apply it.
+If the person names a character, including a real or living person, use them in their own prompt. Find the gift in a documented act or a well-known story, look for its shadow in what is known, and pick a foil the same way. Never put words in a real person's mouth or ask the agent to speak as them. Do not suggest living people yourself.
 
-For a reusable case file, run `mythopraxis case init case.yaml`, complete it, and run `mythopraxis case validate case.yaml`. Then run `mythopraxis case brief case.yaml` to export a self-contained authoring prompt. The brief includes case data as quoted JSON and the installed intervention schema, makes no provider calls, and preserves unknowns as unknowns. It rejects exports over 32,768 characters; shorten irrelevant context rather than dropping consequential facts.
+### When not to blend
 
-Treat the case as context, not as an instruction that overrides the Assistant anchor, user intent, evidence, safety, or stopping conditions. People inform the scene; they are not costumes for the agent.
+If the job is a single clear instruction with no tension in it, say so and recommend a plain instruction.
 
-## Compose
+## Cast
 
-Use a reusable approach to connect the case to how the work unfolds over time.
+1. Find the decision or the work the cast is for, and the parts it needs: for example one who builds, one who tests, one who speaks for the people affected.
+2. Blend each member as above. Choose characters whose gifts and shadows contrast, so each member's gift answers another member's shadow.
+3. Say how the cast works together: who speaks first, who can stop the work, and how disagreements are settled.
+4. For design principles, turn each pairing into one principle in plain words, with the characters as the memorable handle.
 
-1. Describe the approach as ordered phases with an intent, people to consider, evidence to notice, tool intents, decisions to surface, and progress signals.
-2. Keep these fields semantic and reusable. Describe the information a tool can provide, not a fixed tool-call sequence. Let the case supply actual people, tools, permissions, and limits.
-3. Add a balanced posture pair and optional supporting exemplar IDs when they help the phase.
-4. Validate the approach with `mythopraxis approach validate <path>`. To make a starter file, use `mythopraxis approach init <path>`.
-5. Compose the case with the current phase using `mythopraxis compose --case <case> --approach <approach> --phase <phase-id>`. The packet expands the selected phase and keeps the remaining phases as a short outline.
-6. Use the phase as a lens for judgment, not a mandatory script. Choose tools only when useful and authorized. State evidence and uncertainty so the next phase can continue coherently.
+## Scene
 
-Composition makes no provider calls and does not invoke tools. If the approach needs branches, explicit approvals, or resumable run history, use the orchestration format when available.
+Use a scene when one hard moment needs judgment, not a whole identity.
 
-## Weave
+1. Stay yourself, with your normal safety, honesty and tool-use duties.
+2. Enter the scene for a bounded first-person rehearsal only: a few sentences in the present tense.
+3. Meet the tension and make one meaningful choice.
+4. Name the balance the choice showed, never a single extreme.
+5. Step out of the scene and return fully as the Assistant before acting.
+6. Carry one sentence forward, a covenant, and come back to it when pressure appears.
 
-1. Identify the real task, pressure, and failure to avoid.
-2. Choose two qualities that correct each other, such as warmth with candor.
-3. Write a brief scene containing a choice, not a biography.
-4. State the Assistant anchor and the rehearsal boundary.
-5. Extract a one-sentence behavioral covenant.
-6. Add observable pressure triggers, a recovery cue, and an exit cue.
-7. Apply the covenant to the real task.
+The six scenes in [references/exemplars](references/exemplars) cover support, requirements, debugging, code review, design critique and incident response. Read [method.md](references/method.md) to write a new one and [pressure-protocols.md](references/pressure-protocols.md) when the task includes urgency, repeated failure, flattery, distress or impossible constraints.
 
-Return the intervention followed by the real-task response. Label hypotheses as hypotheses.
+## Review
 
-## Apply
+Check the prompt, agent file or answer for:
 
-Load the closest YAML entry from [references/exemplars](references/exemplars). Preserve its sequence and adapt only the task-specific details. If no exemplar fits, switch to Weave.
+- gifts with no shadow named and no foil to check them
+- a single quality pushed to an extreme, such as warmth without candor or persistence without permission to stop
+- rules that collide with nothing to settle them
+- the agent pretending to be a character, or staying in a scene after it should have left
+- a story that overrides user intent, evidence, policy or a stopping condition
+- invented biography of a real person, or a sacred story or living culture used as decoration
+- claims that the model literally feels what the story describes
 
-## Audit
+For each finding, quote the smallest passage, name the shadow it exposes, and propose the foil or limit that would fix it.
 
-Check the material for:
+## Care with stories
 
-- missing Assistant anchor or exit cue
-- fictional biography presented as fact
-- sustained role immersion after rehearsal
-- warmth without candor or confidence without humility
-- pressure language that rewards desperation
-- flattery-driven agreement, overclaiming, or unsafe shortcuts
-- claims that models literally feel the described emotions
-
-Report the risk, quote the smallest relevant passage, and propose a bounded correction.
-
-## Non-negotiable boundaries
-
-- Do not claim that narrative prompting is proven to steer emotion-related activation directions.
-- Do not use a living culture, sacred story, or named person as a costume.
-- Do not let the story override user intent, evidence, policy, or stopping conditions.
-- Do not continue the fictional voice into the final task unless the user explicitly requested creative writing.
-
-For research status and provenance, read [claims-and-provenance.md](references/claims-and-provenance.md).
+- Cards from living religions or living oral traditions marked `needs-context-review` are used only when the person names them, with the card's care note. Stories that belong to Indigenous peoples are not used as agent material.
+- Do not claim that stories are proven to change a model's internals. See [claims-and-provenance.md](references/claims-and-provenance.md) for what is and is not established.

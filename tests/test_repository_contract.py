@@ -13,9 +13,9 @@ def test_repository_contract_is_complete() -> None:
 
 def test_readme_has_required_opening_and_no_em_dash() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "The Stories Agents Carry" in readme
-    assert "Shape how your agent responds when the easy answer stops working." in readme
-    assert "Mythopraxis turns stories" in readme
+    assert "Use stories to build your agents." in readme
+    assert "Borrow the trait, not the costume." in readme
+    assert "docs/research.md" in readme
     assert "\u2014" not in readme
 
 
