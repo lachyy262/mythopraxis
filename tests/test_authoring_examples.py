@@ -6,7 +6,6 @@ from mythopraxis.cases import authoring_brief, load_case
 from mythopraxis.interventions import load_intervention
 from mythopraxis.rendering import render_intervention
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from mythopraxis.cli import main
 from mythopraxis import reporting
+from mythopraxis.cli import main
 from mythopraxis.reporting import render_report
 from mythopraxis.runner import run_evaluations
 

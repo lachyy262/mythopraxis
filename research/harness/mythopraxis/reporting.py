@@ -12,7 +12,6 @@ from typing import Any
 from mythopraxis.contracts import load_contract, validate_instance
 from mythopraxis.inputs import HARD_MAX_RUNS, MAX_INPUT_BYTES
 
-
 MAX_REPORT_BYTES = 16 * MAX_INPUT_BYTES
 MAX_REPORT_CHARS = 4 * MAX_INPUT_BYTES
 MAX_REPORT_ROWS = 10000

@@ -4,7 +4,6 @@ from pathlib import Path
 from typing import Any
 
 from mythopraxis.inputs import load_yaml, named_yaml
-
 from mythopraxis.interventions import load_intervention
 from mythopraxis.rendering import render_intervention
 

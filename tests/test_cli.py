@@ -2,7 +2,6 @@ from pathlib import Path
 
 from mythopraxis.cli import main
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
