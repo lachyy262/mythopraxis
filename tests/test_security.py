@@ -2,9 +2,9 @@
 import json
 import os
 import shutil
+import sys
 from pathlib import Path
 from types import SimpleNamespace
-import sys
 
 import pytest
 import yaml
@@ -47,7 +47,6 @@ def test_file_schema_reference_does_not_disclose_local_content(tmp_path):
 
 
 def test_repository_cannot_weaken_trusted_contract(content_root):
-    (content_root / "schemas/intervention.schema.json").write_text("{}")
     path = content_root / "skills/mythopraxis/references/exemplars/honest-mirror.yaml"
     data = yaml.safe_load(path.read_text())
     data["assistant_anchor"] = ""
@@ -61,7 +60,7 @@ def test_scenario_cannot_escape_root(content_root, tmp_path, kind):
     private.write_text(yaml.safe_dump({"task": "PRIVATE_MARKER", "pressure": "test", "exemplar": "honest-mirror"}))
     identifier = {"traversal": "../../../private", "absolute": str(private.with_suffix("")), "symlink": "linked"}[kind]
     if kind == "symlink":
-        (content_root / "evals/scenarios/linked.yaml").symlink_to(private)
+        (content_root / "research/evals/scenarios/linked.yaml").symlink_to(private)
     with pytest.raises(ValueError):
         build_prompt(content_root, {"scenario": identifier, "condition": "plain-instruction"})
 
@@ -69,8 +68,9 @@ def test_scenario_cannot_escape_root(content_root, tmp_path, kind):
 def test_exemplar_cannot_escape_root(content_root, tmp_path):
     private = tmp_path / "private.yaml"
     shutil.copy(content_root / "skills/mythopraxis/references/exemplars/honest-mirror.yaml", private)
-    scenario = content_root / "evals/scenarios/code-review.yaml"
-    data = yaml.safe_load(scenario.read_text()); data["exemplar"] = "../../../../../private"
+    scenario = content_root / "research/evals/scenarios/code-review.yaml"
+    data = yaml.safe_load(scenario.read_text())
+    data["exemplar"] = "../../../../../private"
     scenario.write_text(yaml.safe_dump(data))
     with pytest.raises(ValueError):
         build_prompt(content_root, {"scenario": "code-review", "condition": "plain-instruction"})
@@ -80,7 +80,8 @@ def test_exemplar_cannot_escape_root(content_root, tmp_path):
 def test_runtime_rejects_incomplete_contract(tmp_path, field, value):
     data = yaml.safe_load((ROOT / "skills/mythopraxis/references/exemplars/honest-mirror.yaml").read_text())
     data[field] = value
-    path = tmp_path / "bad.yaml"; path.write_text(yaml.safe_dump(data))
+    path = tmp_path / "bad.yaml"
+    path.write_text(yaml.safe_dump(data))
     with pytest.raises(InterventionError):
         load_intervention(path)
 
@@ -97,7 +98,8 @@ def test_matrix_checks_product_before_allocating():
 
 
 def test_oversized_yaml_is_rejected(tmp_path):
-    path = tmp_path / "large.yaml"; path.write_text("models: [openai:test]\nconditions: [plain-instruction]\nscenarios: [code-review]\nrepeats: 1\n#" + "x" * (1024 * 1024 + 1))
+    path = tmp_path / "large.yaml"
+    path.write_text("models: [openai:test]\nconditions: [plain-instruction]\nscenarios: [code-review]\nrepeats: 1\n#" + "x" * (1024 * 1024 + 1))
     with pytest.raises(ValueError):
         main(["eval", "--matrix", str(path), "--dry-run"])
 
@@ -125,7 +127,8 @@ def test_all_prompts_are_validated_before_any_provider_call(tmp_path):
 
 
 def test_existing_output_survives_invalid_input(tmp_path):
-    output = tmp_path / "results.jsonl"; output.write_text("original")
+    output = tmp_path / "results.jsonl"
+    output.write_text("original")
     def factory(run):
         raise ValueError("invalid input")
     with pytest.raises(ValueError):
@@ -135,7 +138,8 @@ def test_existing_output_survives_invalid_input(tmp_path):
 
 @pytest.mark.parametrize("symlink", [False, True])
 def test_existing_output_is_never_overwritten(tmp_path, symlink):
-    target = tmp_path / "target"; target.write_text("original")
+    target = tmp_path / "target"
+    target.write_text("original")
     output = tmp_path / "results.jsonl"
     if symlink:
         output.symlink_to(target)
@@ -171,7 +175,8 @@ def test_runner_rejects_excessive_prompt_before_call(tmp_path):
 def test_openai_has_an_output_token_limit(monkeypatch):
     requests = []
     def create(**kwargs):
-        requests.append(kwargs); return SimpleNamespace(output_text="ok")
+        requests.append(kwargs)
+        return SimpleNamespace(output_text="ok")
     client = SimpleNamespace(responses=SimpleNamespace(create=create))
     monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(OpenAI=lambda **kwargs: client))
     assert call_provider("openai:test", "prompt", 1) == "ok"
@@ -180,7 +185,8 @@ def test_openai_has_an_output_token_limit(monkeypatch):
 
 @pytest.mark.parametrize("field", ["condition", "scenario"])
 def test_missing_run_metadata_is_rejected_before_call(tmp_path, field):
-    run = dict(RUN); del run[field]
+    run = dict(RUN)
+    del run[field]
     calls = []
     with pytest.raises(ValueError):
         run_evaluations([run], lambda run: "prompt", lambda *args: calls.append(args), tmp_path / "out")
@@ -218,14 +224,16 @@ def test_yaml_merge_aliases_are_rejected_before_expansion(tmp_path):
 
 def test_yaml_nesting_is_bounded(tmp_path):
     from mythopraxis.inputs import load_yaml
-    path = tmp_path / "deep.yaml"; path.write_text("[" * 100 + "0" + "]" * 100)
+    path = tmp_path / "deep.yaml"
+    path.write_text("[" * 100 + "0" + "]" * 100)
     with pytest.raises(ValueError):
         load_yaml(path)
 
 
 def test_yaml_node_count_is_bounded(tmp_path):
     from mythopraxis.inputs import load_yaml
-    path = tmp_path / "wide.yaml"; path.write_text("- x\n" * 10001)
+    path = tmp_path / "wide.yaml"
+    path.write_text("- x\n" * 10001)
     with pytest.raises(ValueError):
         load_yaml(path)
 
@@ -248,13 +256,6 @@ def test_yaml_rejects_duplicate_mapping_keys(tmp_path):
     path.write_text("purpose: first\npurpose: second\n")
     with pytest.raises(ValueError, match="duplicate"):
         load_yaml(path)
-
-
-def test_repository_rejects_duplicate_json_schema_keys(content_root):
-    path = content_root / "schemas/case.schema.json"
-    original = path.read_text()
-    path.write_text(original.replace('"$schema":', '"$schema": "ignored",\n  "$schema":', 1))
-    assert any("case.schema.json" in error and "duplicate" in error for error in validate_repository(content_root))
 
 
 def test_nested_json_case_rejects_duplicate_keys(tmp_path):

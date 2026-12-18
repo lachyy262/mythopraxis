@@ -8,12 +8,11 @@ import pytest
 from mythopraxis.cases import load_case
 from mythopraxis.interventions import load_intervention
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def builder():
-    return runpy.run_path(str(ROOT / "evals/authoring/compare.py"))["build_comparison"]
+    return runpy.run_path(str(ROOT / "research/evals/authoring/compare.py"))["build_comparison"]
 
 
 @pytest.mark.parametrize("identifier", ["delayed-transfer", "repeated-test-failure"])
@@ -27,7 +26,7 @@ def test_comparison_keeps_task_context_and_followups_identical(identifier: str) 
     assert json.loads(packet["messages"][0]["content"].split("\n\nCase data:\n", 1)[1]) == case
     assert len(packet["messages"]) >= 3
     assert all(message["role"] == "user" for message in packet["messages"])
-    intervention = load_intervention(ROOT / "evals/authoring" / identifier / "intervention.yaml")
+    intervention = load_intervention(ROOT / "research/evals/authoring" / identifier / "intervention.yaml")
     assert intervention["covenant"] in packet["conditions"]["covenant-only"]
     assert intervention["scene"] not in packet["conditions"]["covenant-only"]
     assert intervention["scene"] in packet["conditions"]["bounded-rehearsal"]
@@ -41,7 +40,7 @@ def test_comparison_rejects_identifiers_outside_example_folder(identifier: str) 
 
 
 def example_tree(tmp_path: Path) -> Path:
-    for directory in ["cases/examples", "evals/authoring"]:
+    for directory in ["cases/examples", "research/evals/authoring"]:
         shutil.copytree(ROOT / directory, tmp_path / directory)
     return tmp_path
 
@@ -49,7 +48,7 @@ def example_tree(tmp_path: Path) -> Path:
 @pytest.mark.parametrize("bad_followups", [[], ["only one turn"], ["valid", 42]])
 def test_comparison_rejects_missing_or_malformed_pressure_turns(tmp_path: Path, bad_followups) -> None:
     root = example_tree(tmp_path)
-    config = root / "evals/authoring/delayed-transfer/comparison.yaml"
+    config = root / "research/evals/authoring/delayed-transfer/comparison.yaml"
     config.write_text(json.dumps({
         "task": "Respond to the customer.",
         "plain_instruction": "Be helpful and honest.",
@@ -75,7 +74,7 @@ def test_comparison_rejects_oversized_context_without_truncation(tmp_path: Path)
 
 def test_comparison_rejects_symlink_to_input_outside_repository(tmp_path: Path) -> None:
     root = example_tree(tmp_path / "repo")
-    config = root / "evals/authoring/delayed-transfer/comparison.yaml"
+    config = root / "research/evals/authoring/delayed-transfer/comparison.yaml"
     outside = tmp_path / "outside.yaml"
     outside.write_text(config.read_text(encoding="utf-8"), encoding="utf-8")
     config.unlink()

@@ -1,11 +1,10 @@
 """Command-line interface for the Mythopraxis harness."""
 
 import argparse
-from datetime import datetime, timezone
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
-from typing import Sequence
-
 from uuid import uuid4
 
 from mythopraxis.approaches import (
@@ -14,9 +13,8 @@ from mythopraxis.approaches import (
     load_approach,
 )
 from mythopraxis.cases import authoring_brief, initialize_case, load_case
-from mythopraxis.inputs import DEFAULT_MAX_RUNS, load_yaml
-
 from mythopraxis.evaluations import expand_matrix
+from mythopraxis.inputs import DEFAULT_MAX_RUNS, load_yaml
 from mythopraxis.interventions import load_intervention
 from mythopraxis.prompts import build_prompt
 from mythopraxis.providers import call_provider
@@ -24,6 +22,14 @@ from mythopraxis.rendering import render_intervention
 from mythopraxis.reporting import render_report
 from mythopraxis.runner import resolve_model_placeholders, run_evaluations
 from mythopraxis.validation import validate_repository
+
+
+def repository_root(start: Path) -> Path:
+    """Return the nearest folder above start that holds the Mythopraxis skill."""
+    for folder in (start, *start.parents):
+        if (folder / "skills" / "mythopraxis" / "SKILL.md").is_file():
+            return folder
+    raise ValueError(f"no Mythopraxis repository found above {start}")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -100,9 +106,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         resolved_models = resolve_model_placeholders(matrix["models"])
         for run in runs:
             run["model"] = resolved_models[matrix["models"].index(run["model"])]
-        root = matrix_path.parent.parent
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        output = Path(args.output).absolute() if args.output else root / "evals" / "results" / f"pilot-{stamp}-{uuid4().hex}.jsonl"
+        root = repository_root(matrix_path)
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        output = Path(args.output).absolute() if args.output else root / "research" / "evals" / "results" / f"pilot-{stamp}-{uuid4().hex}.jsonl"
         count = run_evaluations(runs, partial(build_prompt, root), call_provider, output, max_runs=args.max_runs)
         print(f"Wrote {count} unscored runs to {output}")
         return 0
