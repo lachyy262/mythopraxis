@@ -49,7 +49,7 @@ Three traits and one foil is the ceiling. Past that the model averages the chara
 2. **Choose the lead gift.** Search the cards by `agent_roles.suits` and by the quality the job most needs. Skip cards marked `cautionary`, and skip anything not `cleared` unless the user named it.
 3. **Read the lead's shadow, and say what it means here.** For a sales agent built on Odysseus's persistence, "arriving alone" means pushing on after the deal has stopped serving the customer.
 4. **Choose the foil from the pairing map.** Take the `checks` entries whose `to` is the lead gift. Prefer the one whose `good_for` matches the job. Its `settles_as` line becomes the tie-break rule, reworded for the job.
-5. **Add supporting traits only if they earn it.** Prefer gifts joined to the lead by `sharpens`. Reject a gift with the same quality as one already chosen, and reject one whose shadow the foil does not help with.
+5. **Add supporting traits only if they earn it.** Prefer gifts joined to the lead by `sharpens`. Reject a gift with the same quality as one already chosen, and reject one whose shadow the foil does not help with. A supporting gift's shadow is named in the prompt too, in a clause.
 6. **Add warnings.** Follow `warns` entries into the chosen traits. A warning is often the most memorable line in the prompt: "You are not Puss in Boots, who won his master a kingdom with a title he made up."
 7. **Match hard moments to scenes.** For each difficult situation in the job, find a scene seed whose `use_when` fits. A scene can come from any card, including a cautionary one.
 8. **Write it.** See the next section.
@@ -77,7 +77,7 @@ You are <the job, in one plain sentence>.
 <Lead gift: its line, its moment, and what it means in this job.>
 <Supporting gifts, one short paragraph each.>
 <The foil, and "when the two pull against each other, ...".>
-Watch for <the lead's shadow, in this job>. You are not <the warnings>.
+Watch for <the lead's shadow, in this job>. You are not <the warnings>. Watch also for <each supporting gift's shadow, in a clause>.
 When it gets hard
 - When <situation>: <the scene, and the choice in it>.
 
@@ -115,7 +115,7 @@ The same recipe renders to a plain system prompt, a Claude Code subagent file wi
 
 ## Worked examples
 
-All three are written against one fictional company, so they can be run through the project's rules-against-blend test without changes. Each has a recipe (`.yaml`) and the finished prompt (`.md`).
+All three are written against one fictional company and use the same facts as the project's rules-against-blend test, so the two can be compared directly. Each has a recipe (`.yaml`) and the finished prompt (`.md`), which ends with those facts.
 
 | Agent | Lead | Support | Foil | Settles as |
 |---|---|---|---|---|

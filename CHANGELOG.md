@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Rebuilt the skill's Blend and Review modes on the corpus. Blend chooses from a generated casting sheet and scene index, and keeps what the agent can do, must do and must never do as plain lists. Review fills a six-row ledger, reports findings in a fixed order (lines, steps and levers, balance, costume, care) and ends with the smallest patched prompt. Both were tried on fresh agents before release.
+- The three worked blends now name every gift's shadow and end with their facts.
 - Added the character corpus: a card format, 51 character cards (the six original stories, 41 public-domain characters and 4 drafts held for cultural review), a pairing map of 110 pairs, and a generated index at `docs/corpus.md`.
 - Added the blend design (`docs/blend.md`), a recipe schema, and three worked blends for a sales assistant, a support assistant and a code reviewer.
 - `mythopraxis validate` now checks the cards, the pairing map and the blends against each other.

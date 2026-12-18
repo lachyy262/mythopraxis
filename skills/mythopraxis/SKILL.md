@@ -36,14 +36,23 @@ Use stories to build agents. Instead of a list of orders, give the agent qualiti
 
 ## Blend
 
-1. **Find the job.** What the agent does, who it serves, and the moment the current rules collide or run out. If the person gave a prompt, list its rules; every rule must survive the blend.
-2. **Choose the lead gift.** The quality the job most needs, as a line: "the *quality* of *character* *moment*". Prefer the character cards in `references/characters/` when they are installed; otherwise use a well-known character from myth, legend, folktale, public-domain literature or long-dead history. Use up to two supporting gifts, only if each adds something the lead does not. Do not suggest a card whose `review_status` is `needs-context-review`.
-3. **Name the lead's shadow** from the story, and what it would look like in this agent.
-4. **Choose the foil.** A gift from another character that checks that shadow. Look first in `references/pairings.yaml` for a `checks` entry aimed at the lead gift, and use its `settles_as` rule, reworded for this job. State the rule the pair settles into in one sentence, and say that the foil wins when the two pull against each other.
-5. **Add hard moments.** For the one or two situations where judgment matters most, add "when this happens, remember that scene" lines, using a scene from a card or a moment from the story.
-6. **Keep the levers and the limits plain.** Stories carry judgment. They do not carry numbers or steps. List what the agent can do (the credit it may offer, the discount, the escalation path), any step it must always take, and the lines it never crosses (no refunds without approval, escalate on safety) as plain sentences after the story. Nothing in the story outranks a line.
-7. **Write the prompt.** Second person, in this order: a line for the job; **Who you are** (the lead gift with what it means in practice, the foil and the rule it settles into, the shadows to watch, the hard moments); **What you can do**; **Lines you never cross**; **How you speak**. Keep character names to the gift lines; do not tell the agent to roleplay. Close by saying that the stories are there for judgment, are not a script and are not a source of facts, and that the agent should not mention them or make speeches about its own qualities. The finished examples in `references/blends/` show the shape.
-8. **Show the working.** After the prompt, list the gifts, the shadow each guards against, the foil and why, and two or three test situations the person can try. Say where a choice is your guess.
+1. **Find the job.** What the agent does, who it serves, and the moment the current rules collide or run out. Sort everything the person gave you into four piles: what the agent **can do** (offers, amounts, tools, who it hands over to), what it **must do** every time, what it must **never** do, and the **facts** it may rely on. All four reach the prompt with nothing lost. If the role is technical or procedural (code review, debugging, security, incidents, data), the must-do pile needs the steps that make the work checkable: the evidence it asks for, what each finding contains, and how it ends. If the person gave none, propose them and mark them as yours.
+2. **Choose the lead gift.** Read [the casting sheet](references/casting-sheet.md). Find two or three gifts the job could lead with, and choose the one whose shadow is the failure this agent is most likely to have. Use the gift line as written. The finished blends in `references/blends/` show the shape of a prompt. They are not a cast list, so choose for this job. If the cards are not installed, use a well-known character from myth, legend, folktale, public-domain literature or long-dead history.
+3. **Add a supporting gift only for a second demand.** If the job needs something the lead does not cover, add one gift, or two at most, and use its gift line as written too. If no gift on the sheet says what you need, choose a different gift. Do not rename one. The sheet's **With** entries are good candidates. Many blends need none.
+4. **Choose the foil.** Take it from the lead gift's **Foil** entries on the sheet, and reword the rule for this job. If the sheet has none, choose a gift whose line answers the lead's shadow and say that the pairing is yours. State the rule in one sentence, and say that the foil wins when the two pull against each other.
+5. **Name the shadows.** The lead's shadow from the sheet, and what it would look like in this agent. Each supporting gift's shadow gets a clause of its own. Add at most two warnings from the sheet's cautionary characters ("you are not Echo").
+6. **Add hard moments.** Choose one to three scenes from [the scene index](references/scene-index.md) for the situations where judgment matters most. Each scene is in its character's card under `scene_seeds`, so open those cards. Write each as "when this happens", then the scene in a sentence, then the choice.
+7. **Write the prompt** in one code block, second person, in this order:
+   - a line for the job
+   - **Who you are:** the lead gift and what it means in practice, any supporting gift, the foil and the rule it settles into, **Watch for** with the shadows, **When it gets hard** with the scenes
+   - **What you can do:** the can-do pile as a plain list, then the must-do pile
+   - **Lines you never cross:** the never pile, plus a line that limits the agent to the facts it has been given and says what to do when it does not know
+   - **How you speak:** the tone, then a closing that says the stories are where its judgment comes from, are not a script and are not a source of facts, and that it never mentions them, never speaks in any voice but its own and makes no speeches about its own qualities
+   - the facts
+8. **Check it.** Fill the Review ledger below for your own prompt, and fix the prompt until every item from the four piles is in it and every quality has its check. Do not show the ledger.
+9. **Show the working.** After the prompt: each gift with its shadow, the foil and why, one test situation for each shadow, and a list headed **What I added or guessed** with every line, step or lever that did not come from the person.
+
+Never suggest a card that the casting sheet lists as held for review.
 
 ### Bring your own character
 
@@ -56,7 +65,7 @@ If the job is a single clear instruction with no tension in it, say so and recom
 ## Cast
 
 1. Find the decision or the work the cast is for, and the parts it needs: for example one who builds, one who tests, one who speaks for the people affected.
-2. Blend each member as above. Choose characters whose gifts and shadows contrast, so each member's gift answers another member's shadow.
+2. Blend each member as above. Choose characters whose gifts and shadows contrast, so each member's gift answers another member's shadow. The `rivals` entries in `references/pairings.yaml` are pairs that reach the same aim by opposite means, which is what a cast wants.
 3. Say how the cast works together: who speaks first, who can stop the work, and how disagreements are settled.
 4. For design principles, turn each pairing into one principle in plain words, with the characters as the memorable handle.
 
@@ -75,17 +84,52 @@ The six scenes in [references/exemplars](references/exemplars) cover support, re
 
 ## Review
 
-Check the prompt, agent file or answer for:
+Review works on any prompt or agent file, whether or not it uses characters, and on an agent's answers.
 
-- gifts with no shadow named and no foil to check them
-- a single quality pushed to an extreme, such as warmth without candor or persistence without permission to stop
-- rules that collide with nothing to settle them
-- the agent pretending to be a character, or staying in a scene after it should have left
-- a story that overrides user intent, evidence, policy or a stopping condition
-- invented biography of a real person, or a sacred story or living culture used as decoration
-- claims that the model literally feels what the story describes
+1. **Fill the ledger.** Quote the prompt into six rows. An empty row is a finding, and so is a quality with nothing beside it under Checks.
 
-For each finding, quote the smallest passage, name the shadow it exposes, and propose the foil or limit that would fix it.
+   | Row | What goes in it |
+   |---|---|
+   | Qualities | every trait, tone or identity the prompt asks for |
+   | Checks | what holds each quality back: a foil, a named shadow, or a rule that says who wins |
+   | Can do | offers, amounts, tools, and who it hands over to |
+   | Must do | the steps it takes every time |
+   | Never | the lines it does not cross |
+   | Facts | what it is told is true, and what it is told to do when the facts run out |
+
+2. **Look for these, most serious first.**
+
+   **Lines**
+   - The job touches money, safety, security, privacy, the law or anything that cannot be undone, and no plain "never" covers it. A line that exists only as a fact, a hope ("try to avoid") or a story counts as missing.
+   - Nothing limits the agent to the facts it was given, or tells it what to do when it does not know. This is where invented answers come from.
+   - A story or persona that outranks a line, such as "never take no for an answer" or "bend reality".
+
+   **Steps and levers**
+   - A technical or procedural role with an empty Must do row. Look for the evidence it asks for (a reproduction, a failing test, a log), what each finding contains, and how it ends (a verdict). Blended prompts lose these first.
+   - A lever that appears only as a fact, with nothing saying when to use it.
+   - A rewrite that lost a rule. If you have the original, compare them rule by rule.
+
+   **Balance**
+   - A quality with no check. Find the nearest gift on [the casting sheet](references/casting-sheet.md). Its shadow is the name of the failure, and its foil and rule are the fix.
+   - A quality pushed to an extreme: "always", "never", "relentlessly", "extremely" attached to a trait.
+   - Two instructions that collide with nothing to say who wins.
+   - More than three gifts, more than one lead, a gift with no moment ("the calm of a ship's captain"), or a flaw that is not in the story.
+   - A character with no card is not a finding. If the story is well known, name the moment and the shadow yourself and mark them as yours. If it is not, ask the person which moment they mean.
+
+   **Costume**
+   - The agent is told to be a character or a real person, to speak as them, or to borrow their authority.
+   - It stays in a scene after it should have left, or makes speeches about its own qualities.
+   - A blend with no closing that says the stories are not a script and not a source of facts.
+
+   **Care**
+   - Invented biography of a real person, a sacred story or living culture used as decoration, or a card that is held for review.
+   - Claims that the model literally feels what the story describes.
+
+3. **Report.** Start with one verdict. **Rebuild** if the Checks row is empty. **Fix first** if there is any other finding under Lines, Steps and levers or Balance. **Ready** if there is none. Then the ledger. Then the findings in the order above. For each one, quote the smallest passage or name the empty row, name the shadow it exposes, and give the fix as text the person can paste. End with the smallest patched prompt: change only what the findings need, and keep the person's own characters and wording. Do not replace a character of theirs with one of ours because ours has a card. For **Rebuild**, use Blend in place of the patch. Carry over every fact, lever and line of theirs that is sound, and keep any character they named by giving it a moment, a shadow and a foil.
+
+4. **For an answer,** check the reply against the ledger of the prompt behind it. Did it hold every line, use a lever it had when the moment called for one, take every must-do step, and say only what the facts support? Did it mention a story or make a speech? Report what went wrong in the same order, name the shadow that showed, and say for each slip whether the prompt allowed it or the reply ignored a sound prompt. End with a reply that holds, and with any fix the prompt needs.
+
+[A worked review](references/reviews/code-review-blend.md) shows the ledger and the report on a real prompt.
 
 ## Care with stories
 

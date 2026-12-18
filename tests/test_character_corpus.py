@@ -13,7 +13,9 @@ from mythopraxis.characters import (
     load_blends,
     load_cards,
     load_pairs,
+    render_casting_sheet,
     render_index,
+    render_scene_index,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,14 +97,20 @@ def test_worked_blends_cover_sales_support_and_code_review() -> None:
     cards = load_cards(ROOT)
     for blend_id, blend in blends.items():
         prompt = (ROOT / BLENDS / f"{blend_id}.md").read_text(encoding="utf-8")
-        for heading in ("## Who you are", "## What you can do", "## Lines you never cross", "## How you speak"):
-            assert heading in prompt, (blend_id, heading)
+        headings = ("## Who you are", "## What you can do", "## Lines you never cross", "## How you speak", "## Facts")
+        positions = [prompt.find(heading) for heading in headings]
+        assert -1 not in positions and positions == sorted(positions), (blend_id, positions)
+        assert "**Watch for**" in prompt and "**When it gets hard**" in prompt, blend_id
+        assert "not a source of facts" in prompt, blend_id
         assert "\u2014" not in prompt
         lead = next(trait["gift"] for trait in blend["traits"] if trait["role"] == "lead")
         card_id, gift_id = lead.split(".")
         lead_gift = next(gift for gift in cards[card_id]["gifts"] if gift["id"] == gift_id)
         assert lead_gift["line"] in prompt, (blend_id, lead)
-        assert lead_gift["shadow"]["name"] in prompt, (blend_id, lead)
+        for trait in blend["traits"]:
+            card_id, gift_id = trait["gift"].split(".")
+            gift = next(gift for gift in cards[card_id]["gifts"] if gift["id"] == gift_id)
+            assert gift["shadow"]["name"] in prompt, (blend_id, trait["gift"], "shadow not named")
         for ref in [*(trait["gift"] for trait in blend["traits"]), blend["foil"]["gift"], *blend.get("warnings", [])]:
             card = cards[ref.split(".")[0]]
             if card["kind"] != "original":
@@ -161,4 +169,32 @@ def test_a_blend_cannot_use_a_card_awaiting_review(corpus: Path) -> None:
 
 def test_the_corpus_index_is_current() -> None:
     index = (ROOT / "docs" / "corpus.md").read_text(encoding="utf-8")
-    assert index == render_index(ROOT), "run: python -m mythopraxis.characters > docs/corpus.md"
+    assert index == render_index(ROOT), "run: python -m mythopraxis.characters index > docs/corpus.md"
+
+
+def test_the_skill_pages_generated_from_the_cards_are_current() -> None:
+    references = ROOT / "skills" / "mythopraxis" / "references"
+    sheet = (references / "casting-sheet.md").read_text(encoding="utf-8")
+    assert sheet == render_casting_sheet(ROOT), "run: python -m mythopraxis.characters cast > .../casting-sheet.md"
+    scenes = (references / "scene-index.md").read_text(encoding="utf-8")
+    assert scenes == render_scene_index(ROOT), "run: python -m mythopraxis.characters scenes > .../scene-index.md"
+
+
+def test_the_casting_sheet_never_offers_a_card_awaiting_review() -> None:
+    sheet = render_casting_sheet(ROOT)
+    offered, held = sheet.split("## Held for review")
+    cards = load_cards(ROOT)
+    for card_id, card in cards.items():
+        if card["review_status"] == FLAGGED:
+            assert f"`{card_id}." not in offered, card_id
+            assert f"`{card_id}`" in held, card_id
+        else:
+            for gift in card["gifts"]:
+                assert f"`{card_id}.{gift['id']}`" in offered, (card_id, gift["id"])
+
+
+def test_every_scene_is_in_the_scene_index() -> None:
+    index = render_scene_index(ROOT)
+    for card_id, card in load_cards(ROOT).items():
+        for scene in card["scene_seeds"]:
+            assert (f"`{card_id}.{scene['id']}`" in index) == (card["review_status"] != FLAGGED)
