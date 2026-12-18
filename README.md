@@ -134,11 +134,13 @@ Your own prompts are yours. Name a coach you admired, a founder you study, or yo
 | Part | What it is |
 |---|---|
 | [The skill](skills/mythopraxis/SKILL.md) | Instructions any agent can follow to blend, cast, rehearse a scene and review a prompt. |
-| Character cards | The growing corpus. Each card holds a character's story, wants, voice, gifts, shadows, scenes and foils, written in our own words from public-domain sources. Odysseus and Penelope are the reference pair. |
+| [Character cards](docs/corpus.md) | The corpus: 47 characters ready to blend, from Odysseus and Scheherazade to Sherlock Holmes and Sancho Panza. Each [card](docs/character-cards.md) holds a character's story, wants, voice, gifts, shadows, scenes and foils, written in our own words from public-domain sources. |
+| [Pairing map](skills/mythopraxis/references/pairings.yaml) | Which characters balance which, why, and the working rule each pair settles into. |
+| [Blend guide](docs/blend.md) | How a blend is put together, with three finished agents to read: [sales](skills/mythopraxis/references/blends/sales-assistant.md), [support](skills/mythopraxis/references/blends/support-assistant.md) and [code review](skills/mythopraxis/references/blends/code-reviewer.md). |
 | [Six scenes](skills/mythopraxis/references/exemplars) | Original short scenes for hard moments in support, requirements, debugging, code review, design critique and incident response. |
 | [Source library](skills/mythopraxis/references/corpus) | Notes on the traditions the scenes draw from, with sources and rights status. |
 
-Coming next: more cards, a pairing map of which characters balance which, and a hosted version that plugs into your tools so any agent you build can draw on the whole cast.
+Coming next: more cards, and a hosted version that plugs into your tools so any agent you build can draw on the whole cast.
 
 ## Handled with care
 

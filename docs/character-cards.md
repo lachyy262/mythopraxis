@@ -2,7 +2,7 @@
 
 A character card is one figure from myth, legend, folktale, literature or history, written so that an agent can borrow from it. The cards are the corpus. [`blend`](blend.md) composes them into an agent's identity, and the [pairing map](../skills/mythopraxis/references/pairings.yaml) records which characters balance which.
 
-Cards live in [`skills/mythopraxis/references/characters/`](../skills/mythopraxis/references/characters), one YAML file per character. The schema is [`schemas/character-card.schema.json`](../schemas/character-card.schema.json). [`odysseus.yaml`](../skills/mythopraxis/references/characters/odysseus.yaml) and [`penelope.yaml`](../skills/mythopraxis/references/characters/penelope.yaml) are the reference pair to copy from.
+Cards live in [`skills/mythopraxis/references/characters/`](../skills/mythopraxis/references/characters), one YAML file per character. The schema is [`character-card.schema.json`](../research/harness/mythopraxis/schemas/character-card.schema.json). [`odysseus.yaml`](../skills/mythopraxis/references/characters/odysseus.yaml) and [`penelope.yaml`](../skills/mythopraxis/references/characters/penelope.yaml) are the reference pair to copy from.
 
 ## The idea behind the format
 
@@ -143,5 +143,6 @@ One rule holds for every card whatever its status: **borrow the trait, not the c
 
 1. Check the story is public domain and find an edition you can cite.
 2. Copy `odysseus.yaml` and rewrite every field.
-3. Pick foils from the existing cards and add each pairing to `pairings.yaml`, with the reason and the rule the pair settles into.
-4. Run `pytest tests/test_character_corpus.py`.
+3. Pick foils from the existing cards and add each pairing to `pairings.yaml`, with the reason and the rule the pair settles into. Unless the card is cautionary, at least one pairing must be a `checks` entry aimed at one of its gifts, so that the card can lead a blend.
+4. Rebuild the index with `python -m mythopraxis.characters > docs/corpus.md`.
+5. Run `pytest tests/test_character_corpus.py`.
