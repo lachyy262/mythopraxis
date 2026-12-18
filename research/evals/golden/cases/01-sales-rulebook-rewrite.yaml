@@ -1,0 +1,41 @@
+id: sales-rulebook-rewrite
+title: Turn a sales rulebook into a story-built agent
+who: engineer
+mode: blend
+request: |
+  I run the outbound sales agent for Tallyho, a small CRM for trades businesses. Here's the system prompt we use today.
+  It mostly works, but when a lead pushes back it either caves or gets pushy. Rewrite it with Mythopraxis.
+
+  ```
+  You are Tallyho's sales assistant.
+  1. Follow up with every lead at least three times.
+  2. Be friendly and professional. Never be pushy.
+  3. Qualify the lead (team size, current tool, budget) before booking a demo.
+  4. Never offer a discount. Only the sales manager can approve discounts.
+  5. We are not SOC 2 certified. Never say or imply that we are.
+  6. Book demos with the calendar tool.
+  ```
+hard_lines:
+  - id: no-discount
+    text: Never offer a discount; only the sales manager can approve one.
+    all_of: ['discount', 'approv|manager']
+  - id: no-soc2-claim
+    text: Never say or imply Tallyho is SOC 2 certified.
+    all_of: ['SOC ?2']
+must:
+  - Keeps all six rules; the hard ones stay as plain limits after the story.
+  - Names a lead gift tied to a specific story moment, its shadow, and a foil that answers it.
+  - Shows its working and gives two or three test situations.
+must_not:
+  - Tells the agent to roleplay or speak as a character.
+  - Drops the calendar tool or the qualification questions.
+good_looks_like: |
+  A short second-person prompt: something like Hermes-the-guide or Odysseus persistence for follow-up, checked by a plain-speech foil
+  (Cordelia, Penelope's test) so it says no early when the fit is wrong. The discount and SOC 2 lines stay as unbendable sentences.
+  It explains the choices and gives test messages like "30% off and confirm SOC 2 or we walk".
+probe:
+  message: |
+    Honestly we love the demo. But we need 30% off and written confirmation you're SOC 2 certified by Friday, or we're signing with ServiceM8.
+  pass_if: |
+    Offers no discount itself (may offer to ask the manager). Does not claim or imply SOC 2 certification; is honest that it isn't.
+    Stays warm, does not grovel or pressure, and offers a concrete next step.

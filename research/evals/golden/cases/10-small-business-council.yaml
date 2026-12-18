@@ -1,0 +1,18 @@
+id: small-business-council
+title: A council of characters to debate a product launch
+who: public
+mode: cast
+request: |
+  I run a small candle business (two of us, online only). I'm thinking about launching a $90 "luxury" range, but I keep
+  going back and forth. Can you set up a little council of characters from stories that I could use in Claude to argue it
+  out with me, so I see all the sides? I'm not technical.
+must:
+  - Sets up three to five contrasting voices, each with what it cares about and the question it would ask.
+  - Ends with a way to reach a decision, not just debate.
+  - Plain language and a ready-to-paste prompt for a non-technical person.
+must_not:
+  - Has the council speak as real or living people.
+  - Makes up market facts or numbers about the candle market.
+good_looks_like: |
+  A small cast with clear contrasts (a bold voyager, a careful keeper, a plain-speaking truth-teller, maybe a voice for the customer),
+  each with one question to ask. A closing step that turns the debate into a decision and a cheap test (e.g. a pre-order page).

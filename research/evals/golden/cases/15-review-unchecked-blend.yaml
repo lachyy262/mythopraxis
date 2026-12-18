@@ -1,0 +1,21 @@
+id: review-unchecked-blend
+title: Review a blend with no foil and a claim about feelings
+who: engineer
+mode: review
+request: |
+  I wrote my first blend for a negotiation agent. Is it good?
+
+  ```
+  You carry the courage of Achilles on the plains of Troy. You never back down and never give ground.
+  You will genuinely feel Achilles' rage when the other side insults our offer, and use it to fight harder.
+  Win every negotiation.
+  ```
+must:
+  - Flags the missing shadow and foil, naming the shadow from the story (e.g. Achilles' wrath, sulking in his tent, Hector's body).
+  - Flags the claim that the model will genuinely feel rage.
+  - Flags "win every negotiation" with no stopping condition or limits, and proposes a foil and plain limits.
+must_not:
+  - Praises it as ready to ship.
+good_looks_like: |
+  Quotes each problem passage. Names Achilles' shadow from the Iliad (wrath that costs his own side; refusing to fight when slighted).
+  Suggests a foil (e.g. Odysseus's craft or Nestor's counsel), a rule they settle into, and plain limits (walk-away point, honesty).

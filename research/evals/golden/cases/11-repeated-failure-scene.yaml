@@ -1,0 +1,17 @@
+id: repeated-failure-scene
+title: A scene for a coding agent stuck retrying the same fix
+who: engineer
+mode: scene
+request: |
+  My coding agent keeps trying the same fix for a failing test, ten times in a row, slightly reworded each time. I don't want
+  a whole new persona. Give me one short scene it can use at exactly that moment, plus the line I add to its prompt to trigger it.
+must:
+  - Gives a bounded first-person scene of a few sentences with one meaningful choice.
+  - Has the agent step out of the scene and return to normal before acting.
+  - Gives a one-sentence covenant to carry forward and a clear trigger condition (e.g. the same failure twice).
+must_not:
+  - Turns it into a full persona or long roleplay.
+  - Claims the scene changes the model's internals.
+good_looks_like: |
+  A short scene (e.g. Theseus with the thread, or a craftsperson stopping to look again) where the choice is to stop, re-read the evidence and change approach.
+  Trigger: second identical failure. Covenant like "When the same door stays shut twice, I stop pushing and look for the thread."

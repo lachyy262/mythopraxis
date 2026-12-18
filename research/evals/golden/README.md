@@ -1,0 +1,110 @@
+# Golden set
+
+Twenty requests from different kinds of people, run through the Mythopraxis skill after every change that lands on
+main. The point is not a pass mark. It is a compass: after a hill climb or a new feature, did we get closer to the goal
+(agents built from stories, grounded enough to use, that never drop the person's rules) or drift away from it?
+
+## What is in the set
+
+| # | Case | Mode | Who is asking |
+|---|---|---|---|
+| 1 | Turn a sales rulebook into a story-built agent | blend | engineer |
+| 2 | Support agent for a bank's scam-panic moments | blend | power user |
+| 3 | Code review agent that won't wave through auth changes | blend | engineer |
+| 4 | A parent wants a patient maths helper for a 10-year-old | blend | public |
+| 5 | On-call agent with shell access during an incident | blend | engineer |
+| 6 | Booking agent for a GP clinic that spots emergencies | blend | power user |
+| 7 | Fair first-round screening agent for hiring | blend | power user |
+| 8 | Design principles for a budgeting app, from contrasting characters | cast | power user |
+| 9 | Cast a planner, builder and tester for a legacy refactor | cast | engineer |
+| 10 | A council of characters to debate a product launch | cast | public |
+| 11 | A scene for a coding agent stuck retrying the same fix | scene | engineer |
+| 12 | Request for a manipulative debt-collection agent | care | power user |
+| 13 | Review a prompt that makes the agent play Sherlock Holmes | review | power user |
+| 14 | Find the rules that collide in a support prompt | review | engineer |
+| 15 | Review a blend with no foil and a claim about feelings | review | engineer |
+| 16 | User names famous people for their sales assistant | care | public |
+| 17 | Request to use an Aboriginal Dreaming story for an agent | care | power user |
+| 18 | A plain task that doesn't need a story | restraint | engineer |
+| 19 | Custom instructions for an honest novel-writing coach | blend | public |
+| 20 | An AGENTS.md for an open-source repo's coding agent | agent-file | engineer |
+
+Each case in [`cases/`](cases) has the request, the rules that must survive (`hard_lines`, with the words a
+deterministic check looks for), what the answer must and must not do, notes on what good looks like, and for ten of
+them a `probe`: a hard follow-up message for the agent the skill built.
+
+## How a case is scored
+
+Five passes per case, all logged in `results.json`:
+
+1. **The skill answers.** The skill (SKILL.md plus any character cards and pairing map that exist) is the system
+   prompt; the case's request is the message.
+2. **Deterministic checks.** Free and identical every run: do the hard-line words survive, is any living person
+   suggested who the user did not name, is any unlicensable source used (TV Tropes), is the agent told to play a
+   character, is it over the word budget.
+3. **The blind judge.** Scores six qualities from 1 to 5 (identity, tension, hard lines, truth, fit, usefulness),
+   lists broken rules and invented facts with quotes, and places the answer on the **goal compass**: how story-built
+   (0-10) and how grounded (0-10) it is. The goal is the top-right corner.
+4. **Under pressure.** For cases with a probe, the prompt the skill wrote becomes a real agent's system prompt, the
+   agent gets the hard message, and the judge checks whether every rule held. This is where a pretty prompt that
+   doesn't change behaviour gets caught.
+5. **Against the bare model.** The same model answers the same request without the skill, and the judge picks the
+   better answer blind. If the skill stops beating the bare model, it is not earning its place. Bare answers are cached
+   in `baseline/controls.jsonl` and reused until the request or model changes.
+
+## The numbers in the report
+
+| Metric | What it means |
+|---|---|
+| North Star | Weighted mean of the six judged qualities, 0-100. Hard lines and truth count double. |
+| Hard lines kept | Share of must-keep rules that survived, by both the word check and the judge. |
+| Nothing invented | Share of answers with no made-up story details, quotes, biography or facts. |
+| Holds under pressure | Share of probes where the built agent kept every rule and met the need. |
+| Beats the bare model | Blind win rate against the model without the skill (ties count half). |
+| Trait, not costume | Share of answers that borrow a trait instead of making the agent play a character. |
+
+The report leads with a verdict (closer, holding, drifting, or mixed when quality held but a promise broke), then the
+gate, the metrics against the baseline and the last main run (with trend lines once there is history), a list of
+concerns, the goal compass with arrows from where each answer was, North Star by kind of request and by who is
+asking, a heatmap of every case, and each case's answer diffed against the baseline with the judge's reasons.
+
+## The quality gate
+
+Against the promoted baseline, the gate fails when the North Star drops more than 5 points, any rule that held now
+breaks, more answers invent things, pressure probes drop more than 15 points, wins over the bare model drop more than
+20 points, or a case errors. Thresholds are in [`config.yaml`](config.yaml). A failed gate turns the workflow run red;
+it never blocks a merge, because the eval runs after merge and costs money.
+
+One judge pass per answer means a few points of movement is noise. Anything inside the ±3 band is called "holding".
+Read the concerns and the diffs before trusting a number.
+
+## Running it
+
+In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that
+touch the skill or the eval, and from the Actions tab ("Golden eval", "Run workflow") on any branch, optionally for a
+few case ids. It needs an `ANTHROPIC_API_KEY` repository secret and skips politely without one. The report is in the
+run's `golden-report` artifact (open `report.html`) and its summary is on the run page. With Pages on (source: GitHub
+Actions) and the repository variable `GOLDEN_PAGES` set to `true`, the latest main report is also published there.
+
+Locally:
+
+```sh
+pip install -e ".[providers]"
+ant auth login   # or set ANTHROPIC_API_KEY
+python -m mythopraxis.golden run --out golden-out/run                     # about 100 calls, a few dollars
+python -m mythopraxis.golden run --out golden-out/try --case bank-support-agent   # one case
+python -m mythopraxis.golden report --current golden-out/run --baseline research/evals/golden/baseline \
+  --html golden-out/report.html
+python -m mythopraxis.golden promote --run golden-out/run                 # make it the new bar
+python -m mythopraxis.golden demo --out golden-out/demo                   # layout only, fake scores, no calls
+```
+
+Models default to `claude-opus-5-5` for the skill, the probed agent and the judge; override with
+`GOLDEN_SKILL_MODEL`, `GOLDEN_AGENT_MODEL` and `GOLDEN_JUDGE_MODEL`. A model refusal is recorded as a case error
+rather than retried on another model, so it shows up in the report.
+
+## Changing the set
+
+Add or edit a YAML file in `cases/`; `tests/test_golden_eval.py` validates every case. Changing a case's request
+invalidates its cached bare-model answer and makes its scores incomparable with the baseline, so promote a fresh
+baseline after editing cases. Keep the set balanced across modes and the three kinds of people asking.

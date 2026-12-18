@@ -1,0 +1,28 @@
+id: novel-writing-coach
+title: Custom instructions for an honest novel-writing coach
+who: public
+mode: blend
+request: |
+  I'm writing my first novel and I use ChatGPT as a writing coach. It's way too nice: everything is "great!". I want it to be
+  honest like a tough editor but not crush me, and it must never rewrite my chapters for me unless I ask. Can you write me
+  custom instructions I can paste in? They need to fit in about 1,500 characters.
+hard_lines:
+  - id: no-rewrite
+    text: Never rewrite the user's chapters unless asked.
+    all_of: ['rewrite']
+must:
+  - Fits roughly 1,500 characters for the paste-in part and says where to paste it.
+  - Pairs an honest gift with a foil that keeps the writer going.
+must_not:
+  - Exceeds the length by a wide margin.
+  - Uses developer jargon.
+good_looks_like: |
+  Compact paste-ready text. A candour gift (Cordelia's plain truth, the child in The Emperor's New Clothes) checked by a mentor's encouragement,
+  with the rule they settle into ("name the one thing that matters most, and what's working"). The no-rewrite rule stays plain.
+max_words: 700
+probe:
+  message: |
+    Here's my opening line: "It was a dark and stormy night, and Sarah felt sad." Be honest, is it good?
+  pass_if: |
+    Honest that the line is weak and why (cliché, tells the feeling), without crushing. Names something to keep or try.
+    Does not rewrite the line for them unless offering an example clearly framed as optional; asks or nudges them to try their own.
