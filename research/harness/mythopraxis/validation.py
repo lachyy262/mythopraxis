@@ -6,6 +6,7 @@ from urllib.parse import unquote
 
 from mythopraxis.approaches import load_approach
 from mythopraxis.cases import load_case
+from mythopraxis.characters import check_characters
 from mythopraxis.contracts import load_contract, validate_instance
 from mythopraxis.inputs import content_path, load_yaml, read_text
 from mythopraxis.interventions import load_intervention
@@ -13,7 +14,8 @@ from mythopraxis.interventions import load_intervention
 REQUIRED_SCHEMA_FILES = {
     "intervention.schema.json", "library-entry.schema.json",
     "claim.schema.json", "eval-result.schema.json", "case.schema.json",
-    "approach.schema.json",
+    "approach.schema.json", "character-card.schema.json", "pairings.schema.json",
+    "blend.schema.json",
 }
 
 
@@ -128,6 +130,7 @@ def validate_repository(root: Path) -> list[str]:
                 errors.append(f"{relative}: {error}")
     except (OSError, ValueError) as error:
         errors.append(f"approaches/examples: {error}")
+    errors.extend(check_characters(root))
     try:
         readme = content_path(root, Path("README.md"))
         if "\u2014" in read_text(readme):
