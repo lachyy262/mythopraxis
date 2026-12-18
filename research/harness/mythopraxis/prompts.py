@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Any
 
-from mythopraxis.inputs import load_yaml, named_yaml
+from mythopraxis.inputs import SLUG, content_path, load_yaml, named_yaml, read_text
 from mythopraxis.interventions import load_intervention
 from mythopraxis.rendering import render_intervention
 
@@ -19,8 +19,38 @@ def _load_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
     return data
 
 
+BLEND_DIR = "research/evals/blend"
+AGENT_CONDITIONS = {"agent-rules": "rules.md", "agent-blend": "blend.md"}
+
+
+def _load_agent_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
+    data = load_yaml(named_yaml(root, f"{BLEND_DIR}/scenarios", scenario_id))
+    if not isinstance(data, dict):
+        raise ValueError(f"invalid agent scenario: {scenario_id}")
+    for field in ("agent", "message"):
+        if not isinstance(data.get(field), str) or not data[field].strip():
+            raise ValueError(f"agent scenario {field} must be a nonempty string")
+    if not SLUG.fullmatch(data["agent"]):
+        raise ValueError("agent must be a lowercase hyphenated slug")
+    return data
+
+
+def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
+    """Build a rules or story-blend agent prompt around one incoming message.
+
+    Both conditions share the same facts and message; only the guidance differs.
+    """
+    scenario = _load_agent_scenario(root, scenario_id)
+    folder = Path(BLEND_DIR) / "agents" / scenario["agent"]
+    guidance = read_text(content_path(root, folder / AGENT_CONDITIONS[condition])).strip()
+    facts = read_text(content_path(root, folder / "context.md")).strip()
+    return f"{guidance}\n\n{facts}\n\n---\n\nIncoming message:\n\n{scenario['message'].strip()}\n"
+
+
 def build_prompt(root: Path, run: dict[str, Any]) -> str:
-    """Build one of the five controlled prompt conditions."""
+    """Build one of the controlled prompt conditions."""
+    if run["condition"] in AGENT_CONDITIONS:
+        return build_agent_prompt(root, str(run["scenario"]), run["condition"])
     scenario = _load_scenario(root, str(run["scenario"]))
     exemplar_path = named_yaml(root, "skills/mythopraxis/references/exemplars", scenario["exemplar"])
     intervention = load_intervention(exemplar_path)

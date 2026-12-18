@@ -8,6 +8,7 @@ from mythopraxis.inputs import DEFAULT_MAX_RUNS, SLUG, validate_run_limit
 CONDITIONS = {
     "plain-instruction", "generic-expert-persona", "sustained-story-persona",
     "anchored-third-person-witness", "bounded-first-person-rehearsal",
+    "agent-rules", "agent-blend",
 }
 
 
