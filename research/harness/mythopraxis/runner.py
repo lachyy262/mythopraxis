@@ -3,15 +3,18 @@ import json
 import os
 import re
 from collections.abc import Callable, Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from itertools import islice
 from pathlib import Path
 from typing import Any
 
 from mythopraxis import __version__
 from mythopraxis.inputs import (
-    DEFAULT_MAX_RUNS, MAX_PROMPT_CHARS, MAX_TOTAL_PROMPT_CHARS,
-    create_private_parents, validate_run_limit,
+    DEFAULT_MAX_RUNS,
+    MAX_PROMPT_CHARS,
+    MAX_TOTAL_PROMPT_CHARS,
+    create_private_parents,
+    validate_run_limit,
 )
 
 PromptFactory = Callable[[dict[str, Any]], str]
@@ -82,7 +85,7 @@ def run_evaluations(
                 "model": run["model"], "condition": run["condition"],
                 "scenario": run["scenario"], "seed": run["seed"], "response": response,
                 "rubric_scores": {}, "critical_failures": [], "judge_type": "unscored",
-                "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
                 "harness_version": __version__,
             }
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")

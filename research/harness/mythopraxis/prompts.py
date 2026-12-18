@@ -3,8 +3,7 @@
 from pathlib import Path
 from typing import Any
 
-from mythopraxis.inputs import content_path, load_yaml, named_yaml, read_text, SLUG
-
+from mythopraxis.inputs import SLUG, content_path, load_yaml, named_yaml, read_text
 from mythopraxis.interventions import load_intervention
 from mythopraxis.rendering import render_intervention
 

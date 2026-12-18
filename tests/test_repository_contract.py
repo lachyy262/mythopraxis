@@ -3,7 +3,6 @@ from pathlib import Path
 from mythopraxis.contracts import load_contract
 from mythopraxis.validation import find_broken_local_links, validate_instance, validate_repository
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 

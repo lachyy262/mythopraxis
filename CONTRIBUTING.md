@@ -35,6 +35,7 @@ source .venv/bin/activate && pip install -e ".[dev]"   # macOS or Linux
 pytest
 mythopraxis validate .
 mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
+pip install -c requirements-dev.txt ruff && ruff check research tests
 ```
 
 Do not run live evaluations in CI. Provider calls require explicit local credentials, model IDs, and cost authorization.
@@ -42,3 +43,10 @@ Do not run live evaluations in CI. Provider calls require explicit local credent
 ## Pull requests
 
 Explain the behavioral need, evidence status, provenance, tests, and any cultural review still required. Keep unrelated changes separate.
+
+Every pull request to `main` must pass these checks before it can merge:
+
+- **CI passed**: tests on Python 3.11 and 3.12, the repository contract, a dry-run of the evaluation matrix, `pip-audit`, `bandit`, `ruff`, `actionlint` and `zizmor`.
+- **CodeQL**: static security analysis of the Python harness and the workflows.
+
+`main` accepts changes only through pull requests, with linear history and no force pushes. The maintainer's agents may merge a pull request once every required check passes.
