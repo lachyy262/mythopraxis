@@ -37,3 +37,39 @@ jobs:
         run: pip-audit --disable-pip --no-deps -r requirements-dev.txt
       - name: Scan Python source
         run: bandit -r research/harness -q
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install linters
+        run: python -m pip install -c requirements-dev.txt ruff zizmor actionlint-py
+      - name: Lint Python
+        run: ruff check --output-format=github research tests
+      - name: Lint workflows
+        run: actionlint
+      - name: Audit workflow security
+        run: zizmor --offline --format=github .github/workflows
+
+  # Single required check for branch protection: passes only when every job above passes.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [validate, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || exit 1
+          done

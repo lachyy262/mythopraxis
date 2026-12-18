@@ -8,7 +8,6 @@ import pytest
 from mythopraxis.cases import load_case
 from mythopraxis.interventions import load_intervention
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 

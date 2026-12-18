@@ -25,6 +25,11 @@ Issues = "https://github.com/lachyy262/mythopraxis/issues"
 dev = [
   "pytest>=9.0.3,<10",
 ]
+lint = [
+  "ruff>=0.16,<0.17",
+  "zizmor>=1.33,<2",
+  "actionlint-py>=1.7,<2",
+]
 audit = [
   "pip-audit>=2.10,<3",
   "bandit>=1.9,<2",
@@ -43,3 +48,14 @@ packages = ["research/harness/mythopraxis"]
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+# Correctness-focused rules; style (line length, formatting) is not enforced.
+select = ["E4", "E7", "E9", "F", "B", "I", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mythopraxis"]

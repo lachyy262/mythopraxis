@@ -2,7 +2,6 @@ from pathlib import Path
 
 from mythopraxis.prompts import build_prompt
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
