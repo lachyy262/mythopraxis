@@ -48,6 +48,5 @@ Every pull request to `main` must pass these checks before it can merge:
 
 - **CI passed**: tests on Python 3.11 and 3.12, the repository contract, a dry-run of the evaluation matrix, `pip-audit`, `bandit`, `ruff`, `actionlint` and `zizmor`.
 - **CodeQL**: static security analysis of the Python harness and the workflows.
-- **Dependency review**: blocks newly added dependencies with known vulnerabilities of moderate severity or higher.
 
 `main` accepts changes only through pull requests, with linear history and no force pushes. The maintainer's agents may merge a pull request once every required check passes.
