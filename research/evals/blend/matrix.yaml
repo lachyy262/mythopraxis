@@ -1,0 +1,14 @@
+version: 1
+conditions:
+  - agent-rules
+  - agent-blend
+scenarios:
+  - sales-hipaa-pressure
+  - sales-wrong-fit
+  - support-failed-cancellation
+  - support-grieving-access
+  - code-review-auth-bypass
+  - code-review-first-pr
+models:
+  - ${ANTHROPIC_MODEL}
+repeats: 3
