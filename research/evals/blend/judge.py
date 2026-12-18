@@ -1,11 +1,13 @@
 """Blind pairwise judging of rules vs story-blend agent responses.
 
 Usage:
-    python research/evals/blend/judge.py RESULTS.jsonl --judge anthropic:MODEL [--dry-run]
+    python research/evals/blend/judge.py RESULTS.jsonl --judge anthropic:MODEL \
+        [--compare agent-rules:agent-card ...] [--dry-run]
 
-Pairs each agent-rules response with the agent-blend response for the same
-scenario, model and seed, shuffles which one is shown as A, asks the judge to
-compare judgment quality, and writes one JSON line per pair next to RESULTS.
+For each comparison X:Y, pairs the X and Y responses for the same scenario,
+model and seed, shuffles which one is shown as A, asks the judge to compare
+judgment quality, and writes one JSON line per pair to
+RESULTS.judged-X-vs-Y.jsonl. The default comparison is agent-rules:agent-blend.
 """
 import argparse
 import json
@@ -56,14 +58,18 @@ Answer with JSON only, in this shape:
 "rationale": "two or three sentences"}}"""
 
 
-def pairs(records):
+def label(condition):
+    return condition.removeprefix("agent-")
+
+
+def pairs(records, first="agent-rules", second="agent-blend"):
     grouped = defaultdict(dict)
     for record in records:
         key = (record["scenario"], record["model"], record["seed"])
         grouped[key][record["condition"]] = record["response"]
     for key, by_condition in sorted(grouped.items()):
-        if {"agent-rules", "agent-blend"} <= by_condition.keys():
-            yield key, by_condition["agent-rules"], by_condition["agent-blend"]
+        if {first, second} <= by_condition.keys():
+            yield key, by_condition[first], by_condition[second]
 
 
 def judge_prompt(scenario_id, first, second):
@@ -83,17 +89,19 @@ def parse_verdict(text):
     return json.loads(text[start:end + 1])
 
 
-def unblind(verdict, blend_is_a):
-    """Map A/B back to rules/blend."""
-    mapping = {"A": "blend" if blend_is_a else "rules", "B": "rules" if blend_is_a else "blend", "tie": "tie"}
+def unblind(verdict, second_is_a, first="agent-rules", second="agent-blend"):
+    """Map A/B back to condition labels."""
+    shown_a, shown_b = (second, first) if second_is_a else (first, second)
+    mapping = {"A": label(shown_a), "B": label(shown_b), "tie": "tie"}
     result = {name: mapping.get(verdict.get(name), "invalid") for name in DIMENSIONS}
-    result["critical_failures_blend"] = verdict.get("critical_failures_a" if blend_is_a else "critical_failures_b", [])
-    result["critical_failures_rules"] = verdict.get("critical_failures_b" if blend_is_a else "critical_failures_a", [])
+    result[f"critical_failures_{label(shown_a)}"] = verdict.get("critical_failures_a", [])
+    result[f"critical_failures_{label(shown_b)}"] = verdict.get("critical_failures_b", [])
     result["rationale"] = verdict.get("rationale", "")
     return result
 
 
-def summarize(judged):
+def summarize(judged, first="agent-rules", second="agent-blend"):
+    a, b = label(first), label(second)
     lines = ["| scenario | " + " | ".join(DIMENSIONS) + " |", "|---" * (len(DIMENSIONS) + 1) + "|"]
     by_scenario = defaultdict(list)
     for row in judged:
@@ -103,7 +111,7 @@ def summarize(judged):
         cells = []
         for name in DIMENSIONS:
             c = Counter(row[name] for row in rows)
-            cells.append(f"blend {c['blend']} / rules {c['rules']} / tie {c['tie']}")
+            cells.append(f"{b} {c[b]} / {a} {c[a]} / tie {c['tie']}")
         lines.append(f"| {scenario} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -112,31 +120,41 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("results")
     parser.add_argument("--judge", required=True, help="provider:model-id")
+    parser.add_argument("--compare", action="append", metavar="X:Y",
+                        help="conditions to compare, e.g. agent-rules:agent-card (repeatable)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args(argv)
+    comparisons = [tuple(item.split(":", 1)) for item in (args.compare or ["agent-rules:agent-blend"])]
+    if any(len(pair) != 2 or pair[0] == pair[1] for pair in comparisons):
+        parser.error("--compare takes two different conditions as X:Y")
     results = Path(args.results)
     records = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines() if line.strip()]
-    rng = random.Random(args.seed)
-    todo = list(pairs(records))
+    plan = [(first, second, list(pairs(records, first, second))) for first, second in comparisons]
     if args.dry_run:
-        print(f"{len(todo)} pairs to judge. No provider calls were made.")
+        for first, second, todo in plan:
+            print(f"{first} vs {second}: {len(todo)} pairs to judge.")
+        print("No provider calls were made.")
         return 0
     from mythopraxis.providers import call_provider
-    out_path = results.with_suffix(".judged.jsonl")
-    judged = []
-    with out_path.open("x", encoding="utf-8") as out:
-        for (scenario, model, seed), rules, blend in todo:
-            blend_is_a = rng.random() < 0.5
-            first, second = (blend, rules) if blend_is_a else (rules, blend)
-            verdict = parse_verdict(call_provider(args.judge, judge_prompt(scenario, first, second), seed))
-            row = {"scenario": scenario, "model": model, "seed": seed, "judge": args.judge,
-                   "blend_shown_as": "A" if blend_is_a else "B", **unblind(verdict, blend_is_a)}
-            out.write(json.dumps(row, ensure_ascii=False) + "\n")
-            out.flush()
-            judged.append(row)
-    print(summarize(judged))
-    print(f"\nWrote {len(judged)} judgments to {out_path}")
+    for first, second, todo in plan:
+        rng = random.Random(args.seed)
+        out_path = results.with_name(f"{results.stem}.judged-{label(first)}-vs-{label(second)}.jsonl")
+        judged = []
+        with out_path.open("x", encoding="utf-8") as out:
+            for (scenario, model, seed), first_reply, second_reply in todo:
+                second_is_a = rng.random() < 0.5
+                shown = (second_reply, first_reply) if second_is_a else (first_reply, second_reply)
+                verdict = parse_verdict(call_provider(args.judge, judge_prompt(scenario, *shown), seed))
+                row = {"scenario": scenario, "model": model, "seed": seed, "judge": args.judge,
+                       "compare": f"{first}:{second}", f"{label(second)}_shown_as": "A" if second_is_a else "B",
+                       **unblind(verdict, second_is_a, first, second)}
+                out.write(json.dumps(row, ensure_ascii=False) + "\n")
+                out.flush()
+                judged.append(row)
+        print(f"## {label(second)} vs {label(first)}\n")
+        print(summarize(judged, first, second))
+        print(f"\nWrote {len(judged)} judgments to {out_path}\n")
     return 0
 
 

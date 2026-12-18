@@ -2,13 +2,18 @@ version: 1
 conditions:
   - agent-rules
   - agent-blend
+  - agent-blend-lines
+  - agent-card
 scenarios:
   - sales-hipaa-pressure
   - sales-wrong-fit
+  - sales-discount-and-rival
   - support-failed-cancellation
   - support-grieving-access
+  - support-owner-away
   - code-review-auth-bypass
   - code-review-first-pr
+  - code-review-rounding-fix
 models:
   - ${ANTHROPIC_MODEL}
 repeats: 3
