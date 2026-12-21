@@ -20,7 +20,7 @@ Everything else in a blend is there to make those three sentences hold up in a r
 4. **The foil is aimed, not added.** A foil is chosen because the pairing map says its gift checks the lead's shadow. A second nice quality that does not touch the shadow is only another adjective.
 5. **Stories for judgment, lists for levers, rules for lines.** A story is good at telling an agent who to be when its instructions collide. It is bad at reminding the agent that it may issue a $20 credit, that it must end with a verdict, or that it may never promise a refund. Those stay as short plain lists underneath the story.
 
-The fifth idea comes from the project's first test of blends against rules. Blended agents won on judgment and manner, and held every hard line. They also forgot a concrete lever the rules had named, skipped a required step, and once invented a fact. So blend keeps three things out of the story on purpose: what the agent can do, what it must always do, and what it must never do.
+The fifth idea comes from the project's first test of blends against rules. A blind judge preferred the blended agents on judgment and manner, though [the test cannot say whether the story was the reason](research.md#the-rules-vs-blend-test). They also forgot a concrete lever the rules had named, skipped a required step, and invented a fact in two reviews. So blend keeps three things out of the story on purpose: what the agent can do, what it must always do, and what it must never do.
 
 ## What a blend is made of
 
@@ -181,7 +181,7 @@ When blend runs as a tool on a server, it should return the material and let the
 
 ## Open questions
 
-- **Is the standing identity the default?** This design assumes yes, with Scene kept for one-off moments. The first test supports that for sales, support and review feedback, and is less clear for procedure-heavy work such as security review.
+- **Is the standing identity the default?** This design assumes yes, with Scene kept for one-off moments. The first test leaned that way for sales, support and review feedback, but it did not isolate the story, and the blend lost the security review.
 - **Does the pairing map generalise?** The 110 pairings are editorial judgments. The test worth running next is whether a foil picked from the map beats a foil picked at random.
 - **How much story is enough?** The examples spend one short paragraph per gift. It is untested whether a single line does as well.
 - **None of the three example prompts has been run yet.** They were written from the cards by following the steps above. The test harness is the place to find out how they do.

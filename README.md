@@ -72,14 +72,14 @@ Three ideas do most of the work.
 
 **A trait is a quality in a moment.** "Persistence" is a word. "The persistence of Odysseus on the long road home" is a pattern with stakes, a mood and an ending. One character can give you several different things: Odysseus in the Cyclops's cave is resourcefulness, and Odysseus tied to the mast is foresight about his own weakness.
 
-**Every gift has a shadow, and the foil answers it.** A strength with nothing to check it becomes a failure: persistence turns into pressure, discernment turns into testing that never ends. The shadow tells you how your agent is likely to go wrong. The foil is chosen to stop it.
+**Every gift has a shadow, and the foil answers it.** A strength with nothing to check it becomes a failure: persistence turns into pressure, discernment turns into testing that never ends. The shadow gives you a failure to watch for and test. The foil is chosen to answer it.
 
 **Borrow the trait, not the costume.** A blended agent carries a character's gift. It does not pretend to be the character, talk in their voice to your users, or claim their authority. Your customer meets a good sales agent, not someone roleplaying a Greek king.
 
 ## Who it's for
 
-- **Engineers building agents.** Write system prompts, agent files and design principles that hold up when instructions collide, and get a named list of the ways each agent is likely to fail.
-- **People who want more out of AI.** Turn a vague "I want it to be more like..." into a prompt that actually changes how the model behaves.
+- **Engineers building agents.** Write system prompts, agent files and design principles made for the moments when instructions collide, each with a named list of failures to watch for.
+- **People who want more out of AI.** Turn a vague "I want it to be more like..." into a prompt with a clear character, one you can read, try and adjust.
 - **Anyone who likes a good story.** If you can say "I want it to be brave like this, but careful like that", you can build an agent.
 
 ## Try it
@@ -157,9 +157,13 @@ Read [the provenance policy](PROVENANCE.md) before contributing source material.
 
 ## Does it work?
 
-That is the right question, and it is still open. The bet behind Mythopraxis is that an agent built from a story keeps its judgment better than one built from rules alone when the instructions run out. We test that in the open, publish what we find, and keep the negative results.
+The first result is encouraging, and the question is still open. The bet behind Mythopraxis is that an agent built from a story keeps its judgment better than one built from rules alone when the instructions run out.
 
-The research side, including the evaluation harness, the claims register and the reading behind the method, lives on its own page: **[Research](docs/research.md)**.
+In our first small test, a blind AI judge preferred the story-built agent in 16 of 18 comparisons with a rules list. But those story prompts also contained plain advice that the rules lacked, so we can't yet say whether the story made the difference. The story-built agents also dropped some steps the rules had spelled out, which is why a blend now keeps its tools, required steps and hard limits as plain lists.
+
+[Read the full result and its limits](docs/research.md#the-rules-vs-blend-test). We test in the open and keep the negative results.
+
+The rest of the research side, including the evaluation harness, the claims register and the reading behind the method, lives on its own page: **[Research](docs/research.md)**.
 
 ## Repository map
 
