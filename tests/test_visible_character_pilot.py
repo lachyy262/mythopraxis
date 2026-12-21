@@ -45,7 +45,7 @@ def test_an_answer_that_is_not_a_full_matching_is_rejected():
 
 
 def test_companions_use_cleared_cards_and_a_checks_pair():
-    pairs = {p["id"]: p for p in yaml.safe_load((REFERENCES / "pairings.yaml").read_text(encoding="utf-8"))["pairings"]}
+    pairs = {p["id"]: p for p in yaml.safe_load((REFERENCES / "pairings.yaml").read_text(encoding="utf-8"))["pairs"]}
     for companion in COMPANIONS["companions"]:
         pair = pairs[companion["pairing"]]
         assert (pair["kind"], pair["from"], pair["to"]) == ("checks", companion["foil"], companion["gift"])
@@ -56,7 +56,8 @@ def test_companions_use_cleared_cards_and_a_checks_pair():
             assert gift_id in {g["id"] for g in card["gifts"]}
 
 
-def test_published_table_matches_the_stored_answers():
+def test_published_tables_match_the_stored_answers():
     results = json.loads((PILOT / "results/results.json").read_text(encoding="utf-8"))
-    table = score.table(results)
-    assert table in (PILOT / "README.md").read_text(encoding="utf-8")
+    readme = (PILOT / "README.md").read_text(encoding="utf-8")
+    assert score.table(results) in readme
+    assert score.feel_table(results) in readme

@@ -45,6 +45,19 @@ def table(results: dict) -> str:
     return "\n".join(rows)
 
 
+def feel_table(results: dict) -> str:
+    """Build the Markdown table of how different three replies to one decision felt, from 1 to 5."""
+    rows = ["| Condition | Opus | Sonnet | Average |", "| --- | --- | --- | --- |"]
+    averages = {}
+    for name, readers in results["feel"].items():
+        opus, sonnet = (sum(readers[r].values()) / len(readers[r]) for r in ("Opus", "Sonnet"))
+        averages[name] = (opus, sonnet, (opus + sonnet) / 2)
+    for name, values in sorted(averages.items(), key=lambda item: -item[1][2]):
+        rows.append(f"| {name} | " + " | ".join(f"{value:.2f}" for value in values) + " |")
+    return "\n".join(rows)
+
+
 if __name__ == "__main__":
     stored = Path(__file__).with_name("results") / "results.json"
-    print(table(json.loads(stored.read_text(encoding="utf-8"))))
+    data = json.loads(stored.read_text(encoding="utf-8"))
+    print(table(data), feel_table(data), sep="\n\n")
