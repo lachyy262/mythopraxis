@@ -9,7 +9,7 @@ CONDITIONS = {
     "plain-instruction", "generic-expert-persona", "sustained-story-persona",
     "anchored-third-person-witness", "bounded-first-person-rehearsal",
     "agent-rules", "agent-blend", "agent-blend-lines", "agent-card",
-    "agent-no-names", "agent-one-line",
+    "agent-no-names", "agent-one-line", "agent-job-only", "agent-plain-line",
 }
 
 
