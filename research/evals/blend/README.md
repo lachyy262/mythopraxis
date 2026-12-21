@@ -17,6 +17,22 @@ Each agent faces two messages. One is a case the rules name directly. The other 
 
 Three more scenarios (`held_out: true`) were written after the card-built prompts, so those prompts could not have been tuned to them: `sales-discount-and-rival`, `support-owner-away` and `code-review-rounding-fix`. Compare results on the held-out three separately from the first six, because the card-built prompts and `lines.md` were written knowing the first six.
 
+## Do the names matter?
+
+The first test compared a blend with a rules list, so it could not say whether the story did the work or the plain advice written around it. Two more conditions separate them, in [`names-matrix.yaml`](names-matrix.yaml):
+
+- `agent-no-names` (`no-names.md`): the hand-written blend with its characters and story references taken out. The advice stays, at the same length.
+- `agent-one-line` (`one-line.md`): the characters alone in one sentence, so the model has to supply the rest.
+
+They are compared with the `agent-rules` and `agent-blend` replies from the main matrix. A scenario goes to the version that wins at least two of its three `overall` verdicts. The reading was fixed before the run:
+
+- **The characters add something** if the blend takes at least 7 of 9 scenarios from `agent-no-names`.
+- **The advice did the work** if `agent-no-names` takes at least as many scenarios as the blend, and also takes at least 7 of 9 from `agent-rules`.
+- **One line is enough** if `agent-one-line` takes at least as many scenarios as the blend.
+- Anything else is inconclusive, and needs more scenarios rather than more repeats.
+
+To judge them, put the new replies in one file with the `agent-rules` and `agent-blend` replies from the same agent model, then run `judge.py` with `--compare agent-blend:agent-no-names --compare agent-blend:agent-one-line --compare agent-rules:agent-no-names`.
+
 ## Running it
 
 Live runs need provider credentials and cost money. Dry runs make no calls.
