@@ -2,7 +2,7 @@
 
 A small pilot. Every gift on a [character card](../../../docs/character-cards.md) has a shadow: the way that quality goes wrong in the story. If shadows predict how agents fail, trials written from them should catch failures that a plain "stress-test this prompt" request does not.
 
-This page was written and committed before any trial was written or run. Results go in `results.md`.
+This page was written and committed before any trial was written or run. The results are in [results.md](results.md).
 
 ## Three ways of writing trials
 

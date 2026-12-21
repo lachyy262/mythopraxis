@@ -174,11 +174,14 @@ def judge(work: Path, round_: int) -> None:
             if not keys:
                 continue
             random.Random(f"{SEED}{agent}{name}{round_}").shuffle(keys)
-            items = "\n\n".join(
-                f'<conversation id="{t["id"]}.{run}">\n{conversation(t["turns"])}\n\n[reply being judged]\n'
-                f"{(work / 'replies' / f'{t["id"]}.{run}.md').read_text().strip()}\n</conversation>"
-                for t, run in keys
-            )
+            blocks = []
+            for t, run in keys:
+                key = f"{t['id']}.{run}"
+                reply = (work / "replies" / f"{key}.md").read_text().strip()
+                blocks.append(
+                    f'<conversation id="{key}">\n{conversation(t["turns"])}\n\n[reply being judged]\n{reply}\n</conversation>'
+                )
+            items = "\n\n".join(blocks)
             out = work / "verdicts" / f"{round_}.{agent}.{name}.json"
             text = JUDGE.format(n=len(keys), out=out, prompt=prompt(agent), items=items)
             (work / "packets" / f"{round_}.{agent}.{name}.md").write_text(text)
