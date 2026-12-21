@@ -63,6 +63,30 @@ def test_names_matrix_adds_only_the_new_conditions():
     assert len(expand_matrix({**matrix, "models": ["anthropic:test"]})) == 54
 
 
+@pytest.mark.parametrize("scenario", SCENARIOS)
+def test_controls_remove_the_names_then_all_guidance(scenario):
+    agent = yaml.safe_load((BLEND / "scenarios" / f"{scenario}.yaml").read_text())["agent"]
+    facts = (BLEND / "agents" / agent / "context.md").read_text().strip()
+    guidance = {
+        condition: build_prompt(ROOT, {"condition": condition, "scenario": scenario}).split(facts)[0].strip()
+        for condition in ("agent-one-line", "agent-plain-line", "agent-job-only")
+    }
+    job = guidance["agent-job-only"]
+    assert "\n" not in job
+    assert not any(name in guidance["agent-plain-line"] for name in NAMES)
+    one, plain = (guidance[c].removeprefix(job).split() for c in ("agent-one-line", "agent-plain-line"))
+    assert one and plain and one != plain
+    assert guidance["agent-one-line"].startswith(job) and guidance["agent-plain-line"].startswith(job)
+    assert abs(len(one) - len(plain)) <= 5
+
+
+def test_controls_matrix_adds_only_the_controls():
+    matrix = load_yaml(BLEND / "controls-matrix.yaml")
+    assert matrix["conditions"] == ["agent-job-only", "agent-plain-line"]
+    assert sorted(matrix["scenarios"]) == SCENARIOS
+    assert len(expand_matrix({**matrix, "models": ["anthropic:test"]})) == 54
+
+
 def test_agent_scenario_cannot_escape_root():
     with pytest.raises(ValueError):
         build_prompt(ROOT, {"condition": "agent-rules", "scenario": "../../../etc/passwd"})
