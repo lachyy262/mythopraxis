@@ -21,7 +21,9 @@ def _load_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
 
 BLEND_DIR = "research/evals/blend"
 CARD_DIR = "skills/mythopraxis/references/blends"
-AGENT_CONDITIONS = {"agent-rules", "agent-blend", "agent-blend-lines", "agent-card"}
+AGENT_CONDITIONS = {
+    "agent-rules", "agent-blend", "agent-blend-lines", "agent-card", "agent-no-names", "agent-one-line",
+}
 CARD_BLENDS = {
     "sales": "sales-assistant",
     "support": "support-assistant",
@@ -55,6 +57,10 @@ def _agent_guidance(root: Path, agent: str, condition: str) -> str:
         return read_text(content_path(root, folder / "rules.md"))
     if condition == "agent-blend":
         return read_text(content_path(root, folder / "blend.md"))
+    if condition == "agent-no-names":
+        return read_text(content_path(root, folder / "no-names.md"))
+    if condition == "agent-one-line":
+        return read_text(content_path(root, folder / "one-line.md"))
     if condition == "agent-blend-lines":
         blend = read_text(content_path(root, folder / "blend.md")).strip()
         lines = read_text(content_path(root, folder / "lines.md")).strip()
@@ -72,7 +78,8 @@ def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
 
     Every condition shares the same facts and message; only the guidance differs:
     a rules list, a hand-written blend, that blend plus plain lists of levers,
-    steps and limits, or the blend built from the character corpus.
+    steps and limits, the blend built from the character corpus, the hand-written
+    blend with its characters removed, or the characters alone in one line.
     """
     scenario = _load_agent_scenario(root, scenario_id)
     guidance = _agent_guidance(root, scenario["agent"], condition).strip()

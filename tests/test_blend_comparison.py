@@ -9,6 +9,7 @@ from mythopraxis.evaluations import expand_matrix
 from mythopraxis.inputs import load_yaml
 from mythopraxis.prompts import build_prompt
 
+NAMES = ("Hermes", "Cordelia", "Penelope", "Portia", "Daedalus", "Mentor", "Telemachus", "Icarus", "Venice")
 ROOT = Path(__file__).resolve().parents[1]
 BLEND = ROOT / "research/evals/blend"
 SCENARIOS = sorted(path.stem for path in (BLEND / "scenarios").glob("*.yaml"))
@@ -38,6 +39,28 @@ def test_conditions_share_facts_and_message(scenario):
     assert lines.startswith(blend.split("\n\n## Facts")[0])
     assert "## Lines you never cross" in lines and "## Lines you never cross" in card
     assert not card.startswith("---")
+
+
+@pytest.mark.parametrize("scenario", SCENARIOS)
+def test_names_conditions_isolate_the_characters(scenario):
+    data = yaml.safe_load((BLEND / "scenarios" / f"{scenario}.yaml").read_text())
+    facts = (BLEND / "agents" / data["agent"] / "context.md").read_text().strip()
+    guidance = {}
+    for condition in ("agent-blend", "agent-no-names", "agent-one-line"):
+        prompt = build_prompt(ROOT, {"condition": condition, "scenario": scenario})
+        assert facts in prompt and prompt.endswith(data["message"].strip() + "\n")
+        guidance[condition] = prompt.split(facts)[0]
+    assert not any(name in guidance["agent-no-names"] for name in NAMES)
+    assert sum(name in guidance["agent-one-line"] for name in NAMES) >= 2
+    blend, no_names = (len(guidance[c].split()) for c in ("agent-blend", "agent-no-names"))
+    assert abs(blend - no_names) <= 0.1 * blend
+
+
+def test_names_matrix_adds_only_the_new_conditions():
+    matrix = load_yaml(BLEND / "names-matrix.yaml")
+    assert matrix["conditions"] == ["agent-no-names", "agent-one-line"]
+    assert sorted(matrix["scenarios"]) == SCENARIOS
+    assert len(expand_matrix({**matrix, "models": ["anthropic:test"]})) == 54
 
 
 def test_agent_scenario_cannot_escape_root():
