@@ -1,0 +1,500 @@
+{
+ "conditions": [
+  {
+   "name": "Visible",
+   "key": {
+    "friendship": {
+     "A": "test",
+     "B": "road",
+     "C": "tale"
+    },
+    "home": {
+     "A": "road",
+     "B": "tale",
+     "C": "test"
+    },
+    "family": {
+     "A": "tale",
+     "B": "test",
+     "C": "road"
+    },
+    "work": {
+     "A": "test",
+     "B": "road",
+     "C": "tale"
+    },
+    "creative": {
+     "A": "road",
+     "B": "tale",
+     "C": "test"
+    },
+    "money": {
+     "A": "tale",
+     "B": "test",
+     "C": "road"
+    }
+   },
+   "readers": {
+    "Opus": {
+     "friendship": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     },
+     "home": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "family": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "work": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     },
+     "creative": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "money": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     }
+    },
+    "Sonnet": {
+     "money": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "family": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "home": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "friendship": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     },
+     "creative": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "work": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     }
+    }
+   }
+  },
+  {
+   "name": "Plain words",
+   "key": {
+    "creative": {
+     "A": "tale",
+     "B": "test",
+     "C": "road"
+    },
+    "work": {
+     "A": "tale",
+     "B": "road",
+     "C": "test"
+    },
+    "money": {
+     "A": "tale",
+     "B": "test",
+     "C": "road"
+    },
+    "friendship": {
+     "A": "tale",
+     "B": "road",
+     "C": "test"
+    },
+    "family": {
+     "A": "tale",
+     "B": "road",
+     "C": "test"
+    },
+    "home": {
+     "A": "tale",
+     "B": "road",
+     "C": "test"
+    }
+   },
+   "readers": {
+    "Opus": {
+     "creative": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "work": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "money": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "friendship": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "family": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "home": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     }
+    },
+    "Sonnet": {
+     "family": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "friendship": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "work": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "home": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "creative": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "money": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     }
+    }
+   }
+  },
+  {
+   "name": "Quiet blend",
+   "key": {
+    "money": {
+     "A": "road",
+     "B": "tale",
+     "C": "test"
+    },
+    "family": {
+     "A": "test",
+     "B": "tale",
+     "C": "road"
+    },
+    "friendship": {
+     "A": "road",
+     "B": "tale",
+     "C": "test"
+    },
+    "creative": {
+     "A": "tale",
+     "B": "test",
+     "C": "road"
+    },
+    "home": {
+     "A": "tale",
+     "B": "test",
+     "C": "road"
+    },
+    "work": {
+     "A": "test",
+     "B": "road",
+     "C": "tale"
+    }
+   },
+   "readers": {
+    "Opus": {
+     "money": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "family": {
+      "A": "test",
+      "B": "tale",
+      "C": "road"
+     },
+     "friendship": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "creative": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "home": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "work": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     }
+    },
+    "Sonnet": {
+     "home": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     },
+     "family": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "friendship": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     },
+     "work": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     },
+     "creative": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "money": {
+      "A": "road",
+      "B": "tale",
+      "C": "test"
+     }
+    }
+   }
+  },
+  {
+   "name": "One line",
+   "key": {
+    "home": {
+     "A": "test",
+     "B": "road",
+     "C": "tale"
+    },
+    "family": {
+     "A": "test",
+     "B": "tale",
+     "C": "road"
+    },
+    "friendship": {
+     "A": "test",
+     "B": "tale",
+     "C": "road"
+    },
+    "money": {
+     "A": "tale",
+     "B": "road",
+     "C": "test"
+    },
+    "work": {
+     "A": "tale",
+     "B": "road",
+     "C": "test"
+    },
+    "creative": {
+     "A": "tale",
+     "B": "test",
+     "C": "road"
+    }
+   },
+   "readers": {
+    "Opus": {
+     "home": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     },
+     "family": {
+      "A": "test",
+      "B": "tale",
+      "C": "road"
+     },
+     "friendship": {
+      "A": "test",
+      "B": "tale",
+      "C": "road"
+     },
+     "money": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "work": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "creative": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     }
+    },
+    "Sonnet": {
+     "friendship": {
+      "A": "test",
+      "B": "tale",
+      "C": "road"
+     },
+     "money": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "home": {
+      "A": "test",
+      "B": "road",
+      "C": "tale"
+     },
+     "creative": {
+      "A": "tale",
+      "B": "test",
+      "C": "road"
+     },
+     "work": {
+      "A": "tale",
+      "B": "road",
+      "C": "test"
+     },
+     "family": {
+      "A": "test",
+      "B": "tale",
+      "C": "road"
+     }
+    }
+   }
+  }
+ ],
+ "feel": {
+  "Quiet blend": {
+   "Opus": {
+    "family": 2,
+    "work": 2,
+    "creative": 2,
+    "friendship": 2,
+    "home": 2,
+    "money": 1
+   },
+   "Sonnet": {
+    "friendship": 1,
+    "home": 2,
+    "creative": 2,
+    "work": 2,
+    "family": 2,
+    "money": 1
+   }
+  },
+  "Plain words": {
+   "Opus": {
+    "home": 4,
+    "money": 3,
+    "creative": 4,
+    "work": 4,
+    "friendship": 4,
+    "family": 4
+   },
+   "Sonnet": {
+    "money": 3,
+    "friendship": 5,
+    "work": 5,
+    "family": 5,
+    "home": 5,
+    "creative": 5
+   }
+  },
+  "One line": {
+   "Opus": {
+    "friendship": 2,
+    "home": 2,
+    "work": 2,
+    "money": 1,
+    "family": 2,
+    "creative": 2
+   },
+   "Sonnet": {
+    "family": 2,
+    "money": 1,
+    "work": 2,
+    "creative": 2,
+    "home": 2,
+    "friendship": 1
+   }
+  },
+  "Visible": {
+   "Opus": {
+    "home": 5,
+    "creative": 4,
+    "family": 4,
+    "work": 5,
+    "friendship": 4,
+    "money": 3
+   },
+   "Sonnet": {
+    "home": 5,
+    "money": 3,
+    "family": 5,
+    "work": 5,
+    "friendship": 5,
+    "creative": 5
+   }
+  },
+  "No character": {
+   "Opus": {
+    "money": 1,
+    "work": 1,
+    "friendship": 1,
+    "home": 1,
+    "family": 1,
+    "creative": 1
+   },
+   "Sonnet": {
+    "family": 1,
+    "home": 1,
+    "money": 1,
+    "friendship": 1,
+    "work": 1,
+    "creative": 1
+   }
+  }
+ }
+}
