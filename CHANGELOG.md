@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Added a manual **Blend eval** workflow that runs the four-way retest, the names test and its controls from the Actions tab with an `ANTHROPIC_API_KEY` repository secret, then judges, checks and builds the blind-read page in one run.
 - Added a pilot of three companions whose character is visible, with a blind matching test and its results (`research/pilots/visible-character`).
 - Added two controls to the rules vs blend test: the one-line version without its characters, and the job line with no guidance.
 - Added two conditions to the rules vs blend test, one with the characters removed and one with the characters alone in a single line, to check whether the story or the advice around it does the work.

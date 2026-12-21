@@ -1,0 +1,162 @@
+name: Blend eval
+
+# Runs the rules vs story-blend test (research/evals/blend) against the live API.
+# Manual only: start it from the Actions tab. It needs an ANTHROPIC_API_KEY repository secret
+# and skips cleanly without one. "both" runs the four-way retest (matrix.yaml, 108 replies), the
+# names test (names-matrix.yaml, 54 replies) and, once it exists, the controls
+# (controls-matrix.yaml, 54 replies) together, so they share the rules and blend replies, then
+# judges nine comparisons (243 calls). Expect roughly $7 for "both" and $3 for "retest".
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: "Which tests to run"
+        type: choice
+        options:
+          - both
+          - retest
+        default: both
+      agent_model:
+        description: "Model that plays the agents (provider:model-id)"
+        required: false
+        default: "anthropic:claude-sonnet-5-5"
+      judge_model:
+        description: "Blind pairwise judge (provider:model-id)"
+        required: false
+        default: "anthropic:claude-opus-5-5"
+      extra_matrices:
+        description: "Extra matrix files to run as well, separated by spaces (optional)"
+        required: false
+        default: ""
+      extra_compares:
+        description: "Extra judge comparisons X:Y, separated by spaces (optional)"
+        required: false
+        default: ""
+      blind_compare:
+        description: "Pair of conditions for the human blind-read page (X:Y)"
+        required: false
+        default: "agent-rules:agent-card"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blend-eval
+  cancel-in-progress: false
+
+jobs:
+  blend:
+    name: Blend test
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-dev.txt -e ".[providers]"
+      - name: Check for the API key
+        id: key
+        env:
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          echo "present=$HAS_KEY" >> "$GITHUB_OUTPUT"
+          if [ "$HAS_KEY" != "true" ]; then
+            {
+              echo "## Blend test skipped"
+              echo "Add an \`ANTHROPIC_API_KEY\` repository secret to run it (see research/evals/blend/README.md)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Plan the run
+        id: plan
+        if: steps.key.outputs.present == 'true'
+        env:
+          TESTS: ${{ inputs.tests }}
+          EXTRA_MATRICES: ${{ inputs.extra_matrices }}
+          EXTRA_COMPARES: ${{ inputs.extra_compares }}
+        run: |
+          matrices="research/evals/blend/matrix.yaml"
+          compares="agent-rules:agent-card agent-blend:agent-card agent-blend:agent-blend-lines"
+          if [ "$TESTS" = "both" ]; then
+            matrices="$matrices research/evals/blend/names-matrix.yaml"
+            compares="$compares agent-blend:agent-no-names agent-blend:agent-one-line agent-rules:agent-no-names"
+            if [ -f research/evals/blend/controls-matrix.yaml ]; then
+              matrices="$matrices research/evals/blend/controls-matrix.yaml"
+              compares="$compares agent-one-line:agent-plain-line agent-blend:agent-job-only agent-rules:agent-job-only"
+            fi
+          fi
+          for matrix in $EXTRA_MATRICES; do
+            case "$matrix" in
+              research/evals/blend/*.yaml) matrices="$matrices $matrix" ;;
+              *) echo "::error::Extra matrices must be YAML files under research/evals/blend/"; exit 1 ;;
+            esac
+          done
+          for pair in $EXTRA_COMPARES; do
+            case "$pair" in
+              agent-*:agent-*) compares="$compares $pair" ;;
+              *) echo "::error::Extra comparisons look like agent-x:agent-y"; exit 1 ;;
+            esac
+          done
+          {
+            echo "matrices=$matrices"
+            echo "compares=$compares"
+          } >> "$GITHUB_OUTPUT"
+          mkdir -p blend-out
+          for matrix in $matrices; do mythopraxis eval --matrix "$matrix" --dry-run; done
+      - name: Run the agents
+        if: steps.key.outputs.present == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ inputs.agent_model }}
+          MATRICES: ${{ steps.plan.outputs.matrices }}
+        run: |
+          i=0
+          for matrix in $MATRICES; do
+            i=$((i + 1))
+            mythopraxis eval --matrix "$matrix" --output "blend-out/part-$i.jsonl"
+          done
+          cat blend-out/part-*.jsonl > blend-out/results.jsonl
+          rm blend-out/part-*.jsonl
+          echo "Replies: $(wc -l < blend-out/results.jsonl)"
+      - name: Check the replies without a judge
+        if: steps.key.outputs.present == 'true'
+        run: |
+          python research/evals/blend/checks.py blend-out/results.jsonl --out blend-out/checks.md
+          {
+            echo "## Rule checks"
+            cat blend-out/checks.md
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the blind-read page
+        if: steps.key.outputs.present == 'true'
+        env:
+          BLIND_COMPARE: ${{ inputs.blind_compare }}
+        run: python research/evals/blend/blind_read.py blend-out/results.jsonl --compare "$BLIND_COMPARE" --out blend-out/blind-read.html
+      - name: Judge the pairs
+        if: steps.key.outputs.present == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JUDGE_MODEL: ${{ inputs.judge_model }}
+          COMPARES: ${{ steps.plan.outputs.compares }}
+        run: |
+          args=()
+          for pair in $COMPARES; do args+=(--compare "$pair"); done
+          python research/evals/blend/judge.py blend-out/results.jsonl --judge "$JUDGE_MODEL" "${args[@]}" | tee blend-out/judged.md
+          {
+            echo "## Blind judge"
+            cat blend-out/judged.md
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the results
+        if: always() && steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blend-results
+          path: blend-out
+          if-no-files-found: ignore
+          retention-days: 90
