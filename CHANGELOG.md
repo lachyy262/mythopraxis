@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Added a manual **Blend eval** workflow that runs the four-way retest and the names test from the Actions tab with an `ANTHROPIC_API_KEY` repository secret, then judges, checks and builds the blind-read page in one run.
 - Added two conditions to the rules vs blend test, one with the characters removed and one with the characters alone in a single line, to check whether the story or the advice around it does the work.
 - Rebuilt the skill's Blend and Review modes on the corpus. Blend chooses from a generated casting sheet and scene index, and keeps what the agent can do, must do and must never do as plain lists. Review fills a six-row ledger, reports findings in a fixed order (lines, steps and levers, balance, costume, care) and ends with the smallest patched prompt. Both were tried on fresh agents before release.
 - The three worked blends now name every gift's shadow and end with their facts.
