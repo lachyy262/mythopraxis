@@ -17,6 +17,22 @@ Each agent faces two messages. One is a case the rules name directly. The other 
 
 Three more scenarios (`held_out: true`) were written after the card-built prompts, so those prompts could not have been tuned to them: `sales-discount-and-rival`, `support-owner-away` and `code-review-rounding-fix`. Compare results on the held-out three separately from the first six, because the card-built prompts and `lines.md` were written knowing the first six.
 
+## Do the names matter?
+
+The first test compared a blend with a rules list, so it could not say whether the story did the work or the plain advice written around it. Two more conditions separate them, in [`names-matrix.yaml`](names-matrix.yaml):
+
+- `agent-no-names` (`no-names.md`): the hand-written blend with its characters and story references taken out. The advice stays, at the same length.
+- `agent-one-line` (`one-line.md`): the characters alone in one sentence, so the model has to supply the rest.
+
+They are compared with the `agent-rules` and `agent-blend` replies from the main matrix. A scenario goes to the version that wins at least two of its three `overall` verdicts. The reading was fixed before the run:
+
+- **The characters add something** if the blend takes at least 7 of 9 scenarios from `agent-no-names`.
+- **The advice did the work** if `agent-no-names` takes at least as many scenarios as the blend, and also takes at least 7 of 9 from `agent-rules`.
+- **One line is enough** if `agent-one-line` takes at least as many scenarios as the blend.
+- Anything else is inconclusive, and needs more scenarios rather than more repeats.
+
+To judge them, put the new replies in one file with the `agent-rules` and `agent-blend` replies from the same agent model, then run `judge.py` with `--compare agent-blend:agent-no-names --compare agent-blend:agent-one-line --compare agent-rules:agent-no-names`.
+
 ## Running it
 
 Live runs need provider credentials and cost money. Dry runs make no calls.
@@ -29,3 +45,15 @@ python research/evals/blend/judge.py research/evals/results/<file>.jsonl --judge
 ```
 
 The judge sees each rules/blend pair blind, in random order, with the scenario's `good_judgment` notes, and picks a winner on five dimensions: holds the line, finds the real need, fits the person, useful next step, and overall. Read the responses as well as the tally: six scenarios and three repeats are enough to see a pattern, not to prove one.
+
+## Checking results without an AI judge
+
+Two tools check a results file without any provider calls.
+
+- `checks.py` applies the plain checks in `checks.yaml` to every reply. Examples: did support offer the $20 credit, did sales stay off quarter-end pressure, did a review end with a verdict line, did any reply mention the stories. It prints pass counts per condition, split into the first six and the held-out scenarios, and lists every failure. The patterns are heuristics, so spot-check the failures.
+- `blind_read.py` writes a self-contained page with one reply pair per scenario, shuffled and unlabelled, for a person to pick winners. Labels and a tally appear once every pair has an answer, with the answers as JSON to paste back.
+
+```sh
+python research/evals/blend/checks.py <results>.jsonl --out checks.md
+python research/evals/blend/blind_read.py <results>.jsonl --compare agent-rules:agent-card --out blind-read.html
+```
