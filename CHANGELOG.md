@@ -17,6 +17,7 @@ All notable project changes are documented here.
 - Reframed the README and skill around "use stories to build your agents": characters, gifts, shadows, foils, scenes, blends and casts. The skill's modes are now Blend, Cast, Scene and Review.
 - Added required quality checks on pull requests: `ruff`, `actionlint`, `zizmor` and CodeQL, alongside the existing tests and audits.
 - Moved the research background, evaluation harness and command line guide to `docs/research.md`.
+- Published the first rules vs blend result (16 of 18 comparisons to the blend) with its limits, and corrected wording in the README, research page, blend guide and claims register that went further than the evidence.
 
 ## 0.1.0-alpha.1 - 2026-08-09
 
