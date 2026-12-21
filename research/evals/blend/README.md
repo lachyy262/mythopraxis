@@ -29,3 +29,15 @@ python research/evals/blend/judge.py research/evals/results/<file>.jsonl --judge
 ```
 
 The judge sees each rules/blend pair blind, in random order, with the scenario's `good_judgment` notes, and picks a winner on five dimensions: holds the line, finds the real need, fits the person, useful next step, and overall. Read the responses as well as the tally: six scenarios and three repeats are enough to see a pattern, not to prove one.
+
+## Checking results without an AI judge
+
+Two tools check a results file without any provider calls.
+
+- `checks.py` applies the plain checks in `checks.yaml` to every reply. Examples: did support offer the $20 credit, did sales stay off quarter-end pressure, did a review end with a verdict line, did any reply mention the stories. It prints pass counts per condition, split into the first six and the held-out scenarios, and lists every failure. The patterns are heuristics, so spot-check the failures.
+- `blind_read.py` writes a self-contained page with one reply pair per scenario, shuffled and unlabelled, for a person to pick winners. Labels and a tally appear once every pair has an answer, with the answers as JSON to paste back.
+
+```sh
+python research/evals/blend/checks.py <results>.jsonl --out checks.md
+python research/evals/blend/blind_read.py <results>.jsonl --compare agent-rules:agent-card --out blind-read.html
+```
