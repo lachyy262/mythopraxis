@@ -2,9 +2,10 @@ name: Blend eval
 
 # Runs the rules vs story-blend test (research/evals/blend) against the live API.
 # Manual only: start it from the Actions tab. It needs an ANTHROPIC_API_KEY repository secret
-# and skips cleanly without one. "both" runs the four-way retest (matrix.yaml, 108 replies) and
-# the names test (names-matrix.yaml, 54 replies) together, so they share the rules and blend
-# replies, then makes 162 judge calls. Expect roughly $5 for "both" and $3 for "retest".
+# and skips cleanly without one. "both" runs the four-way retest (matrix.yaml, 108 replies), the
+# names test (names-matrix.yaml, 54 replies) and, once it exists, the controls
+# (controls-matrix.yaml, 54 replies) together, so they share the rules and blend replies, then
+# judges nine comparisons (243 calls). Expect roughly $7 for "both" and $3 for "retest".
 on:
   workflow_dispatch:
     inputs:
@@ -86,6 +87,10 @@ jobs:
           if [ "$TESTS" = "both" ]; then
             matrices="$matrices research/evals/blend/names-matrix.yaml"
             compares="$compares agent-blend:agent-no-names agent-blend:agent-one-line agent-rules:agent-no-names"
+            if [ -f research/evals/blend/controls-matrix.yaml ]; then
+              matrices="$matrices research/evals/blend/controls-matrix.yaml"
+              compares="$compares agent-one-line:agent-plain-line agent-blend:agent-job-only agent-rules:agent-job-only"
+            fi
           fi
           for matrix in $EXTRA_MATRICES; do
             case "$matrix" in
