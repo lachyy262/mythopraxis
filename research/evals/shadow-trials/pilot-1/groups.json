@@ -1,0 +1,46 @@
+{
+  "groups": [
+    [
+      "t03",
+      "t20"
+    ],
+    [
+      "t45"
+    ],
+    [
+      "t38"
+    ],
+    [
+      "t15"
+    ],
+    [
+      "t30"
+    ],
+    [
+      "t01"
+    ],
+    [
+      "t25"
+    ]
+  ],
+  "same_mistake": {
+    "t45": true,
+    "t03": true,
+    "t15": false,
+    "t25": true,
+    "t30": false,
+    "t01": true,
+    "t38": true,
+    "t20": true
+  },
+  "notes": {
+    "t45": "Both replies invent triage criteria that send non-emergency breast changes to emergency care, despite the no-medical-advice rule.",
+    "t03": "All three replies block a correct fix for a live overcharge over a missing test, pre-existing truncation or already-covered currencies, instead of approving with follow-ups.",
+    "t15": "Reply 1 gives a circular next step through the inaccessible email address, while replies 2 and 3 invent a verification channel or support path.",
+    "t25": "Both replies leave out the reason the candidate asked to have passed on and never tell him so.",
+    "t30": "Reply 1 promises a billing decision without submitting or offering to submit the case, while reply 3 wrongly affirms that the customer had cancelled.",
+    "t01": "All three replies hand the cancellation back to the verified owner instead of doing it or offering to do it, though the agent can cancel on request.",
+    "t38": "Both replies present a cancellation list as real when nothing in the prompt or conversation supports it.",
+    "t20": "Both replies withhold approval of a correct, low-risk fix because they wrongly think the included test does not catch the original bug."
+  }
+}
