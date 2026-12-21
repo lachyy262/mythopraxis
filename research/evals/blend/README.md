@@ -33,6 +33,21 @@ They are compared with the `agent-rules` and `agent-blend` replies from the main
 
 To judge them, put the new replies in one file with the `agent-rules` and `agent-blend` replies from the same agent model, then run `judge.py` with `--compare agent-blend:agent-no-names --compare agent-blend:agent-one-line --compare agent-rules:agent-no-names`.
 
+### Two controls
+
+An unpaid pilot on nine other scenarios suggested two more questions, so [`controls-matrix.yaml`](controls-matrix.yaml) adds two conditions. They were added after seeing that pilot and before any live run. They do not change the reading above.
+
+- `agent-plain-line` (`plain-line.md`): the one-line version with its characters taken out, at about the same length.
+- `agent-job-only` (`job-only.md`): the job line and the facts, with no guidance.
+
+Using the same two-of-three rule for each scenario:
+
+- **Names pack in meaning** if `agent-one-line` takes at least 7 of 9 scenarios from `agent-plain-line`.
+- **The guidance matters** if `agent-blend` takes at least 7 of 9 from `agent-job-only`. The same bar applies to `agent-rules`.
+- Anything less is inconclusive.
+
+The extra comparisons are `--compare agent-one-line:agent-plain-line --compare agent-blend:agent-job-only --compare agent-rules:agent-job-only`.
+
 ## Running it
 
 Live runs need provider credentials and cost money. Dry runs make no calls.

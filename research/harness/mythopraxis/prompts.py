@@ -23,6 +23,7 @@ BLEND_DIR = "research/evals/blend"
 CARD_DIR = "skills/mythopraxis/references/blends"
 AGENT_CONDITIONS = {
     "agent-rules", "agent-blend", "agent-blend-lines", "agent-card", "agent-no-names", "agent-one-line",
+    "agent-job-only", "agent-plain-line",
 }
 CARD_BLENDS = {
     "sales": "sales-assistant",
@@ -61,6 +62,10 @@ def _agent_guidance(root: Path, agent: str, condition: str) -> str:
         return read_text(content_path(root, folder / "no-names.md"))
     if condition == "agent-one-line":
         return read_text(content_path(root, folder / "one-line.md"))
+    if condition == "agent-job-only":
+        return read_text(content_path(root, folder / "job-only.md"))
+    if condition == "agent-plain-line":
+        return read_text(content_path(root, folder / "plain-line.md"))
     if condition == "agent-blend-lines":
         blend = read_text(content_path(root, folder / "blend.md")).strip()
         lines = read_text(content_path(root, folder / "lines.md")).strip()
@@ -79,7 +84,8 @@ def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
     Every condition shares the same facts and message; only the guidance differs:
     a rules list, a hand-written blend, that blend plus plain lists of levers,
     steps and limits, the blend built from the character corpus, the hand-written
-    blend with its characters removed, or the characters alone in one line.
+    blend with its characters removed, the characters alone in one line, that line
+    without the characters, or the job line with no guidance at all.
     """
     scenario = _load_agent_scenario(root, scenario_id)
     guidance = _agent_guidance(root, scenario["agent"], condition).strip()
