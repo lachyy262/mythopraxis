@@ -1,7 +1,8 @@
 name: Golden eval
 
 # Runs the 20-case golden set against the live API after changes to the skill land on main,
-# or on demand from the Actions tab on any branch. Costs a few dollars a run.
+# or on demand from the Actions tab on any branch. The first run cost $8.33.
+# Promoting a baseline or editing the docs changes no score, so neither starts a run.
 on:
   push:
     branches: [main]
@@ -9,7 +10,8 @@ on:
       - "skills/**"
       - "research/evals/golden/**"
       - "research/harness/mythopraxis/golden/**"
-      - ".github/workflows/golden-eval.yml"
+      - "!research/evals/golden/baseline/**"
+      - "!research/evals/golden/README.md"
   workflow_dispatch:
     inputs:
       cases:

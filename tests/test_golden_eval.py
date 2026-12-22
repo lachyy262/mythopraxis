@@ -1,6 +1,7 @@
 """The golden-set eval: cases, checks, judging plumbing, gate and report, with no provider calls."""
 import copy
 import json
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -178,7 +179,33 @@ def test_golden_workflow_keeps_the_key_out_of_pull_requests():
     triggers = workflow[True] if True in workflow else workflow["on"]
     assert set(triggers) == {"push", "workflow_dispatch"}
     assert triggers["push"]["branches"] == ["main"]
+    assert "!research/evals/golden/baseline/**" in triggers["push"]["paths"], "promoting must not start a paid run"
     assert workflow["permissions"] == {"contents": "read"}
     steps = workflow["jobs"]["golden"]["steps"]
     using_key = [s.get("name") for s in steps if "secrets.ANTHROPIC_API_KEY }}" in json.dumps(s.get("env", {}))]
     assert using_key == ["Run the golden set"]
+
+
+def test_first_case_finishes_before_the_rest_start():
+    class Recorder(FakeClient):
+        def __init__(self):
+            super().__init__()
+            self.purposes = []
+
+        def complete(self, **kwargs):
+            self.purposes.append(kwargs["purpose"])
+            return super().complete(**kwargs)
+
+    client = Recorder()
+    with tempfile.TemporaryDirectory() as out:
+        results = run_golden(ROOT, Path(out), client, only=[CASES[0]["id"], CASES[1]["id"], CASES[2]["id"]])
+    # The first case has a probe, so its six calls all come before the second case asks the skill anything.
+    assert client.purposes[:6] == ["skill", "judge-rubric", "agent", "judge-probe", "control", "judge-lift"]
+    assert [record["id"] for record in results["cases"]] == [case["id"] for case in CASES[:3]]
+
+
+def test_promoted_baseline_is_a_real_full_run():
+    results = json.loads((GOLDEN / "baseline/results.json").read_text(encoding="utf-8"))
+    assert results["fake"] is False
+    assert {record["id"] for record in results["cases"]} == {case["id"] for case in CASES}
+    assert not any(record["errors"] for record in results["cases"])
