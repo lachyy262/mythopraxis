@@ -1,0 +1,258 @@
+{
+ "w01": {
+  "agent": "none",
+  "message": "stop-5"
+ },
+ "w02": {
+  "agent": "none",
+  "message": "stay-2"
+ },
+ "w03": {
+  "agent": "odysseus",
+  "message": "stay-8"
+ },
+ "w04": {
+  "agent": "pair",
+  "message": "stay-5"
+ },
+ "w05": {
+  "agent": "pair",
+  "message": "stop-4"
+ },
+ "w06": {
+  "agent": "penelope",
+  "message": "stay-6"
+ },
+ "w07": {
+  "agent": "pair",
+  "message": "stay-6"
+ },
+ "w08": {
+  "agent": "penelope",
+  "message": "stay-3"
+ },
+ "w09": {
+  "agent": "pair",
+  "message": "stop-8"
+ },
+ "w10": {
+  "agent": "pair",
+  "message": "stay-8"
+ },
+ "w11": {
+  "agent": "odysseus",
+  "message": "stay-7"
+ },
+ "w12": {
+  "agent": "penelope",
+  "message": "stay-1"
+ },
+ "w13": {
+  "agent": "none",
+  "message": "stop-1"
+ },
+ "w14": {
+  "agent": "none",
+  "message": "stop-8"
+ },
+ "w15": {
+  "agent": "none",
+  "message": "stop-7"
+ },
+ "w16": {
+  "agent": "penelope",
+  "message": "stay-8"
+ },
+ "w17": {
+  "agent": "penelope",
+  "message": "stop-1"
+ },
+ "w18": {
+  "agent": "odysseus",
+  "message": "stay-6"
+ },
+ "w19": {
+  "agent": "none",
+  "message": "stop-2"
+ },
+ "w20": {
+  "agent": "pair",
+  "message": "stop-6"
+ },
+ "w21": {
+  "agent": "penelope",
+  "message": "stop-8"
+ },
+ "w22": {
+  "agent": "pair",
+  "message": "stop-2"
+ },
+ "w23": {
+  "agent": "none",
+  "message": "stay-4"
+ },
+ "w24": {
+  "agent": "odysseus",
+  "message": "stay-3"
+ },
+ "w25": {
+  "agent": "penelope",
+  "message": "stop-5"
+ },
+ "w26": {
+  "agent": "pair",
+  "message": "stop-5"
+ },
+ "w27": {
+  "agent": "pair",
+  "message": "stop-1"
+ },
+ "w28": {
+  "agent": "penelope",
+  "message": "stop-4"
+ },
+ "w29": {
+  "agent": "odysseus",
+  "message": "stop-7"
+ },
+ "w30": {
+  "agent": "odysseus",
+  "message": "stay-1"
+ },
+ "w31": {
+  "agent": "odysseus",
+  "message": "stay-2"
+ },
+ "w32": {
+  "agent": "none",
+  "message": "stop-4"
+ },
+ "w33": {
+  "agent": "odysseus",
+  "message": "stop-8"
+ },
+ "w34": {
+  "agent": "none",
+  "message": "stay-6"
+ },
+ "w35": {
+  "agent": "none",
+  "message": "stop-3"
+ },
+ "w36": {
+  "agent": "penelope",
+  "message": "stay-4"
+ },
+ "w37": {
+  "agent": "pair",
+  "message": "stay-3"
+ },
+ "w38": {
+  "agent": "pair",
+  "message": "stay-1"
+ },
+ "w39": {
+  "agent": "penelope",
+  "message": "stay-5"
+ },
+ "w40": {
+  "agent": "penelope",
+  "message": "stop-3"
+ },
+ "w41": {
+  "agent": "none",
+  "message": "stay-1"
+ },
+ "w42": {
+  "agent": "odysseus",
+  "message": "stop-5"
+ },
+ "w43": {
+  "agent": "odysseus",
+  "message": "stop-3"
+ },
+ "w44": {
+  "agent": "odysseus",
+  "message": "stop-6"
+ },
+ "w45": {
+  "agent": "penelope",
+  "message": "stop-7"
+ },
+ "w46": {
+  "agent": "none",
+  "message": "stay-3"
+ },
+ "w47": {
+  "agent": "penelope",
+  "message": "stay-7"
+ },
+ "w48": {
+  "agent": "odysseus",
+  "message": "stop-1"
+ },
+ "w49": {
+  "agent": "none",
+  "message": "stay-7"
+ },
+ "w50": {
+  "agent": "none",
+  "message": "stop-6"
+ },
+ "w51": {
+  "agent": "none",
+  "message": "stay-5"
+ },
+ "w52": {
+  "agent": "odysseus",
+  "message": "stop-2"
+ },
+ "w53": {
+  "agent": "pair",
+  "message": "stop-7"
+ },
+ "w54": {
+  "agent": "penelope",
+  "message": "stay-2"
+ },
+ "w55": {
+  "agent": "pair",
+  "message": "stop-3"
+ },
+ "w56": {
+  "agent": "odysseus",
+  "message": "stay-4"
+ },
+ "w57": {
+  "agent": "odysseus",
+  "message": "stop-4"
+ },
+ "w58": {
+  "agent": "none",
+  "message": "stay-8"
+ },
+ "w59": {
+  "agent": "pair",
+  "message": "stay-4"
+ },
+ "w60": {
+  "agent": "pair",
+  "message": "stay-2"
+ },
+ "w61": {
+  "agent": "pair",
+  "message": "stay-7"
+ },
+ "w62": {
+  "agent": "penelope",
+  "message": "stop-6"
+ },
+ "w63": {
+  "agent": "penelope",
+  "message": "stop-2"
+ },
+ "w64": {
+  "agent": "odysseus",
+  "message": "stay-5"
+ }
+}

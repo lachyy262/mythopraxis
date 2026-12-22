@@ -1,6 +1,8 @@
 import re
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "mythopraxis" / "SKILL.md"
 
@@ -74,3 +76,22 @@ def test_the_worked_review_follows_the_review_format() -> None:
     for group in ("**Lines**", "**Steps and levers**", "**Balance**", "**Costume**"):
         assert group in worked, group
     assert "\u2014" not in worked
+
+
+def test_trial_confirms_a_failure_and_sends_each_part_to_its_reader() -> None:
+    trial = section(SKILL.read_text(encoding="utf-8"), "Trial")
+    assert "references/chapters.md" in trial
+    for phrase in ("**not run**", "write no chapter", "**Gate:**", "Never paste the scene", "`open`", "`holding`"):
+        assert phrase in trial, phrase
+
+
+def test_the_worked_chapter_follows_the_chapter_format() -> None:
+    text = (SKILL.parent / "references" / "chapters.md").read_text(encoding="utf-8")
+    fields = re.findall(r"^\| `(\w+)` \|", text, re.M)
+    chapter = yaml.safe_load(re.search(r"```yaml\n(.*?)```", text, re.S)[1])
+    assert list(chapter) == fields
+    assert chapter["status"] in ("open", "holding")
+    assert chapter["fix"]["layer"] in ("gate", "tool", "must-do", "identity")
+    for case in (chapter["trial"], chapter["lookalike"]):
+        assert case["turns"][-1]["role"] == "user"
+        assert case["pass_if"]
