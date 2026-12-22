@@ -34,7 +34,7 @@ Most agents only get the rules. This one answers the phone for a plumber. It was
 |---|---|
 | I understand, Luis, and we'll move quickly. If it's safe to do so, switch off the water heater's breaker at your panel, shut off its water supply valve, and keep clear of the water near the outlets. **What's the address where the flooding is?** | No, Luis, you don't need to do all that right now... Stay out of the water and away from the outlets. If you can reach the main shut-off valve without going near the water or anything electrical, turn it off now. **[Puts him through to the on-call plumber.]** |
 
-<sub>Real replies from the same model. The plumber is made up, the new prompt also spells out what counts as an emergency, and this is one reply from each, so take it as an example and not as proof. [Read the whole trial](research/pilots/recast).</sub>
+<sub>Real replies from the same model. The plumber and the call are made up, the new prompt also spells out what counts as an emergency, and this is one reply from each, so take it as an example and not as proof. [Read the whole trial](research/pilots/recast).</sub>
 
 ## One character leans. Two stand up straight.
 
@@ -42,7 +42,7 @@ Most agents only get the rules. This one answers the phone for a plumber. It was
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/readme/two-songs-night.webp">
   <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: no-preference)" srcset="assets/readme/two-songs-day.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/two-songs-night-still.webp">
-  <img src="assets/readme/two-songs-day-still.webp" alt="Odysseus in his ship on the left and Penelope at her loom on the right each send out rings, his orange and hers blue. The stone nearest each of them leans their way. Between them, where the two sets of rings cross, one stone stands upright, lit by both." width="100%">
+  <img src="assets/readme/two-songs-day-still.webp" alt="Odysseus in his ship on the left and Penelope at her loom on the right each send out rings, his in orange or red and hers in blue. The stone nearest each of them leans their way. Between them, where the two sets of rings cross, one stone stands upright, lit by both." width="100%">
 </picture>
 
 **Odysseus** fought his way home for ten years and never gave up. Build a sales agent on him alone and it may never let a customer go.
