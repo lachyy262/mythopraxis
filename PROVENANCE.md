@@ -23,4 +23,4 @@ Mythopraxis publishes original interventions informed by historical texts, narra
 6. Mark uncertain material `needs-context-review` and keep it out of recommended interventions.
 7. Respect community governance approaches such as [Local Contexts](https://localcontexts.org/) where conventional copyright metadata is insufficient.
 
-The cinematic README hero was generated specifically for this project. Its complete prompt and creation record live in `assets/readme/the-thread-through-the-storm.prompt.md`.
+The README pictures were drawn for this project in December 2026 as hand-written SVG by Claude. They contain no third-party artwork. Their lettering is set in [Lalezar](https://fonts.google.com/specimen/Lalezar) (SIL Open Font License) and stored as outlines.
