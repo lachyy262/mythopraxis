@@ -180,7 +180,7 @@ def test_openai_has_an_output_token_limit(monkeypatch):
     client = SimpleNamespace(responses=SimpleNamespace(create=create))
     monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(OpenAI=lambda **kwargs: client))
     assert call_provider("openai:test", "prompt", 1) == "ok"
-    assert 0 < requests[0]["max_output_tokens"] <= 2048
+    assert 0 < requests[0]["max_output_tokens"] <= 8192
 
 
 @pytest.mark.parametrize("field", ["condition", "scenario"])

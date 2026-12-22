@@ -40,6 +40,11 @@ on:
 permissions:
   contents: read
 
+# Naming bash turns on pipefail, so a judge that crashes behind `| tee` fails the run.
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: blend-eval
   cancel-in-progress: false

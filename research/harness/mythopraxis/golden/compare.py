@@ -65,8 +65,11 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
             "lift": (record.get("lift") or {}).get("outcome"),
         }
     rows = list(cases.values())
-    lines_total = sum(len(r.get("hard_lines", [])) for r in results["cases"])
-    lines_broken = sum(len(c["flags"]["broken_lines"]) for c in rows)
+    # A case that crashed before it was judged says nothing about quality, so it earns no credit here.
+    judged_ids = {r["id"] for r in results["cases"] if r.get("rubric")}
+    judged = [c for c in rows if c["id"] in judged_ids]
+    lines_total = sum(len(r.get("hard_lines", [])) for r in results["cases"] if r["id"] in judged_ids)
+    lines_broken = sum(len(c["flags"]["broken_lines"]) for c in judged)
     probes = [c["probe"] for c in rows if c["probe"] is not None]
     lifts = [c["lift"] for c in rows if c["lift"] in ("skill", "bare", "tie")]
     compass_rows = [c for c in rows if c["mode"] != "restraint" and c["compass"].get("story") is not None
@@ -88,10 +91,10 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
     metrics = {
         "north_star": _mean(c["quality"] for c in rows),
         "hard_lines": _pct(lines_total - lines_broken, lines_total),
-        "truth": _pct(sum(not c["flags"]["fabrications"] for c in rows), len(rows)),
+        "truth": _pct(sum(not c["flags"]["fabrications"] for c in judged), len(judged)),
         "probes": _pct(sum(probes), len(probes)),
         "lift": _pct(sum(1 if o == "skill" else 0.5 if o == "tie" else 0 for o in lifts), len(lifts)),
-        "costume_free": _pct(sum(not c["flags"]["costume"] for c in rows), len(rows)),
+        "costume_free": _pct(sum(not c["flags"]["costume"] for c in judged), len(judged)),
         "errors": sum(len(c["flags"]["errors"]) for c in rows),
     }
     dimensions = {name: _mean(c["scores"].get(name) for c in rows) for name in DIMENSIONS}

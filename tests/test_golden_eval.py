@@ -137,6 +137,16 @@ def test_gate_fails_when_a_rule_breaks_that_held_before(runs):
     assert first["gate"]["status"] == "first"
 
 
+def test_a_crashed_case_earns_no_credit(runs):
+    _, base, _ = runs
+    crashed = copy.deepcopy(base)
+    crashed["cases"] = [{**{k: r[k] for k in ("id", "title", "who", "mode", "request", "hard_lines")}, "errors": ["boom"]}
+                        for r in crashed["cases"]]
+    metrics = summarize(crashed, CONFIG)["metrics"]
+    assert metrics["errors"] == 20
+    assert metrics["truth"] is metrics["hard_lines"] is metrics["costume_free"] is None
+
+
 def test_report_escapes_model_output(runs):
     _, base, cur = runs
     hostile = copy.deepcopy(cur)

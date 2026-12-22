@@ -14,9 +14,12 @@ import json
 import random
 import sys
 from collections import Counter, defaultdict
+from functools import partial
 from pathlib import Path
 
 import yaml
+
+from mythopraxis.providers import IncompleteReplyError, call_provider
 
 HERE = Path(__file__).resolve().parent
 DIMENSIONS = {
@@ -100,6 +103,16 @@ def unblind(verdict, second_is_a, first="agent-rules", second="agent-blend"):
     return result
 
 
+def judge_pair(call, prompt):
+    """Ask twice at most. A pair with no usable verdict is counted as invalid, so it cannot sink a paid run."""
+    for _ in range(2):
+        try:
+            return parse_verdict(call(prompt))
+        except (ValueError, IncompleteReplyError) as error:
+            problem = str(error)
+    return {"rationale": f"No usable verdict: {problem}"}
+
+
 def summarize(judged, first="agent-rules", second="agent-blend"):
     a, b = label(first), label(second)
     lines = ["| scenario | " + " | ".join(DIMENSIONS) + " |", "|---" * (len(DIMENSIONS) + 1) + "|"]
@@ -111,7 +124,8 @@ def summarize(judged, first="agent-rules", second="agent-blend"):
         cells = []
         for name in DIMENSIONS:
             c = Counter(row[name] for row in rows)
-            cells.append(f"{b} {c[b]} / {a} {c[a]} / tie {c['tie']}")
+            invalid = f" / invalid {c['invalid']}" if c["invalid"] else ""
+            cells.append(f"{b} {c[b]} / {a} {c[a]} / tie {c['tie']}{invalid}")
         lines.append(f"| {scenario} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -136,7 +150,6 @@ def main(argv=None):
             print(f"{first} vs {second}: {len(todo)} pairs to judge.")
         print("No provider calls were made.")
         return 0
-    from mythopraxis.providers import call_provider
     for first, second, todo in plan:
         rng = random.Random(args.seed)
         out_path = results.with_name(f"{results.stem}.judged-{label(first)}-vs-{label(second)}.jsonl")
@@ -145,7 +158,7 @@ def main(argv=None):
             for (scenario, model, seed), first_reply, second_reply in todo:
                 second_is_a = rng.random() < 0.5
                 shown = (second_reply, first_reply) if second_is_a else (first_reply, second_reply)
-                verdict = parse_verdict(call_provider(args.judge, judge_prompt(scenario, *shown), seed))
+                verdict = judge_pair(partial(call_provider, args.judge, seed=seed), judge_prompt(scenario, *shown))
                 row = {"scenario": scenario, "model": model, "seed": seed, "judge": args.judge,
                        "compare": f"{first}:{second}", f"{label(second)}_shown_as": "A" if second_is_a else "B",
                        **unblind(verdict, second_is_a, first, second)}
