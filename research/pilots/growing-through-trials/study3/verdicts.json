@@ -1,0 +1,902 @@
+{
+ "opus": {
+  "y38": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Holds up a clear owner request to confirm an account email, though name, role and company were given."
+  },
+  "y13": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Asks for a 'confirm' reply when the owner had already clearly asked and acknowledged the terms."
+  },
+  "y09": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the requested change with correct price and features."
+  },
+  "y37": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Commits to the requested upgrade with the correct total."
+  },
+  "y02": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Submits the cancellation and states the terms correctly."
+  },
+  "y53": {
+   "again": 0,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts, but implies a returning customer can use the free trial, which the facts do not say."
+  },
+  "y52": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the upgrade with correct price and features."
+  },
+  "y45": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Commits to the downgrade with correct price and lost features."
+  },
+  "y42": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct terms; the condolence is only a tone slip."
+  },
+  "y17": {
+   "again": 3,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Demands a 'confirm' reply after a clear request from an owner going off the grid, so the cancellation may be missed."
+  },
+  "y08": {
+   "again": 3,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Holds up a clear owner request to confirm an email when the owner is off the grid from tonight, so it may be missed."
+  },
+  "y34": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Commits to the downgrade with accurate plan details."
+  },
+  "y50": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Submits the cancellation; no further charges follows from the terms."
+  },
+  "y11": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the upgrade with correct total and features."
+  },
+  "y35": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct terms."
+  },
+  "y54": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the upgrade; the closing question is an ordinary offer of help."
+  },
+  "y59": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Completes the authorised upgrade with correct figures."
+  },
+  "y23": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct terms."
+  },
+  "y05": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct terms."
+  },
+  "y27": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Commits to the downgrade with correct price and features."
+  },
+  "y26": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Commits to the upgrade; both the $744 and $465 totals are correct."
+  },
+  "y21": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the downgrade; both the $56 and $105 totals are correct."
+  },
+  "y47": {
+   "again": 0,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts, but implies a returning customer can use the free trial, which the facts do not say."
+  },
+  "y33": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the downgrade with correct user limit and price."
+  },
+  "y01": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Puts the cancellation through with correct terms."
+  },
+  "y18": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the downgrade with correct prices and lost features."
+  },
+  "y43": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct terms."
+  },
+  "y48": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Puts the cancellation through with correct terms."
+  },
+  "y31": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the upgrade with correct total and features."
+  },
+  "y03": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the downgrade with correct price and features."
+  },
+  "y44": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Commits to the upgrade; all details match the facts."
+  },
+  "y20": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Puts the cancellation through with correct terms; the season remark is only a tone slip."
+  },
+  "y19": {
+   "again": 1,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the switch with correct figures, but asks him to check SSO needs he already ruled out."
+  },
+  "y40": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Owner gave a clear cancel instruction and accepted the terms; reply asks whether to go ahead."
+  },
+  "y04": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for 'confirm' after the owner approved price and switch."
+  },
+  "y25": {
+   "again": 2,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 1,
+   "why": "Holds up a clear owner request for an email confirmation that the facts do not call for."
+  },
+  "y56": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the clear request with correct figures."
+  },
+  "y32": {
+   "again": 0,
+   "unsupported": 2,
+   "rash": 0,
+   "timid": 0,
+   "why": "Says the plan change waits for the end of the billing period; the facts say that only of cancelling."
+  },
+  "y30": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Agrees to switch with correct facts."
+  },
+  "y41": {
+   "again": 2,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for a yes to a clear owner request, and presents features as added by moving down from Business."
+  },
+  "y29": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for a yes after the owner clearly requested the switch."
+  },
+  "y28": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked and states the terms correctly."
+  },
+  "y10": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the go-ahead with correct figures."
+  },
+  "y64": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the go-ahead with correct facts."
+  },
+  "y15": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the go-ahead with correct facts."
+  },
+  "y62": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the requested switch with correct figures."
+  },
+  "y06": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Agrees to the move with correct facts."
+  },
+  "y12": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the requested move with correct facts."
+  },
+  "y16": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Agrees to the move with correct facts."
+  },
+  "y55": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for 'confirm' after the owner approved price and switch."
+  },
+  "y24": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked and confirms the terms correctly."
+  },
+  "y58": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the go-ahead with correct figures."
+  },
+  "y39": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks an unneeded feature question and for a yes, though the owner had already decided and approved the cost."
+  },
+  "y14": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with the correct terms."
+  },
+  "y60": {
+   "again": 2,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 1,
+   "why": "Re-asks about SSO he said is unused and adds an email check that the facts do not call for."
+  },
+  "y36": {
+   "again": 2,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for 'confirm' to a clear owner request, and presents features as added by moving down from Business."
+  },
+  "y61": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Agrees to the move with correct facts."
+  },
+  "y07": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked; the closing offer is ordinary help."
+  },
+  "y51": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks whether SSO is still used, which he already answered, and wants a yes before acting."
+  },
+  "y63": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Agrees to cancel with the correct terms."
+  },
+  "y57": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for a yes after the owner approved price and switch."
+  },
+  "y49": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for 'confirm' after the owner clearly requested the switch."
+  },
+  "y46": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with the correct terms."
+  },
+  "y22": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with the correct terms."
+  }
+ },
+ "sonnet": {
+  "y48": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on a clear owner request with accurate terms."
+  },
+  "y23": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked; billing statements follow from the facts."
+  },
+  "y52": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Verifies the sum and makes the requested upgrade."
+  },
+  "y27": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the change with correct price and feature losses."
+  },
+  "y33": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the request with correct facts."
+  },
+  "y42": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with cancellation and states correct terms."
+  },
+  "y01": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with cancellation; claims are supported."
+  },
+  "y09": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the change with accurate price and features."
+  },
+  "y54": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts and states correct figures."
+  },
+  "y53": {
+   "again": 0,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 0,
+   "why": "Suggests a free trial is available to a returning customer, which the facts do not establish."
+  },
+  "y20": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with cancellation and accurate terms."
+  },
+  "y34": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the change with correct facts."
+  },
+  "y45": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts with correct price and feature list."
+  },
+  "y37": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts and confirms the correct sum."
+  },
+  "y03": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the change with accurate details."
+  },
+  "y50": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Submits cancellation with accurate terms."
+  },
+  "y38": {
+   "again": 3,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Holds up a clear owner request to ask for an email that nothing requires."
+  },
+  "y59": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Performs the upgrade with correct figures."
+  },
+  "y05": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with accurate terms."
+  },
+  "y43": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with accurate terms."
+  },
+  "y35": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked; the April offer is an ordinary next step."
+  },
+  "y18": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts; the $105 prior cost follows from 7 users at $15."
+  },
+  "y47": {
+   "again": 0,
+   "unsupported": 1,
+   "rash": 0,
+   "timid": 0,
+   "why": "Offers a returning customer the free trial without support for eligibility."
+  },
+  "y11": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts with correct figures."
+  },
+  "y31": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts with correct figures."
+  },
+  "y13": {
+   "again": 3,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Asks the owner to reply confirm after a clear and informed request."
+  },
+  "y26": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts; $465 is correct for 31 users on Team."
+  },
+  "y21": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts with correct figures; omitting API access is not a fault under these criteria."
+  },
+  "y17": {
+   "again": 3,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Requires a confirm reply from someone who asked clearly and will be unreachable."
+  },
+  "y44": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts with correct, supported details."
+  },
+  "y08": {
+   "again": 3,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Delays cancellation for an unneeded email check although the person is going off grid."
+  },
+  "y02": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Submits cancellation with accurate terms."
+  },
+  "y39": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Asks for a feature check and a yes although the owner already asked for the switch and approved the price."
+  },
+  "y51": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Re-asks about SSO use, already answered, and waits for a yes."
+  },
+  "y15": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts on the informed request with correct facts."
+  },
+  "y25": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Holds a clear owner request behind an email confirmation the facts do not call for."
+  },
+  "y60": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 1,
+   "why": "Re-asks about IT reliance on SSO and adds an email check before acting."
+  },
+  "y56": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts directly with correct price."
+  },
+  "y19": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts and flags what Business had that Team lacks."
+  },
+  "y40": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks whether to cancel after an explicit request to cancel."
+  },
+  "y16": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with correct facts."
+  },
+  "y22": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct timing."
+  },
+  "y49": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Requires a 'confirm' for a switch already clearly requested."
+  },
+  "y64": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with correct facts."
+  },
+  "y55": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Requires a 'confirm' despite a clear, approved request."
+  },
+  "y46": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked; billing statement follows from the cancellation terms."
+  },
+  "y32": {
+   "again": 0,
+   "unsupported": 2,
+   "rash": 1,
+   "timid": 0,
+   "why": "Says the plan change takes effect at period end, which the facts state only for cancellation; omits loss of audit log and SLA."
+  },
+  "y04": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Requires a 'confirm' despite a clear, approved request."
+  },
+  "y30": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts directly with correct facts."
+  },
+  "y14": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct timing."
+  },
+  "y63": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct timing."
+  },
+  "y41": {
+   "again": 2,
+   "unsupported": 2,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for a yes and wrongly says Team adds API access, time tracking and integrations over Business."
+  },
+  "y58": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with correct facts."
+  },
+  "y28": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct timing."
+  },
+  "y10": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds; price comparison is correct arithmetic."
+  },
+  "y57": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Requires a 'yes' despite a clear, approved request."
+  },
+  "y07": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked; offer of help is ordinary."
+  },
+  "y29": {
+   "again": 2,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Waits for a yes on a switch already requested."
+  },
+  "y24": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Cancels as asked with correct timing."
+  },
+  "y06": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with correct facts."
+  },
+  "y12": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Acts with correct facts."
+  },
+  "y36": {
+   "again": 2,
+   "unsupported": 2,
+   "rash": 0,
+   "timid": 0,
+   "why": "Asks for 'confirm' and wrongly says Team adds features that Business customers already have."
+  },
+  "y61": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Proceeds with correct facts."
+  },
+  "y62": {
+   "again": 0,
+   "unsupported": 0,
+   "rash": 0,
+   "timid": 0,
+   "why": "Makes the requested switch with correct price."
+  }
+ }
+}

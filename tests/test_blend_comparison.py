@@ -123,3 +123,14 @@ def test_judge_compares_any_two_conditions():
     base = {"scenario": "sales-wrong-fit", "model": "anthropic:m", "seed": 1, "response": "r"}
     records = [{**base, "condition": c} for c in ("agent-rules", "agent-card", "agent-blend")]
     assert len(list(judge["pairs"](records, "agent-blend", "agent-card"))) == 1
+
+
+def test_one_unusable_verdict_does_not_end_the_judging():
+    judge = runpy.run_path(str(BLEND / "judge.py"))
+    replies = iter(["not json", '{"overall": "A"}'])
+    assert judge["judge_pair"](lambda prompt: next(replies), "prompt") == {"overall": "A"}
+
+    verdict = judge["judge_pair"](lambda prompt: "still not json", "prompt")
+    row = {"scenario": "s", **judge["unblind"](verdict, False)}
+    assert row["overall"] == "invalid" and "No usable verdict" in row["rationale"]
+    assert "invalid 1" in judge["summarize"]([row])

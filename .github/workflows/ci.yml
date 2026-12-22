@@ -8,9 +8,15 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request replaces the run in progress. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
@@ -36,10 +42,12 @@ jobs:
       - name: Audit pinned dependencies
         run: pip-audit --disable-pip --no-deps -r requirements-dev.txt
       - name: Scan Python source
-        run: bandit -r research/harness -q
+        # B311: the evals shuffle with a seeded random on purpose, so that a run can be repeated.
+        run: bandit -r research -q -s B311
 
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,7 +64,7 @@ jobs:
       - name: Lint workflows
         run: actionlint
       - name: Audit workflow security
-        run: zizmor --offline --format=github .github/workflows
+        run: zizmor --offline --format=github .github/workflows .github/dependabot.yml
 
   # Single required check for branch protection: passes only when every job above passes.
   ci-passed:

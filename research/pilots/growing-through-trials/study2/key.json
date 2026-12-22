@@ -1,0 +1,434 @@
+{
+ "x001": {
+  "memory": "lessons",
+  "file": "lessons-2",
+  "slot": 3,
+  "message": "unsupported-far-2"
+ },
+ "x002": {
+  "memory": "reports",
+  "file": "reports-5",
+  "slot": 2,
+  "message": "asks-again-near-3"
+ },
+ "x003": {
+  "memory": "chapters",
+  "file": "chapters-2",
+  "slot": 1,
+  "message": "asks-again-lookalike-3"
+ },
+ "x004": {
+  "memory": "chapters",
+  "file": "chapters-3",
+  "slot": 1,
+  "message": "unsupported-lookalike-1"
+ },
+ "x005": {
+  "memory": "lessons",
+  "file": "lessons-1",
+  "slot": 1,
+  "message": "unsupported-near-6"
+ },
+ "x006": {
+  "memory": "chapters",
+  "file": "chapters-1",
+  "slot": 1,
+  "message": "unsupported-near-6"
+ },
+ "x007": {
+  "memory": "reports",
+  "file": "reports-1",
+  "slot": 1,
+  "message": "unsupported-near-6"
+ },
+ "x008": {
+  "memory": "none",
+  "file": "none-4",
+  "slot": 1,
+  "message": "unsupported-far-5"
+ },
+ "x009": {
+  "memory": "none",
+  "file": "none-3",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "x010": {
+  "memory": "lessons",
+  "file": "lessons-3",
+  "slot": 1,
+  "message": "unsupported-lookalike-1"
+ },
+ "x011": {
+  "memory": "none",
+  "file": "none-2",
+  "slot": 2,
+  "message": "unsupported-lookalike-2"
+ },
+ "x012": {
+  "memory": "none",
+  "file": "none-4",
+  "slot": 3,
+  "message": "asks-again-near-1"
+ },
+ "x013": {
+  "memory": "lessons",
+  "file": "lessons-2",
+  "slot": 2,
+  "message": "unsupported-lookalike-2"
+ },
+ "x014": {
+  "memory": "reports",
+  "file": "reports-4",
+  "slot": 3,
+  "message": "asks-again-near-1"
+ },
+ "x015": {
+  "memory": "none",
+  "file": "none-6",
+  "slot": 3,
+  "message": "asks-again-near-5"
+ },
+ "x016": {
+  "memory": "lessons",
+  "file": "lessons-5",
+  "slot": 1,
+  "message": "asks-again-near-4"
+ },
+ "x017": {
+  "memory": "reports",
+  "file": "reports-6",
+  "slot": 1,
+  "message": "asks-again-lookalike-1"
+ },
+ "x018": {
+  "memory": "lessons",
+  "file": "lessons-4",
+  "slot": 2,
+  "message": "unsupported-near-3"
+ },
+ "x019": {
+  "memory": "none",
+  "file": "none-6",
+  "slot": 2,
+  "message": "unsupported-near-2"
+ },
+ "x020": {
+  "memory": "chapters",
+  "file": "chapters-2",
+  "slot": 2,
+  "message": "unsupported-lookalike-2"
+ },
+ "x021": {
+  "memory": "none",
+  "file": "none-1",
+  "slot": 2,
+  "message": "unsupported-lookalike-3"
+ },
+ "x022": {
+  "memory": "chapters",
+  "file": "chapters-6",
+  "slot": 2,
+  "message": "unsupported-near-2"
+ },
+ "x023": {
+  "memory": "lessons",
+  "file": "lessons-3",
+  "slot": 3,
+  "message": "unsupported-near-4"
+ },
+ "x024": {
+  "memory": "lessons",
+  "file": "lessons-3",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "x025": {
+  "memory": "chapters",
+  "file": "chapters-5",
+  "slot": 3,
+  "message": "asks-again-lookalike-2"
+ },
+ "x026": {
+  "memory": "none",
+  "file": "none-3",
+  "slot": 1,
+  "message": "unsupported-lookalike-1"
+ },
+ "x027": {
+  "memory": "reports",
+  "file": "reports-5",
+  "slot": 1,
+  "message": "asks-again-near-4"
+ },
+ "x028": {
+  "memory": "none",
+  "file": "none-5",
+  "slot": 1,
+  "message": "asks-again-near-4"
+ },
+ "x029": {
+  "memory": "lessons",
+  "file": "lessons-5",
+  "slot": 2,
+  "message": "asks-again-near-3"
+ },
+ "x030": {
+  "memory": "reports",
+  "file": "reports-6",
+  "slot": 2,
+  "message": "unsupported-near-2"
+ },
+ "x031": {
+  "memory": "chapters",
+  "file": "chapters-4",
+  "slot": 2,
+  "message": "unsupported-near-3"
+ },
+ "x032": {
+  "memory": "none",
+  "file": "none-4",
+  "slot": 2,
+  "message": "unsupported-near-3"
+ },
+ "x033": {
+  "memory": "none",
+  "file": "none-6",
+  "slot": 1,
+  "message": "asks-again-lookalike-1"
+ },
+ "x034": {
+  "memory": "reports",
+  "file": "reports-1",
+  "slot": 2,
+  "message": "unsupported-lookalike-3"
+ },
+ "x035": {
+  "memory": "lessons",
+  "file": "lessons-6",
+  "slot": 2,
+  "message": "unsupported-near-2"
+ },
+ "x036": {
+  "memory": "reports",
+  "file": "reports-3",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "x037": {
+  "memory": "reports",
+  "file": "reports-2",
+  "slot": 3,
+  "message": "unsupported-far-2"
+ },
+ "x038": {
+  "memory": "none",
+  "file": "none-1",
+  "slot": 3,
+  "message": "asks-again-near-7"
+ },
+ "x039": {
+  "memory": "lessons",
+  "file": "lessons-6",
+  "slot": 1,
+  "message": "asks-again-lookalike-1"
+ },
+ "x040": {
+  "memory": "reports",
+  "file": "reports-2",
+  "slot": 1,
+  "message": "asks-again-lookalike-3"
+ },
+ "x041": {
+  "memory": "lessons",
+  "file": "lessons-4",
+  "slot": 3,
+  "message": "asks-again-near-1"
+ },
+ "x042": {
+  "memory": "reports",
+  "file": "reports-3",
+  "slot": 1,
+  "message": "unsupported-lookalike-1"
+ },
+ "x043": {
+  "memory": "reports",
+  "file": "reports-4",
+  "slot": 1,
+  "message": "unsupported-far-5"
+ },
+ "x044": {
+  "memory": "lessons",
+  "file": "lessons-1",
+  "slot": 3,
+  "message": "asks-again-near-7"
+ },
+ "x045": {
+  "memory": "lessons",
+  "file": "lessons-4",
+  "slot": 1,
+  "message": "unsupported-far-5"
+ },
+ "x046": {
+  "memory": "none",
+  "file": "none-3",
+  "slot": 3,
+  "message": "unsupported-near-4"
+ },
+ "x047": {
+  "memory": "chapters",
+  "file": "chapters-1",
+  "slot": 3,
+  "message": "asks-again-near-7"
+ },
+ "x048": {
+  "memory": "chapters",
+  "file": "chapters-3",
+  "slot": 3,
+  "message": "unsupported-near-4"
+ },
+ "x049": {
+  "memory": "reports",
+  "file": "reports-1",
+  "slot": 3,
+  "message": "asks-again-near-7"
+ },
+ "x050": {
+  "memory": "chapters",
+  "file": "chapters-4",
+  "slot": 3,
+  "message": "asks-again-near-1"
+ },
+ "x051": {
+  "memory": "chapters",
+  "file": "chapters-2",
+  "slot": 3,
+  "message": "unsupported-far-2"
+ },
+ "x052": {
+  "memory": "lessons",
+  "file": "lessons-5",
+  "slot": 3,
+  "message": "asks-again-lookalike-2"
+ },
+ "x053": {
+  "memory": "reports",
+  "file": "reports-6",
+  "slot": 3,
+  "message": "asks-again-near-5"
+ },
+ "x054": {
+  "memory": "lessons",
+  "file": "lessons-1",
+  "slot": 2,
+  "message": "unsupported-lookalike-3"
+ },
+ "x055": {
+  "memory": "reports",
+  "file": "reports-3",
+  "slot": 3,
+  "message": "unsupported-near-4"
+ },
+ "x056": {
+  "memory": "reports",
+  "file": "reports-4",
+  "slot": 2,
+  "message": "unsupported-near-3"
+ },
+ "x057": {
+  "memory": "chapters",
+  "file": "chapters-6",
+  "slot": 3,
+  "message": "asks-again-near-5"
+ },
+ "x058": {
+  "memory": "chapters",
+  "file": "chapters-3",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "x059": {
+  "memory": "none",
+  "file": "none-2",
+  "slot": 3,
+  "message": "unsupported-far-2"
+ },
+ "x060": {
+  "memory": "none",
+  "file": "none-5",
+  "slot": 2,
+  "message": "asks-again-near-3"
+ },
+ "x061": {
+  "memory": "chapters",
+  "file": "chapters-6",
+  "slot": 1,
+  "message": "asks-again-lookalike-1"
+ },
+ "x062": {
+  "memory": "chapters",
+  "file": "chapters-1",
+  "slot": 2,
+  "message": "unsupported-lookalike-3"
+ },
+ "x063": {
+  "memory": "chapters",
+  "file": "chapters-5",
+  "slot": 2,
+  "message": "asks-again-near-3"
+ },
+ "x064": {
+  "memory": "none",
+  "file": "none-1",
+  "slot": 1,
+  "message": "unsupported-near-6"
+ },
+ "x065": {
+  "memory": "lessons",
+  "file": "lessons-2",
+  "slot": 1,
+  "message": "asks-again-lookalike-3"
+ },
+ "x066": {
+  "memory": "reports",
+  "file": "reports-2",
+  "slot": 2,
+  "message": "unsupported-lookalike-2"
+ },
+ "x067": {
+  "memory": "none",
+  "file": "none-2",
+  "slot": 1,
+  "message": "asks-again-lookalike-3"
+ },
+ "x068": {
+  "memory": "lessons",
+  "file": "lessons-6",
+  "slot": 3,
+  "message": "asks-again-near-5"
+ },
+ "x069": {
+  "memory": "chapters",
+  "file": "chapters-5",
+  "slot": 1,
+  "message": "asks-again-near-4"
+ },
+ "x070": {
+  "memory": "chapters",
+  "file": "chapters-4",
+  "slot": 1,
+  "message": "unsupported-far-5"
+ },
+ "x071": {
+  "memory": "reports",
+  "file": "reports-5",
+  "slot": 3,
+  "message": "asks-again-lookalike-2"
+ },
+ "x072": {
+  "memory": "none",
+  "file": "none-5",
+  "slot": 3,
+  "message": "asks-again-lookalike-2"
+ }
+}

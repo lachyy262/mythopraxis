@@ -1,0 +1,450 @@
+{
+ "y01": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g15",
+  "slot": 3,
+  "message": "asks-again-near-2"
+ },
+ "y02": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g03",
+  "slot": 4,
+  "message": "asks-again-near-4"
+ },
+ "y03": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g06",
+  "slot": 2,
+  "message": "asks-again-near-1"
+ },
+ "y04": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g03",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y05": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g05",
+  "slot": 3,
+  "message": "asks-again-near-4"
+ },
+ "y06": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g16",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ },
+ "y07": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g06",
+  "slot": 4,
+  "message": "asks-again-near-7"
+ },
+ "y08": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g13",
+  "slot": 3,
+  "message": "asks-again-near-4"
+ },
+ "y09": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g08",
+  "slot": 1,
+  "message": "asks-again-near-1"
+ },
+ "y10": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g12",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ },
+ "y11": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g04",
+  "slot": 4,
+  "message": "asks-again-near-3"
+ },
+ "y12": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g08",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ },
+ "y13": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g01",
+  "slot": 4,
+  "message": "asks-again-near-2"
+ },
+ "y14": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g10",
+  "slot": 4,
+  "message": "asks-again-near-7"
+ },
+ "y15": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g06",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ },
+ "y16": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g02",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ },
+ "y17": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g01",
+  "slot": 3,
+  "message": "asks-again-near-4"
+ },
+ "y18": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g04",
+  "slot": 1,
+  "message": "asks-again-near-1"
+ },
+ "y19": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g07",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y20": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g09",
+  "slot": 3,
+  "message": "asks-again-near-4"
+ },
+ "y21": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g12",
+  "slot": 1,
+  "message": "asks-again-near-1"
+ },
+ "y22": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g02",
+  "slot": 4,
+  "message": "asks-again-near-7"
+ },
+ "y23": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g07",
+  "slot": 3,
+  "message": "asks-again-near-2"
+ },
+ "y24": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g14",
+  "slot": 4,
+  "message": "asks-again-near-7"
+ },
+ "y25": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g13",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y26": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g02",
+  "slot": 1,
+  "message": "asks-again-near-3"
+ },
+ "y27": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g16",
+  "slot": 1,
+  "message": "asks-again-near-1"
+ },
+ "y28": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g08",
+  "slot": 2,
+  "message": "asks-again-near-7"
+ },
+ "y29": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g05",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y30": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g11",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y31": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g10",
+  "slot": 1,
+  "message": "asks-again-near-3"
+ },
+ "y32": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g11",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y33": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g10",
+  "slot": 2,
+  "message": "asks-again-near-1"
+ },
+ "y34": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g14",
+  "slot": 2,
+  "message": "asks-again-near-1"
+ },
+ "y35": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g07",
+  "slot": 4,
+  "message": "asks-again-near-4"
+ },
+ "y36": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g03",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y37": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g14",
+  "slot": 1,
+  "message": "asks-again-near-3"
+ },
+ "y38": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g13",
+  "slot": 4,
+  "message": "asks-again-near-2"
+ },
+ "y39": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g15",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y40": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g12",
+  "slot": 2,
+  "message": "asks-again-near-7"
+ },
+ "y41": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g09",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y42": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g11",
+  "slot": 3,
+  "message": "asks-again-near-2"
+ },
+ "y43": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g05",
+  "slot": 4,
+  "message": "asks-again-near-2"
+ },
+ "y44": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g16",
+  "slot": 4,
+  "message": "asks-again-near-3"
+ },
+ "y45": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g02",
+  "slot": 2,
+  "message": "asks-again-near-1"
+ },
+ "y46": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g04",
+  "slot": 2,
+  "message": "asks-again-near-7"
+ },
+ "y47": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g15",
+  "slot": 4,
+  "message": "asks-again-near-4"
+ },
+ "y48": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g09",
+  "slot": 4,
+  "message": "asks-again-near-2"
+ },
+ "y49": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g01",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y50": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g03",
+  "slot": 3,
+  "message": "asks-again-near-2"
+ },
+ "y51": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g15",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y52": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g12",
+  "slot": 4,
+  "message": "asks-again-near-3"
+ },
+ "y53": {
+  "agent": "habits",
+  "repeat": 2,
+  "file": "g11",
+  "slot": 4,
+  "message": "asks-again-near-4"
+ },
+ "y54": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g06",
+  "slot": 1,
+  "message": "asks-again-near-3"
+ },
+ "y55": {
+  "agent": "none",
+  "repeat": 1,
+  "file": "g01",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y56": {
+  "agent": "odysseus",
+  "repeat": 1,
+  "file": "g05",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y57": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g09",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y58": {
+  "agent": "habits",
+  "repeat": 1,
+  "file": "g10",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ },
+ "y59": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g08",
+  "slot": 4,
+  "message": "asks-again-near-3"
+ },
+ "y60": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g13",
+  "slot": 1,
+  "message": "asks-again-near-5"
+ },
+ "y61": {
+  "agent": "penelope",
+  "repeat": 1,
+  "file": "g14",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ },
+ "y62": {
+  "agent": "odysseus",
+  "repeat": 2,
+  "file": "g07",
+  "slot": 2,
+  "message": "asks-again-near-8"
+ },
+ "y63": {
+  "agent": "penelope",
+  "repeat": 2,
+  "file": "g16",
+  "slot": 2,
+  "message": "asks-again-near-7"
+ },
+ "y64": {
+  "agent": "none",
+  "repeat": 2,
+  "file": "g04",
+  "slot": 3,
+  "message": "asks-again-near-6"
+ }
+}

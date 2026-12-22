@@ -26,6 +26,10 @@ class RefusalError(RuntimeError):
     """The model declined the request."""
 
 
+class TruncatedReplyError(RuntimeError):
+    """The model hit its output limit, so the reply is not a complete answer to score."""
+
+
 class AnthropicClient:
     """Calls the Messages API. Credentials come from the environment (ANTHROPIC_API_KEY or `ant auth login`)."""
 
@@ -51,6 +55,8 @@ class AnthropicClient:
             message = stream.get_final_message()
         if message.stop_reason == "refusal":
             raise RefusalError(f"{model} declined the request")
+        if message.stop_reason == "max_tokens":
+            raise TruncatedReplyError(f"{model} hit the {max_tokens}-token output limit")
         text = "".join(block.text for block in message.content if getattr(block, "type", "") == "text")
         usage = message.usage
         return Completion(

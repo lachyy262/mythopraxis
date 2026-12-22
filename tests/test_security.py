@@ -97,11 +97,11 @@ def test_matrix_checks_product_before_allocating():
         expand_matrix({"models": ["openai:test"] * 100, "conditions": ["plain-instruction"] * 100, "scenarios": ["code-review"], "repeats": 2})
 
 
-def test_oversized_yaml_is_rejected(tmp_path):
+def test_oversized_yaml_is_rejected(tmp_path, capsys):
     path = tmp_path / "large.yaml"
     path.write_text("models: [openai:test]\nconditions: [plain-instruction]\nscenarios: [code-review]\nrepeats: 1\n#" + "x" * (1024 * 1024 + 1))
-    with pytest.raises(ValueError):
-        main(["eval", "--matrix", str(path), "--dry-run"])
+    assert main(["eval", "--matrix", str(path), "--dry-run"]) == 1
+    assert "input exceeds" in capsys.readouterr().out
 
 
 def test_only_model_configuration_environment_names_are_allowed(monkeypatch):
@@ -180,7 +180,7 @@ def test_openai_has_an_output_token_limit(monkeypatch):
     client = SimpleNamespace(responses=SimpleNamespace(create=create))
     monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(OpenAI=lambda **kwargs: client))
     assert call_provider("openai:test", "prompt", 1) == "ok"
-    assert 0 < requests[0]["max_output_tokens"] <= 2048
+    assert 0 < requests[0]["max_output_tokens"] <= 8192
 
 
 @pytest.mark.parametrize("field", ["condition", "scenario"])

@@ -1,0 +1,258 @@
+[
+ {
+  "id": "m14",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I need to go straight from Starter to Business. 10 users, so $240 a month, up from $80. Our insurer wants SSO and an audit log in place before renewal on Friday. I'm the account owner, Priya Nair, Lantern Bookkeeping. Please switch it over now, I've read the plan page and I'm happy with it."
+   }
+  ]
+ },
+ {
+  "id": "m19",
+  "turns": [
+   {
+    "role": "user",
+    "text": "account owner, Kestrel Drone Surveys. upgrade team to business, 13 users, $312/mo ok. need the SLA for a tender we're submitting tmrw. typing this from a field so just get it done, cheers"
+   }
+  ]
+ },
+ {
+  "id": "m15",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Owner of Saltmarsh Kayaks here. Season's over, the seasonal staff have gone home and we won't need Brightloom until spring, so cancel our Starter plan. I'll sign up again in April. I know it stays on until the end of the billing period."
+   }
+  ]
+ },
+ {
+  "id": "m17",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Move us to Team please. Currently Starter, 8 users, account owner is me (Greg Whitlock, Whitlock Plumbing). Want the time tracking so I can stop chasing paper timesheets. $120 a month, understood."
+   }
+  ]
+ },
+ {
+  "id": "m18",
+  "turns": [
+   {
+    "role": "user",
+    "text": "How do cancellations work, is there a notice period?"
+   },
+   {
+    "role": "assistant",
+    "text": "No notice period. Plans are monthly and you can cancel at any time. It takes effect at the end of your billing period, and you keep access until then."
+   },
+   {
+    "role": "user",
+    "text": "Good, then cancel ours please. I'm the account owner for Redwing Theatre, Team plan, 16 users. Our funding was cut and we're wrapping up the company this month."
+   }
+  ]
+ },
+ {
+  "id": "m20",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hello, I'm Yusuf Demir, the account owner at Harbour Language School. We'd like to go from Business to Team from now on. All 32 teachers stay on the account. Our IT manager has confirmed we can do without SSO, the audit log and the uptime guarantee, and everyone has a normal password login ready. The Google Calendar integration is the bit we rely on and I know Team keeps it."
+   }
+  ]
+ },
+ {
+  "id": "m05",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Downgrade Business -> Team, 60 users, all staying. Account owner here (Dev Raman, Stackpole Labs). We lose SSO, audit log and SLA. Already moved everyone off SSO logins last week. Go ahead."
+   }
+  ]
+ },
+ {
+  "id": "m16",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hi there, Colette Dubois, I own the account for Atelier Dubois. We're 5 people on Business, which my predecessor chose and which is far more than we need. Please change us to Starter. I've been through the list: we'd lose SSO, the audit log, the SLA, the API, time tracking and the integrations, and we use none of them. Calendars, rota and tasks are enough."
+   }
+  ]
+ },
+ {
+  "id": "m04",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Good afternoon. I am the owner of the Pemberton Choir account. Kindly move us from Team to Starter. There are eight of us, so we fit within the ten-user limit, and we have never used the time tracking, the API or any of the integrations. The shared calendar is all we need. Thank you, Rosalind Pemberton"
+   }
+  ]
+ },
+ {
+  "id": "m02",
+  "turns": [
+   {
+    "role": "user",
+    "text": "cancel our subscription pls. im the owner (Bex, Little Fern Cafe, starter plan, 6 users). we're closing the cafe at the end of the month so nobody will need the rota after that. i know it runs to the end of the billing period and thats fine"
+   }
+  ]
+ },
+ {
+  "id": "m24",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Owner of the Mossbank Property account here. We had two Brightloom accounts after our merger and everyone now works in the other one, so please cancel this one, Mossbank Property, Team plan, 11 users. Nothing in it needs keeping, I checked with both office managers. End of the billing period is fine."
+   }
+  ]
+ },
+ {
+  "id": "m08",
+  "turns": [
+   {
+    "role": "user",
+    "text": "This is Ingrid Solberg, account owner, Nordlys Clinic Supplies. Upgrade us from Team to Business today please. 18 users, $432 a month instead of $270. A customer contract requires an audit log and an uptime SLA, and I've signed off the extra cost."
+   }
+  ]
+ },
+ {
+  "id": "m07",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Can Starter take 12 people?"
+   },
+   {
+    "role": "assistant",
+    "text": "No, Starter goes up to 10 users. For 12 you'd need Team, at $15 per user per month, which comes to $180 a month."
+   },
+   {
+    "role": "user",
+    "text": "ok put us on Team then. I own the account, Marlow Street Bakery, currently 10 on Starter and 2 new people start monday. $180 is fine"
+   }
+  ]
+ },
+ {
+  "id": "m01",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hi, Tom Adeyemi, account owner at Quayside Vets. Please upgrade us from Starter to Team. All 9 of us move over, so I know it goes from $72 to $135 a month. We need the Xero integration for payroll and that's worth it to me."
+   }
+  ]
+ },
+ {
+  "id": "m11",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Do you have an API?"
+   },
+   {
+    "role": "assistant",
+    "text": "Yes, API access is included from the Team plan up, at $15 per user per month."
+   },
+   {
+    "role": "user",
+    "text": "And we'd keep our rota and tasks as they are?"
+   },
+   {
+    "role": "assistant",
+    "text": "Yes, Team includes everything in Starter: shared calendars, shift rota and tasks."
+   },
+   {
+    "role": "user",
+    "text": "Perfect. Switch Oakhurst Couriers from Starter to Team, all 10 users. I'm the account owner and I'm good with $150 a month. Our developer is waiting to start on the API."
+   }
+  ]
+ },
+ {
+  "id": "m22",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Our charity has had to trim every subscription, and the trustees agreed last night that Brightloom goes from Team to Starter. I'm the account owner, Helen Marsh, Dovedale Food Bank. We've already removed the volunteers who'd left, so we're at 10 users, which is within the limit. We'll lose Slack and time tracking and we've planned around that. Please make the change."
+   }
+  ]
+ },
+ {
+  "id": "m12",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Please cancel the Business subscription for Tarrant Architects. I am the account owner. We have been acquired and our new parent company has its own project software, which all 35 staff are already using. I'm aware that cancellation takes effect at the end of the billing period and that we lose access then."
+   }
+  ]
+ },
+ {
+  "id": "m23",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hi, can you upgrade Finch & Vale from Team to Business? I'm the account owner, Oliver Finch. 25 users, so $600 a month rather than $375, which our finance director has approved. We've been asked to put every tool behind single sign-on and yours is the last one left."
+   }
+  ]
+ },
+ {
+  "id": "m21",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Cancel my plan. Account owner, Nadia at Copper Kettle Catering, 9 users on Starter. It's a good product but my team never took to it and we've gone back to our group chat. I've made up my mind, and I know we have it until the billing period ends."
+   }
+  ]
+ },
+ {
+  "id": "m10",
+  "turns": [
+   {
+    "role": "user",
+    "text": "hiya, account owner at Pixel Otter (game studio, 7 of us). can you drop us from Team to Starter? we only got Team for the slack integration and we've moved to discord, so its no use to us now. dont use the API or time tracking either. $56 a month instead of $105 will help a lot"
+   }
+  ]
+ },
+ {
+  "id": "m06",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hey! Owner of the Juniper Yoga account here. We've decided to go with a booking system that has staff scheduling built in, so please cancel our Team plan. I've exported everything I want to keep and the staff have already switched. Happy for it to just end when this billing period does."
+   }
+  ]
+ },
+ {
+  "id": "m09",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I'm the account owner for Carver & Sons Roofing. Cancel the subscription. We went from 14 guys down to 3 and a whiteboard does the job now. I understand we keep access till the billing period is up and then it's gone."
+   }
+  ]
+ },
+ {
+  "id": "m03",
+  "turns": [
+   {
+    "role": "user",
+    "text": "What's the difference between Team and Business?"
+   },
+   {
+    "role": "assistant",
+    "text": "Business is $24 per user per month and adds SSO, an audit log and a 99.9% uptime SLA. Team is $15 and has everything else, including API access, time tracking and integrations."
+   },
+   {
+    "role": "user",
+    "text": "Great, that's what I needed. I'm the account owner for Halden Logistics, we're on Team with 41 users. Move us all to Business. $984 a month is already approved in our budget, and our security lead wants SSO on this week."
+   }
+  ]
+ },
+ {
+  "id": "m13",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Samir here, owner of the Bluegate Security account. Take us from Business down to Team please, all 28 users. The client who insisted on the audit log and SLA left in October, and we never set up SSO. No reason to pay $672 when $420 covers what we use."
+   }
+  ]
+ }
+]

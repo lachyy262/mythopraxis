@@ -56,7 +56,7 @@ def main(argv=None) -> int:
     parser.add_argument("example", help="example slug, such as delayed-transfer")
     args = parser.parse_args(argv)
     try:
-        packet = build_comparison(Path(__file__).resolve().parents[2], args.example)
+        packet = build_comparison(Path(__file__).resolve().parents[3], args.example)
     except (OSError, ValueError) as error:
         parser.exit(1, f"ERROR: {error}\n")
     print(json.dumps(packet, ensure_ascii=False, indent=2))

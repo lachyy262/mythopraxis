@@ -4,6 +4,16 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.2.0-alpha.1 - 2026-12-22
+
+Mythopraxis now turns stories and mythology into working personas for the agents inside AI systems. This release adds the character corpus and rebuilds the skill around it.
+
+- Added a pilot on whether working agents can grow through trials: whether they fail as their character's shadow predicts, and whether remembering failures as rules, reports or story chapters helps (`research/pilots/growing-through-trials`).
+- `mythopraxis` commands now report a bad file or setting in one line instead of a traceback, and `research/evals/authoring/compare.py` finds its examples again.
+- Fixed the security report link on the new-issue page, and brought the security, contributing and Codex plugin text up to date.
+- Dependency updates now arrive as one grouped pull request a week, after a seven-day wait.
+- Live evaluations no longer score replies that were cut off. The output limit now leaves room for thinking (8,192 tokens), a cut-off or declined reply raises an error, one unusable verdict no longer ends a paid judging run, and the Blend eval workflow now fails when its judge does.
+- Golden-set cases that crash before they are judged no longer count as truthful, rule-keeping answers in the report.
 - Added a manual **Blend eval** workflow that runs the four-way retest, the names test and its controls from the Actions tab with an `ANTHROPIC_API_KEY` repository secret, then judges, checks and builds the blind-read page in one run.
 - Added a pilot of agents that carry an organisation's own story, and of rebuilding code from a written blueprint, with results (`research/pilots/org-blueprint`).
 - Added a pilot of three companions whose character is visible, with a blind matching test and its results (`research/pilots/visible-character`).
