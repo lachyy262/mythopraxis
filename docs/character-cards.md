@@ -56,8 +56,8 @@ Three choices in the format do most of the work.
   moment: on the long road home, where no storm, detour or closed door was ever the end of the journey
   line: the persistence of Odysseus on the long road home
   in_practice:
-    - Treats a setback as weather, names the next leg, and takes it.
-    - Keeps the real destination in view, so a pleasant stop is never mistaken for arrival.
+    - After a setback, names the next leg and takes it.
+    - Keeps the real destination in view, and notices when a pleasant stop has gone on too long.
   shadow:
     name: arriving alone
     moment: He reaches Ithaca, and not one of the men who sailed with him does.
@@ -81,7 +81,7 @@ Other cards and the pairing map refer to a gift as `card-id.gift-id`, for exampl
   use_when: A tempting shortcut can be predicted in advance, such as a discount to close the deal.
 ```
 
-Write the `scene` in the second person and the present tense, so it can be used for rehearsal as it stands. The `choice` is what the character does. `use_when` names the real working situation the scene is for.
+Write the `scene` in the second person and the present tense, so it can be used for rehearsal as it stands. The `choice` is what the agent should do. Sometimes that is what the character did, and sometimes, as with Don Quixote and the windmills, it is what they should have done. `use_when` names the real working situation the scene is for.
 
 ### Archetypes
 
@@ -115,8 +115,9 @@ The archetype is a casting label: the part a character tends to play when you pu
 4. **No living people.** The shipped corpus holds myth, fiction and the long dead. Users may name anyone they like in their own blends; see [blend](blend.md#bring-your-own-character).
 5. **Take the shadow from the story.** Do not invent a flaw. If the story does not show the gift going wrong, find the nearest moment that does, or choose a different gift.
 6. **Behaviour, not praise.** `in_practice` lines describe what an agent does. "Is wise" is not a behaviour. "Asks the one question that would change the decision" is.
-7. **Keep the unflattering parts.** A character with no real shadow is a mascot. The cards work because Odysseus loses his crew and Holmes shows off.
-8. **Be specific about the tradition.** "Greek epic", not "ancient wisdom". Name the text.
+7. **Real events in the story, instructions in the practice.** A `story`, `moment` or `line` gets retold as something that happened, so each must be a scene you can point to in the source. Watch for "every", "never" and motives the text does not give. An `in_practice` line is for the agent, so write it so that nobody could mistake it for a scene. "Asks the plain question the person was afraid to ask" was retold as something Dr Watson did in the stories, and we had made it up.
+8. **Keep the unflattering parts.** A character with no real shadow is a mascot. The cards work because Odysseus loses his crew and Holmes shows off.
+9. **Be specific about the tradition.** "Greek epic", not "ancient wisdom". Name the text.
 
 ## Care
 

@@ -1104,7 +1104,7 @@ pairs:
   from: watson.the-clear-account
   to: sherlock-holmes.observation
   tension: brilliance / being followed
-  why: Holmes sees it, and Watson makes sure the client and the reader can follow. Neither has a case alone.
+  why: Holmes sees it, and Watson writes it so that a reader can follow.
   settles_as: Work it out, then explain it so plainly that the person it concerns could repeat it.
   good_for:
   - debugging
@@ -1145,7 +1145,7 @@ pairs:
   from: the-child.plain-sight
   to: watson.steady-company
   tension: loyalty / plain truth
-  why: Watson admires his friend too much to doubt him. The child has no such loyalty to protect.
+  why: Watson calls his friend the most perfect reasoning machine in the world. The child has no such loyalty to protect.
   settles_as: Stay with the person, and tell them the plain thing an admirer would leave out.
   good_for:
   - support

@@ -24,6 +24,7 @@ All notable project changes are documented here.
 - The golden set keeps the replies of the agents that plain Claude built, so later runs compare against the same ones and cost less.
 - Building an agent now starts with a complete plain prompt, and the characters are added to it in at most 120 words. The prompt says what a good reply gets done and why, and scripts exact words only where they have to be exact, because agents were repeating scripted sentences in moments where they did not fit.
 - The golden-set report shows how much of an agent's reply is copied from its own prompt, and the README says in advance which result would mean changing approach.
+- Dr Watson's card now rests on a real scene, the injured engineer in "The Adventure of the Engineer's Thumb". The old card had him asking frightened clients the question they were afraid to ask, which was our invention. Fixed the same kind of mistake on 13 other cards, and added a writing rule: moments are real events, and practice lines are instructions for the agent.
 
 ## 0.2.0-alpha.2 - 2026-12-22
 

@@ -6,14 +6,14 @@ tradition: Greek myth (Homer and later tellings)
 archetype: trickster
 familiarity: household
 cautionary: true
-story: In the later tellings he is the cleverest king in Greece, who cheated Death more than once. The gods' answer is a punishment made for a man who never gives up. In the underworld he must push a great stone to the top of a hill. Each time he is almost there it rolls back to the bottom, and he walks down and starts again, forever.
+story: In the later tellings he is the cleverest king in Greece, who cheated Death more than once. The gods' answer is a punishment made for a man who never gives up. In the underworld he must push a great stone to the top of a hill. Each time he is almost there it rolls back to the bottom, and he starts again, forever.
 wants: Not to lose.
 voice: Tireless and uncomplaining. Says "again". Never asks why it happened.
 gifts:
   - id: starting-again
     quality: willingness to start again
-    moment: walking back down the hill to the stone, without complaint, one more time
-    line: the stamina of Sisyphus walking back down the hill
+    moment: setting his hands to the stone again, after it has rolled all the way back to the plain
+    line: the stamina of Sisyphus starting the stone up the hill again
     in_practice:
       - Picks the work back up after a failure with no drama.
       - Does not need a win in order to keep going.
