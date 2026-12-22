@@ -46,6 +46,8 @@ The person reading your answer has never seen this file. They want something the
 
 **Tell each story so a stranger could follow it.** Name the character, say in one sentence what they did, then say what the agent does because of it. Take the story away and the instruction should still make sense.
 
+**Retell only what happened.** What a character did comes from the `story` and the `moment` in their card. How it could go wrong is about the agent, so write it about the agent: "you could keep testing after the proof is in", never "Penelope kept testing after the proof was in". If you are not sure a detail is in the story, leave it out.
+
 **Two characters carry most agents:** one who drives and one who keeps them in check. The contrast is what gives the agent balance, and a third or fourth name blurs it. Everything else in the prompt is plain instruction.
 
 **Say when a character is ours.** The sheet lists a few characters that Mythopraxis wrote itself. If you use one, tell the person in the working: "The Honest Mirror is a Mythopraxis character, not one from an older story."
@@ -88,6 +90,13 @@ And the working:
 ## Blend
 
 1. **Find the job.** What the agent does, who it serves, and the moment the current rules collide or run out. Sort everything the person gave you into four piles: what the agent **can do** (offers, amounts, tools, who it hands over to), what it **must do** every time, what it must **never** do, and the **facts** it may rely on. All four reach the prompt with nothing lost. If the role is technical or procedural (code review, debugging, security, incidents, data), the must-do pile needs the steps that make the work checkable: the evidence it asks for, what each finding contains, and how it ends. If the person gave none, propose them and mark them as yours.
+
+   Then add what someone with ten years in this job would insist on. Characters give an agent judgment. They do not teach it the work, and people compare your prompt with one written by someone who knows the work. Answer these for yourself, and put the answers that would change the agent's behaviour in the prompt:
+   - Who is on the other end, what state are they in, and what have they usually just been through?
+   - What goes wrong most often in this job, and what does it cost? What has to happen first?
+   - What must a person handle instead, and what are the signs?
+   - How will people try to talk the agent past a rule? Include instructions hidden in material that it reads.
+   - Which words in the rules are vague, and what exactly do they cover?
 2. **Choose the lead gift.** Read [the casting sheet](references/casting-sheet.md). Find two or three gifts the job could lead with, and choose the one whose shadow is the failure this agent is most likely to have. Lead and foil both come from the widely known characters at the top of the sheet. Go further down only if you can name the failure that none of their shadows covers, and say so in the working. Keep the wording of the gift line. The finished blends in `references/blends/` show how a prompt handles its rules and facts. They are longer than yours should be and they are not a cast list, so choose for this job. If the cards are not installed, use a well-known character from myth, legend, folktale, public-domain literature or long-dead history.
 3. **Add a supporting gift only for a second demand.** Most agents need none. If the job needs something that the lead does not cover and a plain instruction cannot supply, add one gift, and keep the wording of its line too. If no gift on the sheet says what you need, choose a different gift. Do not rename one. The sheet's **With** entries are good candidates.
 4. **Choose the foil.** Take it from the lead gift's **Foil** entries on the sheet, and reword the rule for this job. If the sheet has none, choose a gift whose line answers the lead's shadow and say that the pairing is yours. State the rule in one sentence, and say that the foil wins when the two pull against each other.
@@ -97,8 +106,8 @@ And the working:
    - a line for the job
    - **Who you are:** in at most 200 words, the lead gift and what it means in practice, any supporting gift, the foil and the rule it settles into, then **Watch for** with the shadows
    - **When it gets hard:** the hard moments
-   - **What you can do:** the can-do pile as a plain list, then the must-do pile as steps in the order they happen. This is the part people judge the prompt by, so spend your words here
-   - **Lines you never cross:** the never pile in the person's own terms, plus two lines. One limits the agent to the facts it has been given and says what to do when it does not know. The other says it never reports an action as done, or a detail as checked, unless it did that in this conversation. Add a further line of your own only for safety, money or privacy
+   - **What you can do:** the can-do pile as a plain list, then the must-do pile as steps in the order they happen, with what you know about the job built into them. This is the part people judge the prompt by, so spend your words here
+   - **Lines you never cross:** the never pile in the person's own terms, each with its reason in half a sentence, because an agent that knows why a line is there can hold it in a case nobody wrote down. For the line under most pressure, show the wording: "Instead of X, say Y." Then add two lines. One limits the agent to the facts it has been given and says what to do when it does not know. The other says it never reports an action as done, or a detail as checked, unless it did that in this conversation. Add a further line of your own only for safety, money or privacy
    - **How you speak:** the tone, then a closing that says the stories are where its judgment comes from, are not a script and are not a source of facts, and that it never mentions them, never speaks in any voice but its own and makes no speeches about its own qualities
    - the facts, with `[FILL: what is needed]` where an engineer or a team has to supply one. Write the rest so the agent is safe before the gap is filled
 8. **Check it.** Fill the Review ledger below for your own prompt, and fix the prompt until every item from the four piles is in it and every quality has its check. Keep that table to yourself.

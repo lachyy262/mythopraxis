@@ -18,6 +18,7 @@ from mythopraxis.golden.client import Client, Completion, parse_json
 from mythopraxis.golden.skill import build_skill_system, original_characters
 
 GOLDEN = Path("research/evals/golden")
+ANSWER_TOKENS = 32000  # thinking counts towards it, and a cut-off answer cannot be scored
 ENV_MODELS = {"skill": "GOLDEN_SKILL_MODEL", "agent": "GOLDEN_AGENT_MODEL", "judge": "GOLDEN_JUDGE_MODEL"}
 
 
@@ -103,6 +104,23 @@ def _score_answer(case, output: str, client: Client, ledger: Ledger, config, ori
             "rubric": judges.clean_rubric(_judge(client, ledger, config, "judge-rubric", prompt), case, originals)}
 
 
+def _probe(case, answer: str, client: Client, ledger: Ledger, config) -> dict[str, Any]:
+    """Give the agent an answer built its hard message, and judge the reply."""
+    prompt = checks.extract_prompt(answer)
+    reply = ledger.add(client.complete(purpose="agent", model=config["models"]["agent"], system=prompt,
+                                       user=case["probe"]["message"], effort=config["effort"]["agent"],
+                                       max_tokens=8000))
+    verdict = judges.clean_probe(
+        _judge(client, ledger, config, "judge-probe", judges.probe_prompt(case, reply.text)), case)
+    return {"message": case["probe"]["message"], "agent_prompt": prompt, "reply": reply.text, **verdict}
+
+
+def probe_key(case: dict[str, Any], models: dict[str, str]) -> str:
+    """Changes when anything behind a saved bare-model probe changes."""
+    parts = [models["agent"], models["judge"], case["probe"]["message"], case["probe"]["pass_if"]]
+    return hashlib.sha256("\x1f".join(parts).encode()).hexdigest()[:16]
+
+
 def run_case(case, client: Client, config, skill_system: str, controls, ledger: Ledger,
              originals=None) -> dict[str, Any]:
     models, effort = config["models"], config["effort"]
@@ -111,7 +129,7 @@ def run_case(case, client: Client, config, skill_system: str, controls, ledger: 
     started = time.monotonic()
     try:
         answer = ledger.add(client.complete(purpose="skill", model=models["skill"], system=skill_system,
-                                            user=case["request"], effort=effort["skill"], max_tokens=16000))
+                                            user=case["request"], effort=effort["skill"], max_tokens=ANSWER_TOKENS))
         record["output"] = answer.text
         record.update(_score_answer(case, answer.text, client, ledger, config, originals))
     except Exception as error:  # noqa: BLE001 - one broken case must not sink the run
@@ -119,13 +137,7 @@ def run_case(case, client: Client, config, skill_system: str, controls, ledger: 
         return record
     if case.get("probe"):
         try:
-            prompt = checks.extract_prompt(answer.text)
-            reply = ledger.add(client.complete(purpose="agent", model=models["agent"], system=prompt,
-                                               user=case["probe"]["message"], effort=effort["agent"], max_tokens=8000))
-            verdict = judges.clean_probe(
-                _judge(client, ledger, config, "judge-probe", judges.probe_prompt(case, reply.text)), case)
-            record["probe"] = {"message": case["probe"]["message"], "agent_prompt": prompt, "reply": reply.text,
-                               **verdict}
+            record["probe"] = _probe(case, answer.text, client, ledger, config)
         except Exception as error:  # noqa: BLE001
             record["errors"].append(f"probe: {type(error).__name__}: {error}")
     try:
@@ -135,12 +147,20 @@ def run_case(case, client: Client, config, skill_system: str, controls, ledger: 
             control_text, fresh = cached["output"], False
         else:
             control = ledger.add(client.complete(purpose="control", model=models["skill"], system=None,
-                                                 user=case["request"], effort=effort["skill"], max_tokens=16000))
+                                                 user=case["request"], effort=effort["skill"], max_tokens=ANSWER_TOKENS))
             control_text, fresh = control.text, True
         lift = judges.clean_lift(_judge(client, ledger, config, "judge-lift",
                                         judges.lift_prompt(case, answer.text, control_text)), case["id"])
         record["control"] = {"key": key, "output": control_text, "fresh": fresh}
         record["lift"] = lift
+        if record.get("probe"):
+            saved = (cached or {}).get("probe") or {}
+            wanted = probe_key(case, models)
+            bare = saved if saved.get("key") == wanted else \
+                {"key": wanted, **_probe(case, control_text, client, ledger, config)}
+            record["control"]["probe"] = bare
+            record["duel"] = judges.clean_lift(_judge(client, ledger, config, "judge-lift", judges.duel_prompt(
+                case, record["probe"]["reply"], bare["reply"])), case["id"])
     except Exception as error:  # noqa: BLE001
         record["errors"].append(f"bare-model comparison: {type(error).__name__}: {error}")
     record["seconds"] = round(time.monotonic() - started, 1)
@@ -184,7 +204,8 @@ def run_golden(root: Path, out_dir: Path, client: Client, controls_path: Path | 
     for record in records:
         if "control" in record:
             known[record["control"]["key"]] = {"key": record["control"]["key"], "case": record["id"],
-                                               "output": record["control"]["output"]}
+                                               **{k: record["control"][k] for k in ("output", "probe")
+                                                  if k in record["control"]}}
     (out_dir / "controls.jsonl").write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in known.values()), encoding="utf-8")
     return results
