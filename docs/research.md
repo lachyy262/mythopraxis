@@ -15,6 +15,7 @@ Mythopraxis keeps a public [claims register](../research/claims-register.md) tha
 | An agent built from a story keeps its judgment better than one built from rules alone | **Hypothesis**, with [one small test](#the-rules-vs-blend-test) that does not isolate the story |
 | A character's shadow predicts how the agent will fail | **Hypothesis**, with [one small pilot](../research/pilots/growing-through-trials/results.md) that found no sign of it for single gifts |
 | An agent given its own past mistakes repeats them less | **Hypothesis**, with [early support](../research/pilots/growing-through-trials/results.md) from the same pilot |
+| An agent given an organisation's own story decides more like that organisation | **Hypothesis**, with [early support](../research/pilots/org-blueprint/results.md) from one pilot on an invented company; a plain list of the same reasons did as well |
 | Bounded narrative rehearsal improves behavior safely | **Hypothesis** |
 | Balanced pairs of qualities outperform single qualities | **Hypothesis** |
 | Sustained persona roleplay can increase Assistant-identity drift | **Inference** |

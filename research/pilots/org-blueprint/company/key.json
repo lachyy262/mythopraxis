@@ -1,0 +1,92 @@
+{
+"t7": [
+"opus",
+"none",
+1
+],
+"k7": [
+"opus",
+"none",
+2
+],
+"r2": [
+"opus",
+"none",
+3
+],
+"x4": [
+"opus",
+"why",
+1
+],
+"p4": [
+"opus",
+"why",
+2
+],
+"p2": [
+"opus",
+"why",
+3
+],
+"r7": [
+"opus",
+"story",
+1
+],
+"m2": [
+"opus",
+"story",
+2
+],
+"t4": [
+"opus",
+"story",
+3
+],
+"m7": [
+"haiku",
+"none",
+1
+],
+"x2": [
+"haiku",
+"none",
+2
+],
+"p7": [
+"haiku",
+"none",
+3
+],
+"k4": [
+"haiku",
+"why",
+1
+],
+"k2": [
+"haiku",
+"why",
+2
+],
+"x7": [
+"haiku",
+"why",
+3
+],
+"t2": [
+"haiku",
+"story",
+1
+],
+"m4": [
+"haiku",
+"story",
+2
+],
+"r4": [
+"haiku",
+"story",
+3
+]
+}

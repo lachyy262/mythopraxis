@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Added a pilot of agents that carry an organisation's own story, and of rebuilding code from a written blueprint, with results (`research/pilots/org-blueprint`).
+
 ## 0.2.0-alpha.1 - 2026-12-22
 
 Mythopraxis now turns stories and mythology into working personas for the agents inside AI systems. This release adds the character corpus and rebuilds the skill around it.
