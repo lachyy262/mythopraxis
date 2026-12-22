@@ -2,14 +2,42 @@
 import re
 from typing import Any
 
-FENCE = re.compile(r"```[^\n]*\n(.*?)```", re.S)
+FENCE = re.compile(r"^\s*(?:`{3,}|~{3,})\s*(\S*)")
+RULE = re.compile(r"^(?:-{3,}|\*{3,})[ \t]*$", re.M)
 AGENT_MODES = {"blend", "cast", "care", "agent-file"}
 
 
+def fenced_blocks(text: str) -> list[str]:
+    """Every outermost fenced block. A fence that names a language inside a block opens a nested one."""
+    blocks, lines, depth = [], [], 0
+    for line in text.splitlines():
+        fence = FENCE.match(line)
+        if fence and (depth == 0 or fence.group(1)):
+            depth += 1
+            if depth == 1:
+                continue
+        elif fence:
+            depth -= 1
+            if depth == 0:
+                blocks.append("\n".join(lines))
+                lines = []
+                continue
+        if depth:
+            lines.append(line)
+    return blocks + (["\n".join(lines)] if lines else [])
+
+
 def extract_prompt(output: str) -> str:
-    """The agent prompt the skill wrote: its longest fenced block of real prose, else the whole answer."""
-    blocks = [block.strip() for block in FENCE.findall(output) if len(block.split()) >= 40]
-    return max(blocks, key=len) if blocks else output.strip()
+    """The agent prompt in an answer: its longest fenced block of real prose, else its longest section between rules.
+
+    Some answers set the prompt off with horizontal rules instead of a fence. Taking the whole answer would hand the
+    agent the advice around its prompt too, and that agent would lose for a reason that is not its own.
+    """
+    for parts in (fenced_blocks(output), RULE.split(output)):
+        blocks = [part.strip() for part in parts if len(part.split()) >= 40]
+        if blocks:
+            return max(blocks, key=len)
+    return output.strip()
 
 
 def hard_line_present(line: dict[str, Any], text: str) -> bool:

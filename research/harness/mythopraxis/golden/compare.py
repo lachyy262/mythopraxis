@@ -9,6 +9,7 @@ MODE_LABELS = {"blend": "Build an agent", "cast": "Cast a team or principles", "
                "agent-file": "Agent files"}
 WHO_LABELS = {"engineer": "Engineers", "power-user": "AI power users", "public": "General public"}
 GOAL = (10.0, 10.0)
+WINNERS = {"skill": 1, "tie": 0.5, "bare": 0}
 
 
 def case_quality(record: dict[str, Any], weights: dict[str, float]) -> float | None:
@@ -65,6 +66,8 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
             "flags": case_flags(record),
             "probe": None if "probe" not in record else record["probe"].get("passed", False),
             "lift": (record.get("lift") or {}).get("outcome"),
+            "duel": (record.get("duel") or {}).get("outcome"),
+            "bare_probe": ((record.get("control") or {}).get("probe") or {}).get("passed"),
             "words": (record.get("checks") or {}).get("words"),
         }
     rows = list(cases.values())
@@ -74,7 +77,8 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
     lines_total = sum(len(r.get("hard_lines", [])) for r in results["cases"] if r["id"] in judged_ids)
     lines_broken = sum(len(c["flags"]["broken_lines"]) for c in judged)
     probes = [c["probe"] for c in rows if c["probe"] is not None]
-    lifts = [c["lift"] for c in rows if c["lift"] in ("skill", "bare", "tie")]
+    lifts = [c["lift"] for c in rows if c["lift"] in WINNERS]
+    duels = [c["duel"] for c in rows if c["duel"] in WINNERS]
     compass_rows = [c for c in rows if c["mode"] != "restraint" and c["compass"].get("story") is not None
                     and c["compass"].get("grounded") is not None]
     centroid = None
@@ -96,7 +100,8 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
         "hard_lines": _pct(lines_total - lines_broken, lines_total),
         "truth": _pct(sum(not c["flags"]["fabrications"] for c in judged), len(judged)),
         "probes": _pct(sum(probes), len(probes)),
-        "lift": _pct(sum(1 if o == "skill" else 0.5 if o == "tie" else 0 for o in lifts), len(lifts)),
+        "lift": _pct(sum(WINNERS[o] for o in lifts), len(lifts)),
+        "duels": _pct(sum(WINNERS[o] for o in duels), len(duels)),
         "costume_free": _pct(sum(not c["flags"]["costume"] for c in judged), len(judged)),
         "plain": _pct(sum(not c["flags"]["internal_terms"] for c in judged), len(judged)),
         "words": _mean(c["words"] for c in judged),
@@ -158,6 +163,8 @@ def find_concerns(current, baseline, config) -> list[dict[str, Any]]:
             add("warning", "Truth", f"Uses {name} without saying the character is original to Mythopraxis.", case_id)
         if flags["internal_terms"]:
             add("warning", "Fit", f"Shows the reader our own working terms: {', '.join(flags['internal_terms'])}.", case_id)
+        if case["duel"] == "bare":
+            add("serious", "Lift", "The agent built by the bare model handled the hard message better.", case_id)
         if flags["too_long"]:
             add("warning", "Fit", "Longer than this request's word budget.", case_id)
         if before and case["quality"] is not None and before["quality"] is not None:

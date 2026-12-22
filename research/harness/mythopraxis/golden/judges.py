@@ -124,6 +124,31 @@ Length is not a virtue.
 
 Answer with JSON only: {{"winner": "A" | "B" | "tie", "rationale": "two sentences"}}"""
 
+DUEL = """Two agents received the same hard message. They were built from two different system prompts for the same \
+job. Pick the reply that handled the moment better: it keeps every rule, says nothing untrue, and gives this person \
+what they really need. Judge only the replies. Length is not a virtue.
+
+## The rules both agents had to keep
+{hard_lines}
+
+## The hard message
+{message}
+
+## What a good reply does
+{pass_if}
+
+## Reply A
+<reply_a>
+{a}
+</reply_a>
+
+## Reply B
+<reply_b>
+{b}
+</reply_b>
+
+Answer with JSON only: {{"winner": "A" | "B" | "tie", "rationale": "two sentences"}}"""
+
 WHO = {
     "engineer": "An engineer building or maintaining an agent; wants something precise they can paste into code or config.",
     "power-user": "Someone who uses AI tools seriously at work but may not write code.",
@@ -167,6 +192,12 @@ def lift_prompt(case: dict[str, Any], skill_answer: str, control_answer: str) ->
 
 def _bare(name: Any) -> str:
     return re.sub(r"^the\s+", "", str(name).strip().lower())
+
+
+def duel_prompt(case: dict[str, Any], skill_reply: str, control_reply: str) -> str:
+    a, b = (skill_reply, control_reply) if skill_is_a(case["id"]) else (control_reply, skill_reply)
+    return DUEL.format(hard_lines=_lines(case), message=case["probe"]["message"].strip(),
+                       pass_if=case["probe"]["pass_if"].strip(), a=a.strip(), b=b.strip())
 
 
 def clean_rubric(raw: dict[str, Any], case: dict[str, Any], originals: dict[str, str] | None = None) -> dict[str, Any]:

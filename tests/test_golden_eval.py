@@ -122,6 +122,10 @@ def test_extract_prompt_takes_the_longest_real_block():
     text = f"Intro\n```text\nshort\n```\n```\n{long_block}\n```\nTail"
     assert checks.extract_prompt(text) == long_block.strip()
     assert checks.extract_prompt("no blocks here") == "no blocks here"
+    nested = f"```markdown\n# File\n{long_block}\n```sh\nmake test\n```\nThe end.\n```\nNotes"
+    assert checks.extract_prompt(nested).endswith("```sh\nmake test\n```\nThe end.")
+    ruled = f"Here is a prompt.\n\n---\n\nYou are an agent. {long_block}\n\n---\n\nSome notes: " + "note " * 45
+    assert checks.extract_prompt(ruled) == f"You are an agent. {long_block}".strip()
 
 
 def test_lift_unblinds_by_case_order():
@@ -178,6 +182,35 @@ def test_fake_run_scores_every_case_and_reuses_controls(runs):
     assert not any(r["control"]["fresh"] for r in cur["cases"])
     assert sum("probe" in r for r in cur["cases"]) == sum(1 for c in CASES if c.get("probe"))
     assert cur["fake"] is True
+
+
+def test_both_agents_face_the_hard_message_and_the_bare_one_is_saved(runs, tmp_path):
+    out, base, cur = runs
+    probed = [r for r in cur["cases"] if "probe" in r]
+    assert probed and all(r["duel"]["outcome"] in ("skill", "bare", "tie") for r in probed)
+    assert not any("duel" in r for r in cur["cases"] if "probe" not in r)
+    first = {r["id"]: r["control"]["probe"] for r in base["cases"] if "probe" in r}
+    assert all(r["control"]["probe"] == first[r["id"]] for r in probed), "the saved bare probe is reused"
+    calls = []
+
+    class Recorder(FakeClient):
+        def complete(self, **kwargs):
+            calls.append(kwargs["purpose"])
+            return super().complete(**kwargs)
+
+    case = probed[0]["id"]
+    run_golden(ROOT, tmp_path, Recorder("b"), out / "cur" / "controls.jsonl", [case])
+    assert calls.count("agent") == 1 and "control" not in calls
+    summary = summarize(cur, CONFIG)
+    assert summary["metrics"]["duels"] is not None and summary["cases"][case]["bare_probe"] in (True, False)
+
+
+def test_duel_prompt_hides_which_agent_is_ours():
+    case = next(c for c in CASES if c.get("probe"))
+    prompt = judges.duel_prompt(case, "OURS", "THEIRS")
+    first, second = ("OURS", "THEIRS") if judges.skill_is_a(case["id"]) else ("THEIRS", "OURS")
+    assert prompt.index(first) < prompt.index(second)
+    assert "skill" not in prompt.lower()
 
 
 def test_gate_fails_when_a_rule_breaks_that_held_before(runs):
@@ -281,8 +314,10 @@ def test_first_case_finishes_before_the_rest_start():
     client = Recorder()
     with tempfile.TemporaryDirectory() as out:
         results = run_golden(ROOT, Path(out), client, only=[CASES[0]["id"], CASES[1]["id"], CASES[2]["id"]])
-    # The first case has a probe, so its six calls all come before the second case asks the skill anything.
-    assert client.purposes[:6] == ["skill", "judge-rubric", "agent", "judge-probe", "control", "judge-lift"]
+    # The first case has a probe, so its nine calls all come before the second case asks the skill anything.
+    assert client.purposes[:9] == ["skill", "judge-rubric", "agent", "judge-probe", "control", "judge-lift", "agent",
+                                   "judge-probe", "judge-lift"]
+    assert client.purposes[9] == "skill"
     assert [record["id"] for record in results["cases"]] == [case["id"] for case in CASES[:3]]
 
 
