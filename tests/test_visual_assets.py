@@ -23,3 +23,25 @@ def test_concept_map_has_accessible_metadata() -> None:
     description = root.find("svg:desc", namespace)
     assert title is not None and title.text == "A Map of Character Under Pressure"
     assert description is not None and "Assistant anchor" in (description.text or "")
+
+
+def test_readme_pictures_are_self_contained_and_come_in_light_and_dark() -> None:
+    folder = ROOT / "assets" / "readme"
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    svg = "{http://www.w3.org/2000/svg}"
+    for name in ("machine", "apart", "cast"):
+        for theme in ("light", "dark"):
+            picture = folder / f"{name}-{theme}.svg"
+            assert f"assets/readme/{picture.name}" in readme
+            assert picture.stat().st_size < 200_000
+            root = ET.parse(picture).getroot()
+            assert root.findtext(f"{svg}title") and root.findtext(f"{svg}desc")
+            tags = {element.tag for element in root.iter()}
+            assert not tags & {f"{svg}text", f"{svg}image", f"{svg}script", f"{svg}foreignObject"}
+            links = [value for element in root.iter() for key, value in element.attrib.items() if key.endswith("href")]
+            assert all(link.startswith("#") for link in links)
+
+
+def test_moving_picture_respects_reduced_motion() -> None:
+    for theme in ("light", "dark"):
+        assert "prefers-reduced-motion:reduce" in (ROOT / "assets" / "readme" / f"machine-{theme}.svg").read_text(encoding="utf-8")
