@@ -263,6 +263,9 @@ def test_golden_workflow_keeps_the_key_out_of_pull_requests():
     steps = workflow["jobs"]["golden"]["steps"]
     using_key = [s.get("name") for s in steps if "secrets.ANTHROPIC_API_KEY }}" in json.dumps(s.get("env", {}))]
     assert using_key == ["Run the golden set"]
+    writers = [name for name, job in workflow["jobs"].items() if job.get("permissions", {}).get("contents") == "write"]
+    assert writers == ["save"]
+    assert "secrets." not in json.dumps(workflow["jobs"]["save"]) and "checkout" not in json.dumps(workflow["jobs"]["save"])
 
 
 def test_first_case_finishes_before_the_rest_start():

@@ -141,6 +141,45 @@ jobs:
             exit 1
           fi
 
+  # Keep every report on the golden-reports branch, where it does not expire and anyone can read it from the repository.
+  # This is the only job that may write to the repository. It never sees the API key and runs nothing from the report.
+  save:
+    name: Save report
+    needs: golden
+    if: always() && needs.golden.outputs.ran == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: golden-reports
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: golden-report
+          path: report
+      - name: Push to the golden-reports branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads "$url" golden-reports > /dev/null; then
+            git clone --quiet --depth 1 --branch golden-reports "$url" reports
+          else
+            git init --quiet --initial-branch golden-reports reports
+            git -C reports remote add origin "$url"
+          fi
+          mkdir -p "reports/$GITHUB_RUN_ID"
+          cp report/report.html report/comparison.json report/run/results.json "reports/$GITHUB_RUN_ID/"
+          cd reports
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit --quiet -m "Golden set run $GITHUB_RUN_ID on $GITHUB_REF_NAME"
+          git push --quiet origin golden-reports
+
   # Optional: publish the latest main report to GitHub Pages. Turn on Pages (source: GitHub Actions)
   # and set the repository variable GOLDEN_PAGES to "true".
   publish:
