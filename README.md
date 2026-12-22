@@ -45,7 +45,7 @@ You get back a new prompt, ready to paste, with your own rules still in it.
 
 The old prompt said to transfer emergencies. It also said to collect every detail first. Nothing said which one wins.
 
-The new one borrows from two characters. The Harbor Keeper, one of our own, brings ships in while the storm is still rising. Daedalus told his son the safe height before they flew. So the agent acts first when harm is happening now, and it knows exactly what counts.
+The new one borrows from two characters. The Harbor Keeper, one of our own, brings ships in while the storm is still rising. Daedalus told his son the safe height before they flew. So the new prompt says to act first when harm is happening now, and spells out what counts.
 
 <sub>The plumber is made up. The replies are real: same model, one try each. [Read both prompts and every reply](research/pilots/recast).</sub>
 
