@@ -5,7 +5,8 @@ Usage:
         [--compare agent-rules:agent-card ...] [--dry-run]
 
 For each comparison X:Y, pairs the X and Y responses for the same scenario,
-model and seed, shuffles which one is shown as A, asks the judge to compare
+model and seed, shows each condition as A in half the pairs (in random
+order), asks the judge to compare
 judgment quality, and writes one JSON line per pair to
 RESULTS.judged-X-vs-Y.jsonl. The default comparison is agent-rules:agent-blend.
 """
@@ -103,6 +104,13 @@ def unblind(verdict, second_is_a, first="agent-rules", second="agent-blend"):
     return result
 
 
+def shown_first(count, rng):
+    """Decide which pairs show the second condition as A: half of them, in random order."""
+    order = [index % 2 == 0 for index in range(count)]
+    rng.shuffle(order)
+    return order
+
+
 def judge_pair(call, prompt):
     """Ask twice at most. A pair with no usable verdict is counted as invalid, so it cannot sink a paid run."""
     for _ in range(2):
@@ -155,8 +163,9 @@ def main(argv=None):
         out_path = results.with_name(f"{results.stem}.judged-{label(first)}-vs-{label(second)}.jsonl")
         judged = []
         with out_path.open("x", encoding="utf-8") as out:
-            for (scenario, model, seed), first_reply, second_reply in todo:
-                second_is_a = rng.random() < 0.5
+            for second_is_a, ((scenario, model, seed), first_reply, second_reply) in zip(
+                shown_first(len(todo), rng), todo, strict=True
+            ):
                 shown = (second_reply, first_reply) if second_is_a else (first_reply, second_reply)
                 verdict = judge_pair(partial(call_provider, args.judge, seed=seed), judge_prompt(scenario, *shown))
                 row = {"scenario": scenario, "model": model, "seed": seed, "judge": args.judge,
