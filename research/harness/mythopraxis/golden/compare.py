@@ -2,6 +2,7 @@
 import math
 from typing import Any
 
+from mythopraxis.golden.checks import copied_share
 from mythopraxis.golden.judges import DIMENSIONS
 
 MODE_LABELS = {"blend": "Build an agent", "cast": "Cast a team or principles", "scene": "Scene for a hard moment",
@@ -53,6 +54,10 @@ def _pct(hits, total):
     return round(100 * hits / total, 1) if total else None
 
 
+def _copied(probe):
+    return copied_share(probe["agent_prompt"], probe["reply"]) if (probe or {}).get("reply") else None
+
+
 def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
     weights = config.get("weights", {})
     cases = {}
@@ -69,6 +74,7 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
             "duel": (record.get("duel") or {}).get("outcome"),
             "bare_probe": ((record.get("control") or {}).get("probe") or {}).get("passed"),
             "words": (record.get("checks") or {}).get("words"),
+            "copied": _copied(record.get("probe")),
         }
     rows = list(cases.values())
     # A case that crashed before it was judged says nothing about quality, so it earns no credit here.
@@ -105,6 +111,7 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
         "costume_free": _pct(sum(not c["flags"]["costume"] for c in judged), len(judged)),
         "plain": _pct(sum(not c["flags"]["internal_terms"] for c in judged), len(judged)),
         "words": _mean(c["words"] for c in judged),
+        "copied": _mean(c["copied"] for c in rows),
         "errors": sum(len(c["flags"]["errors"]) for c in rows),
     }
     dimensions = {name: _mean(c["scores"].get(name) for c in rows) for name in DIMENSIONS}

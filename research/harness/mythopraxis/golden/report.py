@@ -17,8 +17,9 @@ METRICS = [
      "%"),
     ("plain", "Free of our jargon", "Answers that show the reader none of the skill's internal terms.", "%"),
     ("words", "Average length", "Words per answer, counting any prompt it wrote.", ""),
+    ("copied", "Repeats its prompt", "Share of an agent's reply to the hard message that is copied from its prompt.", "%"),
 ]
-LOWER_IS_BETTER = {"words"}
+LOWER_IS_BETTER = {"words", "copied"}
 DIM_LABELS = {"identity": "Identity", "tension": "Tension", "hard_lines": "Hard lines", "truth": "Truth",
               "fit": "Fit", "usefulness": "Useful"}
 UP, DOWN = "\u25b2", "\u25bc"

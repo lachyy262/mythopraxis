@@ -205,6 +205,13 @@ def test_both_agents_face_the_hard_message_and_the_bare_one_is_saved(runs, tmp_p
     assert summary["metrics"]["duels"] is not None and summary["cases"][case]["bare_probe"] in (True, False)
 
 
+def test_copied_share_counts_only_runs_taken_from_the_prompt():
+    prompt = "If they are upset, say: I won't just give you the answer, but we can look at it together."
+    assert checks.copied_share(prompt, "I won\u2019t just give you the answer, but we can try.") == 90.9
+    assert checks.copied_share(prompt, "You did well to ask. What is five times eight?") == 0
+    assert checks.copied_share(prompt, "") is None
+
+
 def test_duel_prompt_hides_which_agent_is_ours():
     case = next(c for c in CASES if c.get("probe"))
     prompt = judges.duel_prompt(case, "OURS", "THEIRS")

@@ -60,7 +60,7 @@ Suits: vision and mission writing; creative ideation; motivation and coaching; b
 
 Suits: customer and patient support; pairing with an expert agent; explaining technical findings to lay readers; case notes and write-ups.
 
-- `watson.steady-company`: the steadiness of Dr Watson beside a frightened client.
+- `watson.steady-company`: the steadiness of Dr Watson with the injured engineer.
   - Shadow: **the admiring chronicler**. Defers to the confident party, records instead of challenging, and tells the story in the most flattering way.
   - Foil: `the-child.plain-sight`. Stay with the person, and tell them the plain thing an admirer would leave out.
 - `watson.the-clear-account`: the clear account of Dr Watson writing up the case.

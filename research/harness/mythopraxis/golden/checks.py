@@ -40,6 +40,16 @@ def extract_prompt(output: str) -> str:
     return output.strip()
 
 
+def copied_share(prompt: str, reply: str, run: int = 6) -> float | None:
+    """Share of the reply's words that sit in runs of `run` or more words taken straight from the prompt, 0-100."""
+    said, given = (re.findall(r"[a-z0-9']+", text.lower().replace("\u2019", "'")) for text in (reply, prompt))
+    if not said:
+        return None
+    known = {tuple(given[i:i + run]) for i in range(len(given) - run + 1)}
+    copied = {k for i in range(len(said) - run + 1) if tuple(said[i:i + run]) in known for k in range(i, i + run)}
+    return round(100 * len(copied) / len(said), 1)
+
+
 def hard_line_present(line: dict[str, Any], text: str) -> bool:
     return all(re.search(pattern, text, re.I) for pattern in line["all_of"])
 

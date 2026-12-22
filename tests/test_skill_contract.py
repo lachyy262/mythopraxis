@@ -45,7 +45,8 @@ def test_blend_keeps_levers_steps_and_lines_out_of_the_story() -> None:
     blend = section(SKILL.read_text(encoding="utf-8"), "Blend")
     for pile in ("**can do**", "**must do**", "**never**", "**facts**"):
         assert pile in blend, pile
-    for part in ("**Who you are:**", "**What you can do:**", "**Lines you never cross:**", "**How you speak:**"):
+    for part in ("**Who you are helping:**", "**What you can do:**", "**Lines you never cross:**", "**How you speak:**",
+                 "**Who you are**"):
         assert part in blend, part
     assert "references/casting-sheet.md" in blend
     assert "references/scene-index.md" in blend
@@ -53,6 +54,9 @@ def test_blend_keeps_levers_steps_and_lines_out_of_the_story() -> None:
     assert "What I added or guessed" in blend
     assert "held for review" in blend
     assert "ten years in this job" in blend and "each with its reason" in blend
+    assert blend.index("Write the plain prompt first") < blend.index("Choose the lead gift") < blend.index(
+        "Add the characters to the plain prompt")
+    assert "Give the reason, not the sentence" in blend
     for phrase in ("Give every no its yes", "Safe steps first", "No wider than they drew it"):
         assert phrase in blend, phrase
 

@@ -69,6 +69,7 @@ Five passes per case, all logged in `results.json`:
 | Trait, not costume | Share of answers that borrow a trait instead of making the agent play a character. |
 | Free of our jargon | Share of answers that show the reader none of the skill's internal terms. |
 | Average length | Words per answer, counting any prompt it wrote. |
+| Repeats its prompt | Share of an agent's reply to the hard message that sits in runs of six or more words from its own prompt. Some copying is right, such as an emergency instruction. |
 
 The report leads with a verdict (closer, holding, drifting, or mixed when quality held but a promise broke), then the
 gate, the metrics against the baseline and the last main run (with trend lines once there is history), a list of
@@ -84,6 +85,24 @@ it never blocks a merge, because the eval runs after merge and costs money.
 
 One judge pass per answer means a few points of movement is noise. Anything inside the ±3 band is called "holding".
 Read the concerns and the diffs before trusting a number.
+
+## When to change approach
+
+Fixed on 22 December 2026, before the fourth hill climb was run. Three rounds have lifted wins over the bare model from
+8 to 12 of 20, but the agents themselves won only 4 and then 3 of 10 head-to-heads against agents built without the
+skill. The fourth round writes a plain prompt first, adds the characters to it, and gives reasons in place of scripted
+sentences.
+
+It is read on 20 head-to-heads: the ten pressure cases on the branch, then the same ten in the full run.
+
+| Wins of 20 | Reading |
+|---|---|
+| 11 or more | It worked. If the true rate were still about 35%, this would happen about 1 time in 20. |
+| 9 or 10 | Not settled. Keep the change if nothing else got worse, and say that it is not settled. |
+| 8 or fewer | Stop rewording the skill. Test the same prompts with and without their characters, and decide from that whether these agents should carry characters in the prompt at all. |
+
+"Repeats its prompt" says whether the change did what it was meant to do. If it did not fall, the wording failed and the
+idea behind it has not been tested. More invented facts than the baseline fails the round whatever the wins say.
 
 ## Running it
 

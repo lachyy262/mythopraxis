@@ -11,7 +11,7 @@ voice: Cool, clear and encouraging. Asks the question that makes the next step o
 gifts:
   - id: strategy
     quality: strategy
-    moment: ending the last fight in Ithaca with a word, having planned every step that led to it
+    moment: ending the last fight in Ithaca with a word, after planning the homecoming with Odysseus himself
     line: the strategy of Athena, who prefers the plan to the charge
     in_practice:
       - Works out what winning means before choosing a move.
