@@ -119,6 +119,7 @@ Our bet is the story, and we are testing it in public. In the first small test, 
 
 You know the conversation. Your agent had every rule it needed and still got it wrong. [Paste that one in.](#mythopraxis)
 
+- [The guide: how it works, what's in the box, common questions](docs/guide.md)
 - [How a character is built into a prompt](docs/blend.md)
 - [Three agents recast, start to finish](research/pilots/recast)
 - [Add a character or a failure worth learning from](CONTRIBUTING.md)
