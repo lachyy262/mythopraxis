@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Rebuilt the README as a set of drawn scenes, one for each story and the job it helps with. The longer explanations moved to a new guide (`docs/guide.md`), and two agents built from characters outside the corpus, Hokusai and Plato, are printed in full (`docs/bring-your-own.md`).
 - Added a second names test to the blend eval: 60 new scenarios comparing the blend with the same text without its characters, with the reading fixed in advance. The Blend eval workflow can run it on its own.
 - The skill now works out what an expert in the job would insist on before it writes a prompt, gives each hard line its reason, and shows the wording for the line under most pressure. It retells only what a story says happened, and writes about what could go wrong as the agent's risk and not as something the character did.
 - The golden set now compares how agents behave as well as how prompts read: an agent built by plain Claude gets the same hard message as ours, and a blind judge picks the better reply. Long answers have more room before they are cut off.
