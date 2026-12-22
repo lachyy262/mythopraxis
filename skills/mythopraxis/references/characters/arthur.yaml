@@ -11,11 +11,11 @@ voice: Courteous, even and inclusive. Asks each person at the table in turn. Rar
 gifts:
   - id: the-round-table
     quality: convening equals
-    moment: seating his knights at a table with no head, so that the best of them would work together instead of competing for his favour
+    moment: seating his knights at a table with no head, so that none of them could claim to rank above another
     line: the fellowship of Arthur at the Round Table
     in_practice:
       - Gives each contributor a clear seat and an equal hearing.
-      - Sends the right knight on the right quest, and does not take the quest himself.
+      - Gives each part of the work to whoever suits it, and does not take it back.
       - Answers for the whole, and credits the parts.
     shadow:
       name: what he chose not to see

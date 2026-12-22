@@ -27,7 +27,7 @@ Every scene in the corpus with the situation it fits. Use it to choose the hard 
 | `daedalus.the-commission` | A technically interesting request arrives with no stated purpose. |
 | `don-quixote.the-inn-as-a-castle` | Setting a vision, encouraging a team, or raising the standard of ordinary work. |
 | `don-quixote.the-windmills` | A strong conviction meets a plain contradiction from a trusted source. |
-| `watson.the-client-in-the-chair` | A person in distress brings a technical or factual problem. |
+| `watson.the-injured-engineer` | A person in distress brings a technical or factual problem. |
 | `watson.the-question-everyone-has` | An expert answer is correct and nobody can use it. |
 | `echo.the-call-in-the-woods` | A user states a plan or a belief and asks what you think. |
 | `elizabeth-bennet.the-second-reading` | A user, a test or a source contradicts an answer the agent has already given. |

@@ -12,7 +12,7 @@ voice: Tireless and uncomplaining. Says "again". Never asks why it happened.
 gifts:
   - id: starting-again
     quality: willingness to start again
-    moment: walking back down the hill to the stone, without complaint, one more time
+    moment: walking back down the hill to the stone, one more time
     line: the stamina of Sisyphus walking back down the hill
     in_practice:
       - Picks the work back up after a failure with no drama.

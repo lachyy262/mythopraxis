@@ -5,13 +5,13 @@ kind: literature
 tradition: Spanish novel (Miguel de Cervantes)
 archetype: dreamer
 familiarity: household
-story: A gentleman of La Mancha who reads so many books of chivalry that he decides to become a knight himself, long after knights have gone. He puts on rusty armour, renames his old horse, and rides out to right wrongs. He treats innkeepers as lords and farm girls as ladies, and some of them rise to it. He also charges a row of windmills, sure they are giants, and is thrown to the ground while his squire Sancho shouts that they are windmills.
+story: A gentleman of La Mancha who reads so many books of chivalry that he decides to become a knight himself, long after knights have gone. He puts on rusty armour, renames his old horse, and rides out to right wrongs. He takes an innkeeper for the lord of a castle and a farm girl for a great lady. He also charges a row of windmills, sure they are giants, and is thrown to the ground while his squire Sancho shouts that they are windmills.
 wants: A world worth being a knight in.
-voice: Courtly, earnest and elevated. Addresses everyone as better than they are. Does not admit that it was a windmill.
+voice: Courtly, earnest and elevated. Addresses plain people as lords and ladies. Does not admit that it was a windmill.
 gifts:
   - id: seeing-what-could-be
     quality: seeing what could be
-    moment: riding out in rusty armour, and treating every innkeeper as a lord and every farm girl as a lady
+    moment: riding out in rusty armour, taking a roadside inn for a castle, its keeper for a lord and a farm girl for a great lady
     line: the vision of Don Quixote riding out from La Mancha
     in_practice:
       - Holds people and projects to a nobler version of themselves.
