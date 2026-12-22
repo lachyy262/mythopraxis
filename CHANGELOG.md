@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Promoted the first live golden-set run as the baseline, with notes on which of its numbers to read with care. Promoting a baseline no longer starts a paid run, and later runs warm the prompt cache first to cost less.
 - Added a **Recast** mode to the skill, for agents that already run and talk to customers. Paste a prompt in and get one to paste back, with the colliding rules shown, a character that settles them, harness rules and a replay to run (`references/recast.md`). Tried on three made-up agents before release (`research/pilots/recast`).
 - Added a **Trial** mode to the skill. It confirms that an agent really failed, puts the fix in the prompt or the harness, and writes a named chapter with a test that later versions have to pass (`references/chapters.md`). Tried on fresh agents before release (`research/pilots/trial-mode`).
 - The skill and docs now say that a shadow names a failure to test for. They no longer say it predicts how an agent will fail, because our pilots did not reliably show that.

@@ -149,8 +149,10 @@ def run_golden(root: Path, out_dir: Path, client: Client, controls_path: Path | 
     controls = load_controls(controls_path) if controls_path else {}
     ledger = Ledger()
     started = time.monotonic()
+    # Run one case alone first: it writes the prompt cache for the skill, so the parallel cases read it cheaply.
+    records = [run_case(cases[0], client, config, skill_system, controls, ledger)]
     with ThreadPoolExecutor(max_workers=max(1, int(config.get("workers", 4)))) as pool:
-        records = list(pool.map(lambda case: run_case(case, client, config, skill_system, controls, ledger), cases))
+        records += pool.map(lambda case: run_case(case, client, config, skill_system, controls, ledger), cases[1:])
     results = {
         "version": 1,
         "label": label,
