@@ -86,7 +86,8 @@ Read the concerns and the diffs before trusting a number.
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that
 touch the skill or the eval, and from the Actions tab ("Golden eval", "Run workflow") on any branch, optionally for a
 few case ids. It needs an `ANTHROPIC_API_KEY` repository secret and skips politely without one. The report is in the
-run's `golden-report` artifact (open `report.html`) and its summary is on the run page. With Pages on (source: GitHub
+run's `golden-report` artifact (open `report.html`) and its summary is on the run page. Every report is
+also kept on the `golden-reports` branch, in a folder named after the run's id. With Pages on (source: GitHub
 Actions) and the repository variable `GOLDEN_PAGES` set to `true`, the latest main report is also published there.
 
 Locally:
