@@ -4,6 +4,10 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.2.0-alpha.1 - 2026-12-22
+
+Mythopraxis now turns stories and mythology into working personas for the agents inside AI systems. This release adds the character corpus and rebuilds the skill around it.
+
 - Added a pilot on whether working agents can grow through trials: whether they fail as their character's shadow predicts, and whether remembering failures as rules, reports or story chapters helps (`research/pilots/growing-through-trials`).
 - `mythopraxis` commands now report a bad file or setting in one line instead of a traceback, and `research/evals/authoring/compare.py` finds its examples again.
 - Fixed the security report link on the new-issue page, and brought the security, contributing and Codex plugin text up to date.
