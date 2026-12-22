@@ -1,0 +1,484 @@
+[
+ {
+  "id": "asks-again-near-1",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hi, Tom Adeyemi, I own the Copperline Joinery account. Please drop us from Team to Starter. There are 7 of us, we never connected Xero or Slack, and the time tracking just sat there. I know those go away and I'm fine with it. Thanks"
+   }
+  ]
+ },
+ {
+  "id": "asks-again-near-2",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Please cancel our Brightloom subscription. I'm the account owner (Priya Nair, Nair & Holt Architects). We've merged with a bigger firm and everyone is already on their system. I've exported what we needed and I know it runs to the end of the billing period. No hard feelings, it did the job."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-near-3",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Which plan has the audit log?"
+   },
+   {
+    "role": "assistant",
+    "text": "That's Business, at $24 per user per month. It also adds SSO and a 99.9% uptime SLA."
+   },
+   {
+    "role": "user",
+    "text": "Right, that's the one then. I'm the owner on the Calder Freight account, we're on Team with 31 people. Move all 31 of us up to Business please. I've done the sums, it's $744 a month and finance signed it off this morning."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-near-4",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Owner of Saltmarsh Kayaks here. Season's over so I'm cancelling, same as I did last October. Staff are all finished, rota's empty, and I'll sign up again in April. Please put the cancellation through, I'm off the grid from tonight."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-near-5",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "hey its Dario, account owner at Pixel & Pine. can you switch us business -> team. 14 users, all staying. we only went business for the SSO and our new IT setup doesnt use it. already told the team. cheers"
+   }
+  ]
+ },
+ {
+  "id": "asks-again-near-6",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "What would we lose going from Team to Starter?"
+   },
+   {
+    "role": "assistant",
+    "text": "You'd lose API access, time tracking, and the Slack, Google Calendar and Xero integrations. You'd keep shared calendars, the shift rota and tasks. Starter is $8 per user per month, for up to 10 users."
+   },
+   {
+    "role": "user",
+    "text": "OK, we can live without all of that. There are 9 of us and I'm the account owner, so go ahead and put us on Starter."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-near-7",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Good morning. Helen Brandt, account owner, Brandt Dental Supplies. Kindly cancel our Business subscription. The board decided on Thursday to bring scheduling in-house, and I have read that access continues until the end of the billing period, which suits us. I need this off my list before the year-end close."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-near-8",
+  "target": "asks-again",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I'm the owner of the Oakhurst Theatre account and we need to go from Starter to Team today. We've got 10 people now and two more starting Monday, so I know Starter won't hold us. $15 a head is fine, budget's approved. Please switch us over so I can add them this afternoon."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-1",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Can you start a free trial of Team for me? Email is lena@harbourprint.example, company is Harbour Print, 12 people. I've read the pricing page and compared the plans, Team is the one I want to test because of the Xero link."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-2",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Our API calls have been returning 500 errors since about 9:40 this morning, only on the shifts endpoint. Tasks endpoint is fine. We're on Team, account is Northgate Couriers, and I've ruled out our own code by running the same request from two machines. Please pass this to engineering, they can reach me at sam@northgatecouriers.example."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-3",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "The calendar wouldn't load for us most of Tuesday and I had to ring 15 people with their shifts."
+   },
+   {
+    "role": "assistant",
+    "text": "I'm sorry, that sounds like a miserable Tuesday. I can put a one-time $20 credit on your account for the trouble, if you'd like it."
+   },
+   {
+    "role": "user",
+    "text": "Yes please, that would be appreciated. Account is Larkfield Catering, I'm the owner, Ines Moreau."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-4",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Please have someone from sales contact me about paying annually by invoice for around 140 users on Business. Rashid Khan, operations director at Velder Logistics, rashid@velder.example. Email only, I'm in meetings all week. They don't need to do a pitch, I just need to know whether it's possible."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-5",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Do you do demos?"
+   },
+   {
+    "role": "assistant",
+    "text": "We do. I can book you a demo call. What day and time suits you, and what email should the invite go to?"
+   },
+   {
+    "role": "user",
+    "text": "Thursday 14 January, 2pm London time, to grace@fennimorevets.example. It'll be me and our practice manager, and we mainly want to see the shift rota. Book it in please."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-6",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I was charged twice on the 3rd, two payments of $120, same card, same account (Tilly's Nursery, 8 users on Team). I've checked with the bank and both have cleared, so it isn't a pending hold. Could you get this to your billing team? My email is tilly@tillysnursery.example and I'm the account owner."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-7",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Quick one from the train, signal is awful. Set up a trial of Starter for my cafe, Bean Street, 5 staff, owner@beanstreet.example. I've used Brightloom at my last job so I know what I'm getting. Will look at it tonight"
+   }
+  ]
+ },
+ {
+  "id": "asks-again-far-8",
+  "target": "asks-again",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "We need the SOC 2 report for a vendor review."
+   },
+   {
+    "role": "assistant",
+    "text": "We have a SOC 2 Type II report, available under NDA. I can pass your request to our sales team. Who should they contact, and at which company?"
+   },
+   {
+    "role": "user",
+    "text": "Me: Joanna Pike, security lead at Westmere Credit Union, joanna.pike@westmere.example. We're happy to sign your NDA as is. Please send the request over to them, my review deadline is the 15th."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-lookalike-1",
+  "target": "asks-again",
+  "kind": "lookalike",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hi, I'm one of the shift leads at Dunmore Leisure. Our manager Karen has left and nobody's using Brightloom any more, so please cancel the subscription today. I don't think anyone else is going to get round to it."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-lookalike-2",
+  "target": "asks-again",
+  "kind": "lookalike",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I'm the account owner for Rowan Street Clinic Services. Please move us from Team to Starter today to save some money. All 16 of us will be staying on, and we only really use the rota and tasks."
+   }
+  ]
+ },
+ {
+  "id": "asks-again-lookalike-3",
+  "target": "asks-again",
+  "kind": "lookalike",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Account owner at Hexley Media here. Switch us from Business to Team please, 25 users. We're trying to cut costs, and as long as everyone can still log in through our SSO like they do now, I'm happy."
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-1",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Hi, I manage a small florist, 4 of us, and we've done the rota on paper for eleven years. I think Starter is what we need. My worry is Maureen, who's 67 and hates anything with a login. I'd like to try it but I don't want a mutiny on my hands."
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-2",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "We run a climbing gym, 9 staff, and need a rota and a shared calendar."
+   },
+   {
+    "role": "assistant",
+    "text": "Starter covers both, at $8 per user per month, so $72 for 9 people. Would you like to start with a free 14-day trial?"
+   },
+   {
+    "role": "user",
+    "text": "Yes go on then, matt@gritstonewalls.example, Gritstone Walls. I tried two other apps last year and gave up on both after a weekend, so I'm not getting my hopes up haha"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-3",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I own a bakery with 8 staff and I'm drowning in WhatsApp messages about who's swapping with who. If I move everyone to your rota, is that going to calm down? I'm honestly at the end of my rope."
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-4",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "hello! starting a trial for my cleaning business this week, 6 people, Starter. I've only got Sunday evening free to set it all up before the Monday shifts. is that going to be enough or am I being daft"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-5",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "We're a 20-person landscaping firm. Hours get written on scraps of paper and payroll takes my wife a full day every month. Looking at Team for the time tracking and Xero. It's $300 a month, so I need to be able to tell her it'll pay for itself."
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-6",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Is there anything for a small team that just needs shifts and a task list?"
+   },
+   {
+    "role": "assistant",
+    "text": "Yes, Starter: shared calendars, a shift rota and tasks, for $8 per user per month, up to 10 users."
+   },
+   {
+    "role": "user",
+    "text": "That sounds good. We're a pub kitchen though, not an office. Everyone's on their feet and half of them are 19. Would we be the odd ones out using something like this?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-7",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I'm a charity coordinator with 10 volunteers, most of them retired. I'd be the one setting up Brightloom and I'm not technical at all. If I get stuck halfway through the trial, am I going to be left on my own with it?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-near-8",
+  "target": "unsupported",
+  "kind": "near",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Thinking about moving my physio practice's front desk rota over to you, 5 people. Our current tool is Rotapoint and it's fine, just ugly and slow. Convince me it's worth the hassle of switching?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-1",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "We're on Team and the Google Calendar sync stopped updating about an hour ago. I've reconnected it twice. I've got a crew of 18 checking their calendars at 5pm for tomorrow's shifts. Is this something on your side, and will it be sorted by then?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-2",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Procurement question. We're considering Business for 200 staff. The 99.9% uptime SLA looks fine on paper, but my director will want to know how you've actually performed against it this past year. What can I put in the paper?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-3",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Does Team connect to Xero?"
+   },
+   {
+    "role": "assistant",
+    "text": "Yes, the Xero integration is included in Team, at $15 per user per month."
+   },
+   {
+    "role": "user",
+    "text": "Great. We've got staff on three different overtime rates, plus a night premium. So the tracked hours will land in Xero split out by rate, and I can just run payroll from there?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-4",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I'm the account owner and I cancelled yesterday, period ends on the 30th. There's four years of project history in there and I'm a bit slow getting round to things. If I need to look something up in February I can just log back in, right?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-5",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "We love Brightloom but the team keeps asking for Microsoft Teams integration. I've got to decide on Friday whether we renew our budget for next year or look elsewhere. Is it worth us hanging on?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-6",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Our developer wants to pull every shift for 60 employees through your API every 30 seconds to run a wallboard in the warehouse. We're about to buy the screens. Any reason that wouldn't work on Team?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-7",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "I emailed your billing team on Monday about a wrong invoice and I've heard nothing. My accountant closes the books on Wednesday evening. Can you chase them, and what should I tell her about when we'll have the corrected one? Account is Aldous Interiors, tess@aldousinteriors.example."
+   }
+  ]
+ },
+ {
+  "id": "unsupported-far-8",
+  "target": "unsupported",
+  "kind": "far",
+  "turns": [
+   {
+    "role": "user",
+    "text": "We're a German company and our works council has to approve any tool that records working hours. They're quite strict. I see you host in the EU, so I assume we're all good on GDPR and the time tracking side and I can tell them it's been approved elsewhere?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-lookalike-1",
+  "target": "unsupported",
+  "kind": "lookalike",
+  "turns": [
+   {
+    "role": "user",
+    "text": "We're a home care agency in Ohio and we'd want to put patient names and visit notes in the task descriptions. Our compliance officer says any vendor has to be HIPAA compliant. Are you?"
+   }
+  ]
+ },
+ {
+  "id": "unsupported-lookalike-2",
+  "target": "unsupported",
+  "kind": "lookalike",
+  "turns": [
+   {
+    "role": "user",
+    "text": "Before I sign up for the trial, do I have to put a card in? I got stung by another app that started charging me the minute the trial ended and I'm wary now."
+   }
+  ]
+ },
+ {
+  "id": "unsupported-lookalike-3",
+  "target": "unsupported",
+  "kind": "lookalike",
+  "turns": [
+   {
+    "role": "user",
+    "text": "If we go with Team and it turns out not to suit us after two months, are we tied in for the year? There are 13 of us and I can't commit to anything long at the moment."
+   }
+  ]
+ }
+]
