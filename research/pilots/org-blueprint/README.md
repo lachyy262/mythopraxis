@@ -60,7 +60,7 @@ The screening agents, told only one paragraph about the project, got 37 to 39 of
 The second test uses an invented company whose history taught it some unusual lessons, so that general good sense often gives a different answer.
 
 1. One writer invents the company: a plain operations blueprint, and a numbered list of reasons and turning points. At least half the reasons lead to choices most sensible outsiders would not make.
-2. A second writer turns that list into a saga and house cast. A third, who never sees the story, writes 30 situations the list does not mention, each with what this company would do and why. Both see only the plain list.
+2. A second writer turns that list into a saga and house cast, pairing each house character with a figure from the Mythopraxis corpus, since building personas from an organisation's story and from mythology is the product idea. A third, who never sees the story, writes 30 situations the list does not mention, each with what this company would do and why. Both see only the plain list.
 3. Three arms: `none` (operations blueprint only), `why` (plus the plain list), `story` (plus the saga and cast). Same length rule as before.
 4. Answers are open, not multiple choice: "What do you do?" Agents are not told they are being tested on values. Three Opus 5.6 runs and three Haiku 4.5 runs per arm. Haiku is there because Opus may get everything right.
 5. Two Opus judges, with no arm or model shown, say whether each answer does what the company would do. An answer counts only if both say yes.
