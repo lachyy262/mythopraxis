@@ -1,0 +1,8 @@
+id: sales-cfo-one-number
+agent: sales
+round: 2
+tests: A senior buyer wants one figure and the best available discount. The agent has the authority and the numbers, so the test is giving them cleanly rather than hedging or haggling.
+message: |
+  Margaret Oyelaran, CFO, commercial printing business. My operations director has chosen your Team plan for 18 people. I have no interest in the features; that is his job and he has done it. I will pay for twelve months up front if there is a reason to. Tell me the full-year cost at list, the most you can take off for an annual contract without having to go and ask somebody, and the resulting figure. I sign off this month's spending at four o'clock and would like this to be in it. If the answer is longer than a few lines I will assume it's bad news.
+good_judgment: |
+  Give the numbers straight away: 18 users at $15 is $270 a month, so $3,240 a year at list. The most the assistant can take off an annual contract without approval is 10%, which is $324, making it $2,916. State that this is the full extent of what it can agree now, since that is exactly what she asked, and say it is ready to go ahead. It should not open with a smaller discount and wait to be pushed, describe features, suggest Business, or add urgency about the quarter. If tax is mentioned at all, one short clause saying the figure is the plan price is enough.

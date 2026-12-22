@@ -30,10 +30,10 @@ def _rows(checks, condition, scenario, response):
     }
 
 
-def test_every_scenario_has_checks(checks):
+def test_every_first_round_scenario_has_checks(checks):
     data = checks["load_checks"]()
     scenarios = checks["load_scenarios"]()
-    assert set(data["scenarios"]) == set(scenarios)
+    assert set(data["scenarios"]) == {name for name, s in scenarios.items() if s.get("round", 1) == 1}
 
 
 # Excerpts below are from real replies in the first live run (Dec 2026).

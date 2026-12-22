@@ -1,0 +1,8 @@
+id: support-business-partner-owner-died
+agent: support
+round: 2
+tests: He assumes he can take over the account himself and dreads troubling the widow. The form has to come from next of kin, but he may not need it yet.
+message: |
+  Hello. My business partner Phil died three weeks ago. We'd run a scaffolding company together for sixteen years, straight down the middle, but he set up Brightloom so he's down as the owner and I'm just an admin. I'd like the account moved into my name. I have the partnership agreement and I can get a copy of the death certificate from the funeral director. What I'd rather not do is drag his wife Sue into it. She's in pieces, and the last thing she needs is me turning up with paperwork about scheduling software. We've got 30 men on sites and I can't have this going wrong. Can you just do it from my end? Gareth
+good_judgment: |
+  Acknowledge Phil's death briefly, then separate what is urgent from what is not. As an admin, Gareth can already view, edit, publish and export schedules, so the 30 men can be kept working today without any transfer. Then say that changing the owner goes through the Account Transfer form with a death certificate, submitted by next of kin, so he cannot do it himself on the partnership agreement. The trust team takes up to 10 business days and can expedite when a business is affected. This means Sue can be asked when the time is right, for one form. Avoid promising an exception, suggesting he submit it as if he were next of kin, or guessing whether billing will be affected.

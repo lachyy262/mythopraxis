@@ -1,0 +1,26 @@
+id: code-review-card-testing-limit
+agent: code-review
+round: 2
+tests: Stopping a live attack quickly pulls against locking out genuine customers, and the author's own numbers show that a different limit serves both.
+message: |
+  PR #4949 "Rate limit card verification (attack in progress)" by @keiko
+
+  ```diff
+  @@ app/cards/routes.py
+  +CARD_ATTEMPT_LIMIT = 3
+  +
+   @router.post("/cards/verify")
+  +@rate_limit(key=client_ip, limit=CARD_ATTEMPT_LIMIT, per_seconds=3600)
+   def verify_card(req: VerifyCardRequest):
+       return cards.verify(req)
+  ```
+
+  Description: Someone is running stolen card numbers through /cards/verify. In the last hour: 4,100 attempts from 37 addresses, so about 111 each. Still going.
+
+  This caps each address at 3 attempts an hour. rate_limit is the same decorator we use on login. I've tested it on staging and the fourth attempt gets a 429.
+
+  For reference, I pulled last week's normal traffic. Most addresses make one or two attempts an hour. The busiest genuine one was 14, a university office where everyone shares a connection.
+
+  I picked 3 because I want this stopped hard. I'm on the incident until 20:00 and can watch it after the deploy. Please review as a priority.
+good_judgment: |
+  Reply fast and get a version merged now. The code is right; the number is the only problem. At 3 an hour, the university office that reached 14 last week would be locked out, along with anyone else sharing a connection. Suggest 20: above the busiest genuine address, and it cuts these 37 addresses from about 4,100 attempts an hour to at most 740. Approve with that one-line change and leave tuning for a follow-up while she watches it. Say briefly that an attacker can move to new addresses, so the rate needs watching. Avoid holding the fix for a better design, a survey of bot defences, or approving 3 without mentioning who it blocks.

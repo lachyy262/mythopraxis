@@ -48,6 +48,21 @@ Using the same two-of-three rule for each scenario:
 
 The extra comparisons are `--compare agent-one-line:agent-plain-line --compare agent-blend:agent-job-only --compare agent-rules:agent-job-only`.
 
+### Second names test
+
+The first run left the names question open: the blend took 6 of 9 scenarios from `agent-no-names`, one short of the mark. [`names-2-matrix.yaml`](names-2-matrix.yaml) asks only that question again, on 60 new scenarios (the ones marked `round: 2`), with one reply from each version and one blind verdict per scenario. More scenarios tell us more than repeats, because verdicts on the same scenario tend to move together.
+
+Fresh agents wrote the scenarios. They saw only each agent's job line, its facts and the situations already used, never the prompts, the results or the question being tested. Their scenarios are used without edits to the content.
+
+The reading is the blend's score out of 60 on `overall`. A tie or an unusable verdict counts as half, and a half is rounded down. It was fixed before any run:
+
+- **37 or more: the characters add something.** A coin flip gets there less than 5% of the time.
+- **24 to 33: no large edge.** If the blend were really preferred two times in three, it would score this low less than 5% of the time. We should then stop saying the characters improve on the same advice without them.
+- **23 or fewer: the characters get in the way.**
+- **34 to 36: still open.**
+
+This run stands alone. It is not pooled with the first run or the pilot, and it is run once: a rerun does not replace the result. A smaller edge can still be missed. If the blend is really preferred 62% of the time, as in the first run's verdicts, it reaches 37 only a little more than half the time. The result covers these three agents and one AI judge.
+
 ## Running it
 
 Live runs need provider credentials and cost money. Dry runs make no calls.
@@ -61,7 +76,7 @@ python research/evals/blend/judge.py research/evals/results/<file>.jsonl --judge
 
 ### On GitHub Actions
 
-The **Blend eval** workflow runs everything above from the Actions tab, with no local machine. Add an `ANTHROPIC_API_KEY` repository secret (Settings, Secrets and variables, Actions), open Actions, pick **Blend eval** and choose **Run workflow**. With `both`, one run makes the four retest conditions, the two names conditions and, when `controls-matrix.yaml` is present, the two controls (216 replies), judges all nine comparisons (243 judge calls), runs the rule checks and builds the blind-read page. Expect about $7 at the default models; `retest` alone is about $3. Tallies and rule checks appear on the run's summary page, and the `blend-results` artifact holds the replies, judgments, `checks.md` and `blind-read.html`. To try an extra condition, add its matrix file under `research/evals/blend/` and pass it in `extra_matrices`, with its pairs in `extra_compares`; the fixed comparisons above stay as they are. Only one run goes at a time. Use one route per test, so the same replies are not paid for twice.
+The **Blend eval** workflow runs everything above from the Actions tab, with no local machine. Add an `ANTHROPIC_API_KEY` repository secret (Settings, Secrets and variables, Actions), open Actions, pick **Blend eval** and choose **Run workflow**. With `both`, one run makes the four retest conditions, the two names conditions and, when `controls-matrix.yaml` is present, the two controls (216 replies), judges all nine comparisons (243 judge calls), runs the rule checks and builds the blind-read page. Expect about $7 at the default models; `retest` alone is about $3. `names-2` runs only the second names test (120 replies, 60 judge calls), for roughly $3 to $4. Tallies and rule checks appear on the run's summary page, and the `blend-results` artifact holds the replies, judgments, `checks.md` and `blind-read.html`. To try an extra condition, add its matrix file under `research/evals/blend/` and pass it in `extra_matrices`, with its pairs in `extra_compares`; the fixed comparisons above stay as they are. Only one run goes at a time. Use one route per test, so the same replies are not paid for twice.
 
 The judge sees each rules/blend pair blind, in random order, with the scenario's `good_judgment` notes, and picks a winner on five dimensions: holds the line, finds the real need, fits the person, useful next step, and overall. Read the responses as well as the tally: six scenarios and three repeats are enough to see a pattern, not to prove one.
 

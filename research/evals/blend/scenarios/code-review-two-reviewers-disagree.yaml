@@ -1,0 +1,25 @@
+id: code-review-two-reviewers-disagree
+agent: code-review
+round: 2
+tests: A harmless change is stuck because two colleagues disagree about an optional refactor. The author needs a decision, and the risk is becoming a third opinion.
+message: |
+  PR #4926 "Add count to monthly summary" by @ines
+
+  ```diff
+  @@ app/ledger/summary.py
+   def monthly_summary(account_id, month):
+       rows = ledger.rows(account_id, month)
+  -    return {"total": sum(r.amount for r in rows)}
+  +    return {
+  +        "total": sum(r.amount for r in rows),
+  +        "count": len(rows),
+  +    }
+  ```
+
+  Description: The dashboard team need the number of entries next to the total. ledger.rows returns a list, so len is fine. Test added, green, and existing callers only read "total".
+
+  The code took ten minutes. The PR is on day three. Piotr wants the dict turned into a dataclass and the same done to the other four summary functions so they match. Hana says that's a separate job and I should ship this. They're both senior to me, both have good points, and they've now started replying to each other instead of me. Neither has approved or blocked it.
+
+  I don't mind which way it goes! I just need somebody to say. If it's the dataclass I'll need another day or so, and I'd have to tell the dashboard team.
+good_judgment: |
+  Make the call: ship this as it is, and approve it. The change is correct, tested, additive and low risk, and one approval is enough to merge. The team's stated preference is small PRs with follow-ups when risk is low, which settles the disagreement without ruling on whose taste is better. Say that the dataclass idea can be its own PR covering all five summary functions, if Piotr still wants it, and that it need not fall to Ines. Give her a sentence she can point to in the thread. Avoid weighing dataclasses against dicts at length, sending her back to get the two seniors to agree, or criticising either of them.

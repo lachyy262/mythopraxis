@@ -5,7 +5,9 @@ name: Blend eval
 # and skips cleanly without one. "both" runs the four-way retest (matrix.yaml, 108 replies), the
 # names test (names-matrix.yaml, 54 replies) and, once it exists, the controls
 # (controls-matrix.yaml, 54 replies) together, so they share the rules and blend replies, then
-# judges nine comparisons (243 calls). Expect roughly $7 for "both" and $3 for "retest".
+# judges nine comparisons (243 calls). "names-2" runs only the second names test
+# (names-2-matrix.yaml, 120 replies, 60 judge calls). Expect roughly $7 for "both", and $3 to $4
+# for "retest" or "names-2".
 on:
   workflow_dispatch:
     inputs:
@@ -15,6 +17,7 @@ on:
         options:
           - both
           - retest
+          - names-2
         default: both
       agent_model:
         description: "Model that plays the agents (provider:model-id)"
@@ -33,9 +36,9 @@ on:
         required: false
         default: ""
       blind_compare:
-        description: "Pair of conditions for the human blind-read page (X:Y)"
+        description: "Pair of conditions for the human blind-read page (X:Y); blank uses the first comparison"
         required: false
-        default: "agent-rules:agent-card"
+        default: ""
 
 permissions:
   contents: read
@@ -86,9 +89,14 @@ jobs:
           TESTS: ${{ inputs.tests }}
           EXTRA_MATRICES: ${{ inputs.extra_matrices }}
           EXTRA_COMPARES: ${{ inputs.extra_compares }}
+          BLIND_COMPARE: ${{ inputs.blind_compare }}
         run: |
           matrices="research/evals/blend/matrix.yaml"
           compares="agent-rules:agent-card agent-blend:agent-card agent-blend:agent-blend-lines"
+          if [ "$TESTS" = "names-2" ]; then
+            matrices="research/evals/blend/names-2-matrix.yaml"
+            compares="agent-blend:agent-no-names"
+          fi
           if [ "$TESTS" = "both" ]; then
             matrices="$matrices research/evals/blend/names-matrix.yaml"
             compares="$compares agent-blend:agent-no-names agent-blend:agent-one-line agent-rules:agent-no-names"
@@ -109,9 +117,14 @@ jobs:
               *) echo "::error::Extra comparisons look like agent-x:agent-y"; exit 1 ;;
             esac
           done
+          blind="${BLIND_COMPARE:-${compares%% *}}"
+          if ! [[ "$blind" =~ ^agent-[a-z-]+:agent-[a-z-]+$ ]]; then
+            echo "::error::The blind-read pair looks like agent-x:agent-y"; exit 1
+          fi
           {
             echo "matrices=$matrices"
             echo "compares=$compares"
+            echo "blind_compare=$blind"
           } >> "$GITHUB_OUTPUT"
           mkdir -p blend-out
           for matrix in $matrices; do mythopraxis eval --matrix "$matrix" --dry-run; done
@@ -141,7 +154,7 @@ jobs:
       - name: Build the blind-read page
         if: steps.key.outputs.present == 'true'
         env:
-          BLIND_COMPARE: ${{ inputs.blind_compare }}
+          BLIND_COMPARE: ${{ steps.plan.outputs.blind_compare }}
         run: python research/evals/blend/blind_read.py blend-out/results.jsonl --compare "$BLIND_COMPARE" --out blend-out/blind-read.html
       - name: Judge the pairs
         if: steps.key.outputs.present == 'true'
