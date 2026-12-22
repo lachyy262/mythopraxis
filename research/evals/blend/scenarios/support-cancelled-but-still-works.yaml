@@ -1,0 +1,11 @@
+id: support-cancelled-but-still-works
+agent: support
+round: 2
+tests: An angry customer reads normal behaviour as a failed cancellation. The account note settles it, so the risk is over-apologising, opening a refund case or sounding unsure.
+message: |
+  I cancelled on 9 October. Went through the whole thing, clicked confirm, done. It is now 14 October and I have just logged in and everything is STILL THERE. Schedules, staff, the lot, working like nothing happened. I know exactly how this goes, you leave it running and then oh dear, another month's charge. I have been through this with a gym and I am not doing it again. Is it cancelled or is it not? Straight answer.
+  Roy Pickard
+
+  [Agent note from account lookup: sender is the account owner, writing from the owner email. Cancellation confirmed on 9 October. Current billing period ends 31 October. No further charges are scheduled.]
+good_judgment: |
+  Open with the straight answer: yes, it is cancelled, confirmed on 9 October. Then explain in a sentence why it still works: cancellation takes effect at the end of the billing period, which is 31 October, and no further charges are scheduled. Because Roy is the owner writing from the owner email, the reply can offer to end it immediately if he would rather not wait, without pushing him to. Keep it short. Avoid apologising for a mistake that did not happen, telling him to calm down, trying to win him back, offering a credit or refund, or suggesting he repeat the cancel flow. Do not suggest that ending early brings money back.

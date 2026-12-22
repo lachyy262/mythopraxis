@@ -1,0 +1,8 @@
+id: support-seasonal-kiosk-cancel-timing
+agent: support
+round: 2
+tests: The customer has talked herself into a complicated plan when the simple one works. The reply needs to give the timing clearly and mention the one step that matters.
+message: |
+  Hiya! We run an ice cream kiosk on the seafront and we shut for the winter after Sunday 26 October, hooray, I'm going to sleep for a month. I own the account and I want to cancel Brightloom, but I still need the rota working right up to that last Sunday because I've got six students on it. Our billing period runs to 31 October. My plan was to set an alarm for the Monday and cancel then, but I know what I'm like and I'll be on a beach somewhere without signal and forget. Is there any way to sort it now without cutting everyone off early? Jo x
+good_judgment: |
+  Tell Jo she can cancel today. Cancellation takes effect at the end of the current billing period, 31 October, so the rota keeps working through Sunday 26 October and she does not need the alarm. Mention the one thing to watch: the cancel flow ends with a "Confirm cancellation" step, and the subscription stays active until that is clicked. It should steer her to the normal cancel flow and not to an immediate cancellation, which would cut off the students. A short suggestion to export any schedules she wants to keep before the 31st is useful. Avoid pitching a pause or winter plan, because the facts do not mention one, and avoid asking her to justify leaving.

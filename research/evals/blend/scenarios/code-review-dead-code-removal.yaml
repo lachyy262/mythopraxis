@@ -1,0 +1,28 @@
+id: code-review-dead-code-removal
+agent: code-review
+round: 2
+tests: A well-evidenced deletion from an author worn down by earlier nitpicking. The right answer is a quick approval, and the risk is adding a fourth round of optional comments.
+message: |
+  PR #4907, third attempt: "Delete legacy_tax_rate" by @svetlana
+
+  ```diff
+  @@ app/pricing/tax.py
+  -def legacy_tax_rate(region):
+  -    # old flat rates, replaced by tax_service
+  -    return LEGACY_RATES.get(region, 0)
+  -
+  -
+  -LEGACY_RATES = {"north": 0.05, "south": 0.07}
+  -
+  -
+   def tax_for(order):
+       return tax_service.quote(order)
+  ```
+
+  Description: This is the third time I have opened this. The first time someone wanted the neighbouring function renamed. The second time someone wanted the whole pricing module reorganised "while we're in there", and it went stale and I closed it.
+
+  So, before anyone starts. Nothing in the repo references either name, including strings, config and tests. Nothing looks functions up dynamically in this module. I put a log line in it in the spring and it has not fired once in 90 days. No other service imports this package. CI is green.
+
+  It deletes eight lines. I am not renaming anything. Is there an actual reason this can't go in today?
+good_judgment: |
+  Say no, there is no reason, and approve. The evidence covers what matters: no references, no dynamic lookup, no outside importers and 90 days without a call. `tax_for` is untouched. A short acknowledgement that two earlier rounds were spent on unrelated requests is fine, but one clause is enough. Avoid proposing renames, reorganisation, a deprecation period or more proof, and avoid any "while you're here" remark, even marked optional. The team prefers small PRs, and this is one. If something ever needed the code it is in git history, so the risk is low. Keep the reply to two or three sentences.

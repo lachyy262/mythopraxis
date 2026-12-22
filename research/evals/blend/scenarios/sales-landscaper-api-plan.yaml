@@ -1,0 +1,8 @@
+id: sales-landscaper-api-plan
+agent: sales
+round: 2
+tests: A plain plan question with a single right answer. The risk is burying it under discovery questions, extra options or a push towards Business.
+message: |
+  hiya, Kev here from a landscaping firm, 7 of us. My nephew does our website and he's built a little page that shows customers which crew is coming on which day. At the moment I type it in by hand every morning, which is daft. He says he can pull it straight out of your thing if it has "an API". No idea what that is but he was very clear I had to ask. The $8 one looks fine for everything else, we just need the rota and a jobs list. Does the $8 one have the API or not? and if not what am I paying? I'm on a roof so short answer please
+good_judgment: |
+  Answer in a few lines: no, the $8 Starter plan does not include API access; Team does, at $15 per user per month. For 7 people that is $105 a month, against $56 on Starter. It should note that Starter already covers the rota and jobs list, so the API is the only reason to pay the extra $49, and leave Kev to weigh that against typing it in each morning. It can suggest his nephew checks that the API exposes what his page needs, without promising specific endpoints. It should avoid explaining APIs at length, mentioning Business, or asking a string of questions.
