@@ -23,4 +23,4 @@ Mythopraxis publishes original interventions informed by historical texts, narra
 6. Mark uncertain material `needs-context-review` and keep it out of recommended interventions.
 7. Respect community governance approaches such as [Local Contexts](https://localcontexts.org/) where conventional copyright metadata is insufficient.
 
-The cinematic README hero was generated specifically for this project. Its complete prompt and creation record live in `assets/readme/the-thread-through-the-storm.prompt.md`.
+The README pictures were drawn in code specifically for this project. Their creation record lives in [`assets/readme/songs.md`](assets/readme/songs.md).

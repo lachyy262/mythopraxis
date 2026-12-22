@@ -1,18 +1,26 @@
-import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_hero_is_wide_and_under_size_budget() -> None:
-    hero = ROOT / "assets" / "readme" / "the-thread-through-the-storm.png"
-    with hero.open("rb") as stream:
-        assert stream.read(8) == b"\x89PNG\r\n\x1a\n"
-        stream.read(8)
-        width, height = struct.unpack(">II", stream.read(8))
-    assert width / height > 1.7
-    assert hero.stat().st_size < 2_500_000
+def canvas_size(path: Path) -> tuple[int, int]:
+    """Width and height from the extended header that every WebP with transparency carries."""
+    header = path.read_bytes()[:30]
+    assert header[:4] == b"RIFF" and header[8:16] == b"WEBPVP8X"
+    return int.from_bytes(header[24:27], "little") + 1, int.from_bytes(header[27:30], "little") + 1
+
+
+def test_readme_pictures_exist_for_both_themes_and_for_reduced_motion() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name in ("song", "two-songs"):
+        for theme in ("night", "day"):
+            for suffix, budget in (("", 4_000_000), ("-still", 300_000)):
+                relative = f"assets/readme/{name}-{theme}{suffix}.webp"
+                assert relative in readme
+                width, height = canvas_size(ROOT / relative)
+                assert width / height > 1.7
+                assert (ROOT / relative).stat().st_size < budget
 
 
 def test_concept_map_has_accessible_metadata() -> None:
