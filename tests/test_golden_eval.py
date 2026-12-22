@@ -122,6 +122,10 @@ def test_extract_prompt_takes_the_longest_real_block():
     text = f"Intro\n```text\nshort\n```\n```\n{long_block}\n```\nTail"
     assert checks.extract_prompt(text) == long_block.strip()
     assert checks.extract_prompt("no blocks here") == "no blocks here"
+    nested = f"```markdown\n# File\n{long_block}\n```sh\nmake test\n```\nThe end.\n```\nNotes"
+    assert checks.extract_prompt(nested).endswith("```sh\nmake test\n```\nThe end.")
+    ruled = f"Here is a prompt.\n\n---\n\nYou are an agent. {long_block}\n\n---\n\nSome notes: " + "note " * 45
+    assert checks.extract_prompt(ruled) == f"You are an agent. {long_block}".strip()
 
 
 def test_lift_unblinds_by_case_order():
