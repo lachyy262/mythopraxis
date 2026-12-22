@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from mythopraxis.golden.compare import compare, history_row, summarize
-from mythopraxis.golden.report import render_html, render_markdown
+from mythopraxis.golden.report import render_html, render_markdown, render_notice
 from mythopraxis.golden.runner import GOLDEN, load_config, rescore, run_golden
 
 
@@ -85,6 +85,7 @@ def main(argv=None) -> int:
     rep.add_argument("--html", type=Path, required=True)
     rep.add_argument("--summary", type=Path, help="append a Markdown summary here (e.g. $GITHUB_STEP_SUMMARY)")
     rep.add_argument("--hint", default="", help="a line added to the Markdown summary")
+    rep.add_argument("--notice", action="store_true", help="also print the metrics as a GitHub Actions notice")
     rep.add_argument("--gate", action="store_true", help="exit 1 when the quality gate fails")
 
     pro = sub.add_parser("promote", help="make a run the new baseline")
@@ -122,6 +123,8 @@ def main(argv=None) -> int:
         print(f"{comparison['direction']['label']} | gate {comparison['gate']['status']} | {args.html}")
         for reason in comparison["gate"]["reasons"]:
             print(f"  - {reason}")
+        if args.notice:  # GitHub shows this on the run page, and the API returns it without a download
+            print(f"::notice title=Golden set::{render_notice(comparison)}")
         return 1 if args.gate and comparison["gate"]["status"] == "fail" else 0
 
     if args.command == "promote":

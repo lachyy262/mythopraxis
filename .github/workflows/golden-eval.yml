@@ -1,7 +1,7 @@
 name: Golden eval
 
 # Runs the 20-case golden set against the live API after changes to the skill land on main,
-# or on demand from the Actions tab on any branch. The first run cost $8.33.
+# or on demand from the Actions tab on any branch. A full run costs about $5.50.
 # Promoting a baseline or editing the docs changes no score, so neither starts a run.
 on:
   push:
@@ -102,7 +102,7 @@ jobs:
             --html golden-out/report.html \
             --summary "$GITHUB_STEP_SUMMARY" \
             --hint "Full report: download **golden-report** from [this run]($RUN_URL) and open report.html." \
-            --gate || status=$?
+            --notice --gate || status=$?
           echo "gate_status=$status" >> "$GITHUB_OUTPUT"
           if [ "$FULL_RUN_ON_MAIN" = "true" ]; then
             mkdir -p .golden-history/last

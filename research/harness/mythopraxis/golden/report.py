@@ -398,6 +398,15 @@ request or model changes, so "beats the bare model" tracks the skill, not the mo
 </div></body></html>"""
 
 
+def render_notice(comp: dict[str, Any]) -> str:
+    """One line for the run page: the verdict, each metric with its change, and the cost."""
+    now, change = comp["current"]["metrics"], comp["deltas"].get("baseline", {})
+    parts = [f"{label} {_num(now.get(key), unit)}" + (f" ({change[key]:+g})" if change.get(key) is not None else "")
+             for key, label, _, unit in METRICS]
+    cost = comp["current"]["meta"].get("cost_usd")
+    return " | ".join([comp["direction"]["label"], *parts, "Cost not recorded" if cost is None else f"Cost ${cost:.2f}"])
+
+
 def render_markdown(comp: dict[str, Any], report_hint: str = "") -> str:
     cur = comp["current"]["metrics"]
     db, dp = comp["deltas"].get("baseline", {}), comp["deltas"].get("previous", {})

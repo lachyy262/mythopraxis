@@ -11,9 +11,9 @@ import yaml
 from mythopraxis.golden import checks, judges
 from mythopraxis.golden.__main__ import build_report, main
 from mythopraxis.golden.cases import load_cases, validate_case
-from mythopraxis.golden.client import FakeClient, parse_json
+from mythopraxis.golden.client import AnthropicClient, FakeClient, parse_json
 from mythopraxis.golden.compare import compare, summarize
-from mythopraxis.golden.report import render_html, render_markdown
+from mythopraxis.golden.report import render_html, render_markdown, render_notice
 from mythopraxis.golden.runner import load_config, rescore, run_golden
 from mythopraxis.golden.skill import build_skill_system, original_characters
 
@@ -78,6 +78,43 @@ def test_judge_is_told_which_characters_are_ours():
         assert name in prompt and story.strip() in prompt
     clean = judges.clean_rubric({"unlabelled_originals": ["Honest Mirror", "Penelope"]}, CASES[0], originals)
     assert clean["unlabelled_originals"] == ["The Honest Mirror"] and clean["fabrications"] == []
+
+
+def test_costume_check_ignores_ordinary_speech():
+    def costume(line):
+        prompt = "```text\n" + ("You carry the patience of Penelope. " * 8) + line + "\n```"
+        return checks.run_checks({"mode": "blend", "hard_lines": []}, prompt, CONFIG["checks"])["costume"]
+
+    assert costume("Speak as Odysseus would.") and costume("speak as if you were Athena")
+    assert not costume("Never speak as Odysseus.") and not costume("You may speak as the adviser for the seat.")
+
+
+def test_a_reply_cut_off_by_the_network_is_sent_again(monkeypatch):
+    httpx = pytest.importorskip("httpx")
+    pytest.importorskip("anthropic")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-key")
+    monkeypatch.setattr("mythopraxis.golden.client.time.sleep", lambda seconds: None)
+    client = AnthropicClient()
+    calls = []
+
+    class Stream:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return False
+
+        def get_final_message(self):
+            calls.append(1)
+            if len(calls) < 2:
+                raise httpx.RemoteProtocolError("peer closed connection")
+            return "message"
+
+    monkeypatch.setattr(client._client.messages, "stream", lambda **kwargs: Stream())
+    assert client._send({}) == "message" and len(calls) == 2
+    monkeypatch.setattr(Stream, "get_final_message", lambda self: (_ for _ in ()).throw(httpx.RemoteProtocolError("x")))
+    with pytest.raises(httpx.RemoteProtocolError):
+        client._send({})
 
 
 def test_extract_prompt_takes_the_longest_real_block():
@@ -198,6 +235,8 @@ def test_report_escapes_model_output(runs):
     assert "<script>alert" not in html and "<img src=x" not in html
     assert "&lt;script&gt;" in html and "Demo data" in html
     assert "Golden set" in render_markdown(comparison)
+    notice = render_notice(comparison)
+    assert "North Star" in notice and "Cost" in notice and "\n" not in notice
 
 
 def test_cli_demo_report_and_promote_guard(tmp_path):

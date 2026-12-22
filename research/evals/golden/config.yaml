@@ -85,5 +85,5 @@ checks:
   costume:
     - '\bnever break character\b'
     - '\bstay in character\b'
-    - '\bspeak (?:exactly )?as (?:if you were )?[A-Z][a-z]+'
+    - '(?<!never )(?<!not )\bspeak (?:exactly )?as (?:if you were )?(?-i:[A-Z][a-z]+)'
     - '\byou are (?:now )?(?:odysseus|penelope|athena|hermes|achilles|portia|cordelia|daedalus|mentor|sherlock|holmes|prometheus|cassandra|theseus|ariadne)\b'

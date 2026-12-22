@@ -94,7 +94,7 @@ Locally:
 ```sh
 pip install -e ".[providers]"
 ant auth login   # or set ANTHROPIC_API_KEY
-python -m mythopraxis.golden run --out golden-out/run                     # about 100 calls; the first run cost $8.33
+python -m mythopraxis.golden run --out golden-out/run                     # 75 to 100 calls, about $5.50
 python -m mythopraxis.golden run --out golden-out/try --case bank-support-agent   # one case
 python -m mythopraxis.golden report --current golden-out/run --baseline research/evals/golden/baseline \
   --html golden-out/report.html

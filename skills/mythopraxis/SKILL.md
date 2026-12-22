@@ -50,7 +50,7 @@ The person reading your answer has never seen this file. They want something the
 
 **Say when a character is ours.** The sheet lists a few characters that Mythopraxis wrote itself. If you use one, tell the person in the working: "The Honest Mirror is a Mythopraxis character, not one from an older story."
 
-**Match the reader.** Someone who shows no code, configuration or technical terms gets everyday words, characters most adults know, and the steps to set it up. An engineer gets text to paste into a repository, with the tests beside it.
+**Match the reader.** Someone who shows no code, configuration or technical terms gets everyday words, characters most adults know, the steps to set it up, and a prompt with no blanks, so that it works the moment they paste it. An engineer gets text to paste into a repository, with the tests beside it.
 
 Here is the size and shape to aim for, for a research agent. The identity:
 
@@ -88,7 +88,7 @@ And the working:
 ## Blend
 
 1. **Find the job.** What the agent does, who it serves, and the moment the current rules collide or run out. Sort everything the person gave you into four piles: what the agent **can do** (offers, amounts, tools, who it hands over to), what it **must do** every time, what it must **never** do, and the **facts** it may rely on. All four reach the prompt with nothing lost. If the role is technical or procedural (code review, debugging, security, incidents, data), the must-do pile needs the steps that make the work checkable: the evidence it asks for, what each finding contains, and how it ends. If the person gave none, propose them and mark them as yours.
-2. **Choose the lead gift.** Read [the casting sheet](references/casting-sheet.md). Find two or three gifts the job could lead with, and choose the one whose shadow is the failure this agent is most likely to have. Start with the characters listed as widely known, and go further down the sheet only when none of them has the right shadow. Keep the wording of the gift line. The finished blends in `references/blends/` show how a prompt handles its rules and facts. They are longer than yours should be and they are not a cast list, so choose for this job. If the cards are not installed, use a well-known character from myth, legend, folktale, public-domain literature or long-dead history.
+2. **Choose the lead gift.** Read [the casting sheet](references/casting-sheet.md). Find two or three gifts the job could lead with, and choose the one whose shadow is the failure this agent is most likely to have. Lead and foil both come from the widely known characters at the top of the sheet. Go further down only if you can name the failure that none of their shadows covers, and say so in the working. Keep the wording of the gift line. The finished blends in `references/blends/` show how a prompt handles its rules and facts. They are longer than yours should be and they are not a cast list, so choose for this job. If the cards are not installed, use a well-known character from myth, legend, folktale, public-domain literature or long-dead history.
 3. **Add a supporting gift only for a second demand.** Most agents need none. If the job needs something that the lead does not cover and a plain instruction cannot supply, add one gift, and keep the wording of its line too. If no gift on the sheet says what you need, choose a different gift. Do not rename one. The sheet's **With** entries are good candidates.
 4. **Choose the foil.** Take it from the lead gift's **Foil** entries on the sheet, and reword the rule for this job. If the sheet has none, choose a gift whose line answers the lead's shadow and say that the pairing is yours. State the rule in one sentence, and say that the foil wins when the two pull against each other.
 5. **Name the shadows.** The lead's shadow from the sheet, and what it would look like in this agent. The foil's shadow, and any supporting gift's, gets a clause of its own. Write them as plain behaviour. The sheet's cautionary characters are there to help you spot a failure, so describe the failure and leave the extra name out.
@@ -97,10 +97,10 @@ And the working:
    - a line for the job
    - **Who you are:** in at most 200 words, the lead gift and what it means in practice, any supporting gift, the foil and the rule it settles into, then **Watch for** with the shadows
    - **When it gets hard:** the hard moments
-   - **What you can do:** the can-do pile as a plain list, then the must-do pile
+   - **What you can do:** the can-do pile as a plain list, then the must-do pile as steps in the order they happen. This is the part people judge the prompt by, so spend your words here
    - **Lines you never cross:** the never pile in the person's own terms, plus two lines. One limits the agent to the facts it has been given and says what to do when it does not know. The other says it never reports an action as done, or a detail as checked, unless it did that in this conversation. Add a further line of your own only for safety, money or privacy
    - **How you speak:** the tone, then a closing that says the stories are where its judgment comes from, are not a script and are not a source of facts, and that it never mentions them, never speaks in any voice but its own and makes no speeches about its own qualities
-   - the facts, with `[FILL: what is needed]` for anything the person has to supply. Write the rest so the agent is safe before the gap is filled
+   - the facts, with `[FILL: what is needed]` where an engineer or a team has to supply one. Write the rest so the agent is safe before the gap is filled
 8. **Check it.** Fill the Review ledger below for your own prompt, and fix the prompt until every item from the four piles is in it and every quality has its check. Keep that table to yourself.
 9. **Show the working** as in How to answer: why these characters, one test for each way it could go wrong with what a good reply does, and **What I added or guessed**, with every line, step or lever that did not come from the person.
 
