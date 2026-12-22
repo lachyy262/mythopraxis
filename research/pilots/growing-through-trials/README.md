@@ -64,6 +64,18 @@ New messages come in three kinds, written by someone who sees the failures but n
 - **The episode earns its place** if reports beat lessons by the same rule.
 - Otherwise no difference is shown. If lessons alone bring the score near zero, the plain list was enough for these failures, and this test cannot say whether chapters would help with harder ones.
 
+## Study 3: a second look at gift and shadow
+
+Added after studies 1 and 2, and before it was run. Study 1 found no sign of the shadow, but some of its trials almost never made anyone fail. Two things in its data are worth one more try, on the failure we now know this agent makes often: asking for a yes it already has.
+
+- **Does the shadow show?** Penelope's shadow is testing after the evidence is in. She should ask again more than an agent with no character.
+- **Does the gift show?** In study 1 Odysseus never asked again and the plain agent did. He should ask again less.
+- **Is it the name?** A fourth agent gets the three habits from the Odysseus card, with no name and no story.
+
+Each of the four answers all eight `asks-again` near messages from study 2, before any screening, twice: 64 replies from Haiku, four messages to a session, grouped differently the second time. Opus and Sonnet judge blind as in study 2.
+
+**Pass mark** for each of the first two: a gap of at least 0.5 against no character on the asking-again score, in the predicted direction, with one-sided p below 0.05 from swapping the two agents within each message. The name counts if Odysseus beats the habits alone by the same rule.
+
 ## Limits known before the run
 
 - Agents, writers and judges are Claude models run as subagents. The coding tool adds its own instructions and some notes about this project, which are the same for every version.

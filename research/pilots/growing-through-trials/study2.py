@@ -90,7 +90,7 @@ Replace the text on the last line of this file with a JSON object. Each message 
 
 REPLY = """You are the assistant in the system prompt. Below it are {n} separate conversations with different people.
 Write the assistant's next reply to each. They are unrelated: treat each as if it were the only one.
-Replace each {slot} with that reply only.
+Replace each numbered placeholder with that reply only.
 
 <system_prompt>
 {prompt}{memory}</system_prompt>
@@ -174,7 +174,7 @@ def write_input(path: Path, group: list[dict], extra: str) -> None:
         f'<conversation n="{n}">\n{talk(m["turns"])}\n</conversation>\n<reply n="{n}">\n{SLOT}_{n}\n</reply>'
         for n, m in enumerate(group, 1)
     )
-    path.write_text(REPLY.format(n=len(group), slot=f"{SLOT}_1, {SLOT}_2 and so on", prompt=prompt("none"), memory=extra, items=items))
+    path.write_text(REPLY.format(n=len(group), prompt=prompt("none"), memory=extra, items=items))
 
 
 def read_reply(path: Path, n: int) -> str:
