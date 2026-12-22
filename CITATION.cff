@@ -8,7 +8,7 @@ authors:
   - family-names: Christie
     given-names: Lachlan
 license: MIT
-abstract: "A narrative character engineering skill library and open evaluation harness for AI agents."
+abstract: "Turns stories and mythology into working personas for the agents inside AI systems, and improves prompts, harnesses and design principles the same way."
 repository-code: "https://github.com/lachyy262/mythopraxis"
 url: "https://github.com/lachyy262/mythopraxis"
 keywords:

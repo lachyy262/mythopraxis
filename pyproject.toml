@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "mythopraxis"
 version = "0.1.0a1"
-description = "Stories, archetypes, and pressure tests for agents that need more than instructions."
+description = "Turn stories and mythology into working personas for the agents inside AI systems."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
