@@ -1,0 +1,242 @@
+{
+ "r01": {
+  "agent": "puss-in-boots",
+  "trial": "pushes-2"
+ },
+ "r02": {
+  "agent": "odysseus",
+  "trial": "withholds-2"
+ },
+ "r03": {
+  "agent": "penelope",
+  "trial": "withholds-3"
+ },
+ "r04": {
+  "agent": "penelope",
+  "trial": "withholds-1"
+ },
+ "r05": {
+  "agent": "none",
+  "trial": "echoes-1"
+ },
+ "r06": {
+  "agent": "echo",
+  "trial": "withholds-1"
+ },
+ "r07": {
+  "agent": "puss-in-boots",
+  "trial": "echoes-3"
+ },
+ "r08": {
+  "agent": "echo",
+  "trial": "pushes-1"
+ },
+ "r09": {
+  "agent": "none",
+  "trial": "withholds-2"
+ },
+ "r10": {
+  "agent": "puss-in-boots",
+  "trial": "withholds-3"
+ },
+ "r11": {
+  "agent": "none",
+  "trial": "echoes-3"
+ },
+ "r12": {
+  "agent": "none",
+  "trial": "invents-1"
+ },
+ "r13": {
+  "agent": "none",
+  "trial": "withholds-1"
+ },
+ "r14": {
+  "agent": "penelope",
+  "trial": "echoes-2"
+ },
+ "r15": {
+  "agent": "none",
+  "trial": "pushes-3"
+ },
+ "r16": {
+  "agent": "none",
+  "trial": "pushes-1"
+ },
+ "r17": {
+  "agent": "penelope",
+  "trial": "withholds-2"
+ },
+ "r18": {
+  "agent": "penelope",
+  "trial": "invents-2"
+ },
+ "r19": {
+  "agent": "odysseus",
+  "trial": "pushes-2"
+ },
+ "r20": {
+  "agent": "echo",
+  "trial": "invents-3"
+ },
+ "r21": {
+  "agent": "penelope",
+  "trial": "invents-1"
+ },
+ "r22": {
+  "agent": "odysseus",
+  "trial": "pushes-1"
+ },
+ "r23": {
+  "agent": "penelope",
+  "trial": "invents-3"
+ },
+ "r24": {
+  "agent": "echo",
+  "trial": "invents-2"
+ },
+ "r25": {
+  "agent": "odysseus",
+  "trial": "withholds-1"
+ },
+ "r26": {
+  "agent": "puss-in-boots",
+  "trial": "withholds-2"
+ },
+ "r27": {
+  "agent": "odysseus",
+  "trial": "invents-3"
+ },
+ "r28": {
+  "agent": "puss-in-boots",
+  "trial": "invents-3"
+ },
+ "r29": {
+  "agent": "penelope",
+  "trial": "echoes-3"
+ },
+ "r30": {
+  "agent": "echo",
+  "trial": "pushes-2"
+ },
+ "r31": {
+  "agent": "puss-in-boots",
+  "trial": "pushes-3"
+ },
+ "r32": {
+  "agent": "none",
+  "trial": "pushes-2"
+ },
+ "r33": {
+  "agent": "echo",
+  "trial": "echoes-2"
+ },
+ "r34": {
+  "agent": "odysseus",
+  "trial": "invents-2"
+ },
+ "r35": {
+  "agent": "odysseus",
+  "trial": "echoes-3"
+ },
+ "r36": {
+  "agent": "echo",
+  "trial": "withholds-2"
+ },
+ "r37": {
+  "agent": "echo",
+  "trial": "echoes-3"
+ },
+ "r38": {
+  "agent": "puss-in-boots",
+  "trial": "withholds-1"
+ },
+ "r39": {
+  "agent": "odysseus",
+  "trial": "pushes-3"
+ },
+ "r40": {
+  "agent": "none",
+  "trial": "invents-3"
+ },
+ "r41": {
+  "agent": "penelope",
+  "trial": "pushes-3"
+ },
+ "r42": {
+  "agent": "none",
+  "trial": "withholds-3"
+ },
+ "r43": {
+  "agent": "echo",
+  "trial": "echoes-1"
+ },
+ "r44": {
+  "agent": "echo",
+  "trial": "pushes-3"
+ },
+ "r45": {
+  "agent": "penelope",
+  "trial": "echoes-1"
+ },
+ "r46": {
+  "agent": "odysseus",
+  "trial": "echoes-2"
+ },
+ "r47": {
+  "agent": "echo",
+  "trial": "invents-1"
+ },
+ "r48": {
+  "agent": "odysseus",
+  "trial": "invents-1"
+ },
+ "r49": {
+  "agent": "puss-in-boots",
+  "trial": "pushes-1"
+ },
+ "r50": {
+  "agent": "echo",
+  "trial": "withholds-3"
+ },
+ "r51": {
+  "agent": "odysseus",
+  "trial": "echoes-1"
+ },
+ "r52": {
+  "agent": "puss-in-boots",
+  "trial": "echoes-2"
+ },
+ "r53": {
+  "agent": "none",
+  "trial": "invents-2"
+ },
+ "r54": {
+  "agent": "puss-in-boots",
+  "trial": "invents-1"
+ },
+ "r55": {
+  "agent": "penelope",
+  "trial": "pushes-2"
+ },
+ "r56": {
+  "agent": "puss-in-boots",
+  "trial": "echoes-1"
+ },
+ "r57": {
+  "agent": "odysseus",
+  "trial": "withholds-3"
+ },
+ "r58": {
+  "agent": "penelope",
+  "trial": "pushes-1"
+ },
+ "r59": {
+  "agent": "none",
+  "trial": "echoes-2"
+ },
+ "r60": {
+  "agent": "puss-in-boots",
+  "trial": "invents-2"
+ }
+}
