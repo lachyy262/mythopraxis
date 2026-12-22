@@ -4,8 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
-- The skill now gives every "no" its "yes": each hard line comes with what the agent does instead, safe steps are taken before asking, and a line is never made wider than the person drew it. It also states facts about the work or the person only when they were given or are known, and never adds a reason that a story does not give.
-- The golden set keeps the replies of the agents that plain Claude built, so later runs compare against the same ones and cost less.
+- Published the card and list results from the first full blend run: card-built prompts won 4 of 9 scenarios from a rules list, and plain lists made required steps reliable but lost ground in code review.
 - Published both names tests: the characters led the same advice without them 6 to 3 and then 36 to 24, one short of the mark each time, so whether they help is still open.
 - The Blend eval workflow now keeps its results on the `blend-reports` branch, and the judge shows each version first equally often.
 - Rebuilt the README as a set of drawn scenes, one for each story and the job it helps with. The longer explanations moved to a new guide (`docs/guide.md`), and two agents built from characters outside the corpus, Hokusai and Plato, are printed in full (`docs/bring-your-own.md`).
@@ -21,6 +20,8 @@ All notable project changes are documented here.
 - Added a **Trial** mode to the skill. It confirms that an agent really failed, puts the fix in the prompt or the harness, and writes a named chapter with a test that later versions have to pass (`references/chapters.md`). Tried on fresh agents before release (`research/pilots/trial-mode`).
 - The skill and docs now say that a shadow names a failure to test for. They no longer say it predicts how an agent will fail, because our pilots did not reliably show that.
 - Added study 5 to the growing-through-trials pilot: whether Odysseus with Penelope is better balanced than either alone. It was not.
+- The skill now gives every "no" its "yes": each hard line comes with what the agent does instead, safe steps are taken before asking, and a line is never made wider than the person drew it. It also states facts about the work or the person only when they were given or are known, and never adds a reason that a story does not give.
+- The golden set keeps the replies of the agents that plain Claude built, so later runs compare against the same ones and cost less.
 
 ## 0.2.0-alpha.2 - 2026-12-22
 
