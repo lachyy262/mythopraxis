@@ -2,7 +2,7 @@
 # Used as CI constraints; refresh together and run pytest plus pip-audit.
 actionlint-py==1.7.12.25
 annotated-types==0.8.0
-anthropic==1.9.0
+anthropic==2.21.0
 anyio==4.15.1
 attrs==26.1.0
 bandit==1.9.4
