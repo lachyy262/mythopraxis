@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from mythopraxis.contracts import load_contract
@@ -32,3 +33,13 @@ def test_schema_validation_reports_the_missing_field() -> None:
 
 def test_readme_local_links_resolve() -> None:
     assert find_broken_local_links(ROOT / "README.md", ROOT) == []
+
+
+def test_local_links_in_every_page_resolve() -> None:
+    broken = []
+    for page in [*ROOT.glob("*.md"), *(p for d in ("docs", "research", "skills") for p in (ROOT / d).rglob("*.md"))]:
+        for target in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+            local = target.split("#", 1)[0]
+            if local and not local.startswith(("http://", "https://", "mailto:")) and not (page.parent / local).exists():
+                broken.append(f"{page.relative_to(ROOT)}: {target}")
+    assert broken == []

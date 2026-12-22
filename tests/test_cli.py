@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from mythopraxis.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,3 +22,13 @@ def test_validate_returns_zero_for_complete_repository(capsys) -> None:
     captured = capsys.readouterr()
     assert exit_code == 0
     assert "Repository contract valid" in captured.out
+
+
+@pytest.mark.parametrize("command", [
+    ["eval", "--matrix", "missing.yaml", "--dry-run"],
+    ["render", "missing.yaml", "--task", "x"],
+    ["case", "validate", "missing.yaml"],
+])
+def test_a_bad_path_is_one_clear_line(command, capsys) -> None:
+    assert main(command) == 1
+    assert capsys.readouterr().out == "ERROR: input must be a regular file\n"

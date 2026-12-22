@@ -220,13 +220,20 @@ def _card_rows(cards: list[dict[str, Any]]) -> list[str]:
     return rows
 
 
+def _ordered(cards: Cards) -> list[dict[str, Any]]:
+    return sorted(cards.values(), key=lambda card: card["name"].removeprefix("The ").lower())
+
+
+def _ready(cards: Cards) -> list[dict[str, Any]]:
+    return [card for card in _ordered(cards) if card["review_status"] != FLAGGED]
+
+
 def render_index(root: Path) -> str:
     """Render docs/corpus.md from the cards and the pairing map."""
     cards = load_cards(root)
     pairs = load_pairs(root)
-    ordered = sorted(cards.values(), key=lambda card: card["name"].removeprefix("The ").lower())
-    ready = [card for card in ordered if card["review_status"] != FLAGGED]
-    waiting = [card for card in ordered if card["review_status"] == FLAGGED]
+    ready = _ready(cards)
+    waiting = [card for card in _ordered(cards) if card["review_status"] == FLAGGED]
     counts = (
         f"{len(ready)} character cards are ready to blend, {len(waiting)} more are waiting for a cultural review, "
         f"and the pairing map holds {len(pairs)} pairs."
@@ -281,11 +288,6 @@ def render_index(root: Path) -> str:
                 f"| `{pair['from']}` and `{pair['to']}` | {_cell(pair['tension'])} | {_cell(pair['settles_as'])} |"
             )
     return "\n".join(lines) + "\n"
-
-
-def _ready(cards: Cards) -> list[dict[str, Any]]:
-    ordered = sorted(cards.values(), key=lambda card: card["name"].removeprefix("The ").lower())
-    return [card for card in ordered if card["review_status"] != FLAGGED]
 
 
 def render_casting_sheet(root: Path) -> str:

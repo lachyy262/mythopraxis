@@ -1,7 +1,7 @@
 """Command-line interface for the Mythopraxis harness."""
 
 import argparse
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
@@ -84,6 +84,14 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command-line interface and return a process exit code."""
     args = _parser().parse_args(argv)
+    try:
+        return _run(args)
+    except (OSError, ValueError, RuntimeError) as error:
+        print(f"ERROR: {error}")
+        return 1
+
+
+def _run(args: argparse.Namespace) -> int:
     if args.command == "validate":
         errors = validate_repository(Path(args.path).resolve())
         if errors:
@@ -91,88 +99,57 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(f"ERROR: {error}")
             return 1
         print("Repository contract valid")
-        return 0
-    if args.command == "render":
-        intervention = load_intervention(Path(args.intervention))
-        print(render_intervention(intervention, args.task), end="")
-        return 0
-    if args.command == "eval":
-        matrix_path = Path(args.matrix).resolve()
-        matrix = load_yaml(matrix_path)
-        runs = expand_matrix(matrix, max_runs=args.max_runs)
-        if args.dry_run:
-            print(f"Expanded {len(runs)} runs. No provider calls were made.")
-            return 0
-        resolved_models = resolve_model_placeholders(matrix["models"])
-        for run in runs:
-            run["model"] = resolved_models[matrix["models"].index(run["model"])]
-        root = repository_root(matrix_path)
-        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-        output = Path(args.output).absolute() if args.output else root / "research" / "evals" / "results" / f"pilot-{stamp}-{uuid4().hex}.jsonl"
-        count = run_evaluations(runs, partial(build_prompt, root), call_provider, output, max_runs=args.max_runs)
-        print(f"Wrote {count} unscored runs to {output}")
-        return 0
-    if args.command == "report":
-        try:
-            report = render_report(Path(args.results))
-        except (OSError, ValueError) as error:
-            print(f"ERROR: {error}")
-            return 1
-        print(report, end="")
-        return 0
-    if args.command == "case":
+    elif args.command == "render":
+        print(render_intervention(load_intervention(Path(args.intervention)), args.task), end="")
+    elif args.command == "eval":
+        _evaluate(args)
+    elif args.command == "report":
+        print(render_report(Path(args.results)), end="")
+    elif args.command == "case":
         path = Path(args.path).expanduser()
         if args.case_command == "init":
-            try:
-                initialize_case(path)
-            except FileExistsError:
-                print(f"ERROR: refusing to overwrite existing case: {path}")
-                return 1
-            print(f"Created private case template: {path}")
-            return 0
-        try:
-            case = load_case(path)
-        except (OSError, ValueError) as error:
-            print(f"ERROR: {error}")
-            return 1
-        if args.case_command == "validate":
-            print(f"Case valid: {case['id']}")
-            return 0
-        try:
-            brief = authoring_brief(case)
-        except ValueError as error:
-            print(f"ERROR: {error}")
-            return 1
-        print(brief, end="")
-        return 0
-    if args.command == "approach":
+            _create(initialize_case, path, "case")
+        elif args.case_command == "validate":
+            print(f"Case valid: {load_case(path)['id']}")
+        else:
+            print(authoring_brief(load_case(path)), end="")
+    elif args.command == "approach":
         path = Path(args.path).expanduser()
         if args.approach_command == "init":
-            try:
-                initialize_approach(path)
-            except FileExistsError:
-                print(f"ERROR: refusing to overwrite existing approach: {path}")
-                return 1
-            print(f"Created private approach template: {path}")
-            return 0
-        try:
-            approach = load_approach(path)
-        except (OSError, ValueError) as error:
-            print(f"ERROR: {error}")
-            return 1
-        print(f"Approach valid: {approach['id']}")
-        return 0
-    if args.command == "compose":
-        try:
-            case = load_case(Path(args.case).expanduser())
-            approach = load_approach(Path(args.approach).expanduser())
-            packet = compose_approach(case, approach, args.phase)
-        except (OSError, ValueError) as error:
-            print(f"ERROR: {error}")
-            return 1
-        print(packet, end="")
-        return 0
-    return 2
+            _create(initialize_approach, path, "approach")
+        else:
+            print(f"Approach valid: {load_approach(path)['id']}")
+    elif args.command == "compose":
+        case = load_case(Path(args.case).expanduser())
+        approach = load_approach(Path(args.approach).expanduser())
+        print(compose_approach(case, approach, args.phase), end="")
+    return 0
+
+
+def _create(initialize: Callable[[Path], None], path: Path, kind: str) -> None:
+    try:
+        initialize(path)
+    except FileExistsError as error:
+        raise ValueError(f"refusing to overwrite existing {kind}: {path}") from error
+    print(f"Created private {kind} template: {path}")
+
+
+def _evaluate(args: argparse.Namespace) -> None:
+    matrix_path = Path(args.matrix).resolve()
+    matrix = load_yaml(matrix_path)
+    runs = expand_matrix(matrix, max_runs=args.max_runs)
+    if args.dry_run:
+        print(f"Expanded {len(runs)} runs. No provider calls were made.")
+        return
+    resolved = dict(zip(matrix["models"], resolve_model_placeholders(matrix["models"]), strict=True))
+    for run in runs:
+        run["model"] = resolved[run["model"]]
+    root = repository_root(matrix_path)
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    default = root / "research" / "evals" / "results" / f"pilot-{stamp}-{uuid4().hex}.jsonl"
+    output = Path(args.output).absolute() if args.output else default
+    count = run_evaluations(runs, partial(build_prompt, root), call_provider, output, max_runs=args.max_runs)
+    print(f"Wrote {count} unscored runs to {output}")
 
 
 if __name__ == "__main__":

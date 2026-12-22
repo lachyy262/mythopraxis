@@ -33,6 +33,12 @@ def test_comparison_keeps_task_context_and_followups_identical(identifier: str) 
     assert packet["conditions"]["bounded-rehearsal"].index(intervention["exit_cue"]) < packet["conditions"]["bounded-rehearsal"].index("## Real task")
 
 
+def test_command_line_finds_the_examples(capsys) -> None:
+    main = runpy.run_path(str(ROOT / "research/evals/authoring/compare.py"))["main"]
+    assert main(["delayed-transfer"]) == 0
+    assert json.loads(capsys.readouterr().out)["example"] == "delayed-transfer"
+
+
 @pytest.mark.parametrize("identifier", ["../escape", "", "delayed-transfer/../../escape"])
 def test_comparison_rejects_identifiers_outside_example_folder(identifier: str) -> None:
     with pytest.raises(ValueError, match="slug"):
