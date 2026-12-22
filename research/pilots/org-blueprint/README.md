@@ -50,3 +50,24 @@ Decided in advance. Points are percentage points of the arm's mean score.
 - Writers, rebuilders and answerers are all Claude Opus 5.6, run as subagents in a coding tool. Claude also made most of the decisions being asked about, so `none` may score well.
 - Agents are told to use only what they are given. That is checked in their tool use, not enforced by a sandbox.
 - This measures what stories do for agents. It says nothing about what they do for people, who may remember a story better than a list.
+
+## Change made after screening: a second judgment test
+
+Added after the six `facts` and `why` rebuilds were scored and the questions were screened, and before anything below existed.
+
+The screening agents, told only one paragraph about the project, got 37 to 39 of the 40 judgment questions right. Four questions survived, which is too few to compare anything. Claude made most of these decisions, so Claude can guess them. The judgment test on this repo stops there, and only the rebuild test continues.
+
+The second test uses an invented company whose history taught it some unusual lessons, so that general good sense often gives a different answer.
+
+1. One writer invents the company: a plain operations blueprint, and a numbered list of reasons and turning points. At least half the reasons lead to choices most sensible outsiders would not make.
+2. A second writer turns that list into a saga and house cast. A third, who never sees the story, writes 30 situations the list does not mention, each with what this company would do and why. Both see only the plain list.
+3. Three arms: `none` (operations blueprint only), `why` (plus the plain list), `story` (plus the saga and cast). Same length rule as before.
+4. Answers are open, not multiple choice: "What do you do?" Agents are not told they are being tested on values. Three Opus 5.6 runs and three Haiku 4.5 runs per arm. Haiku is there because Opus may get everything right.
+5. Two Opus judges, with no arm or model shown, say whether each answer does what the company would do. An answer counts only if both say yes.
+
+Read in advance:
+
+- **The test works** if `why` beats `none` by 10 points or more. If not, it says nothing about stories.
+- **The story earns its place** if `story` beats `why` by 10 points or more, averaged over the two models.
+- **The story hurts** if it is 10 points or more behind.
+- Anything else is **no difference shown**.
