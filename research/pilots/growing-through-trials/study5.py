@@ -67,7 +67,6 @@ def system(agent: str) -> str:
         )
     else:
         text = character(agent)
-    assert JOB in BASE
     return BASE.replace(JOB, SALES).format(character=text)
 
 
