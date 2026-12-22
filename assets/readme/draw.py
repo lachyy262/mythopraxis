@@ -278,7 +278,7 @@ def machine(c):
           f'C{hand[0] - 6} {hand[1] + 90} {hand[0] + 6} {FLOOR - 60} {hand[0] - 2} {FLOOR}Q{hand[0] - 4} {FLOOR + 11} {hand[0] - 18} {FLOOR + 11}'
           f'H654Q640 {FLOOR + 11} 640 {FLOOR + 25}V{H}" fill="none" stroke="{red}" stroke-width="4.5" stroke-linejoin="round"/>')
     bob = py + 176
-    o += f'<g class="k"><path d="M{px:.1f} {py + 126:.1f}V{bob}" stroke="{red}" stroke-width="7"/>{loom_weight(px, bob - 6, 58, 78, red, c["page"])}{catch(cx, cy, c)}<circle cx="{px:.1f}" cy="{py:.1f}" r="21" fill="{red}"/></g>'
+    o += f'<g class="k"><path d="M{px:.1f} {py + 142:.1f}V{bob}" stroke="{red}" stroke-width="7"/>{loom_weight(px, bob - 6, 58, 78, red, c["page"])}{catch(cx, cy, c)}<circle cx="{px:.1f}" cy="{py:.1f}" r="21" fill="{red}"/></g>'
     o += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="9" fill="{ink}"/><circle cx="{px:.1f}" cy="{py:.1f}" r="3" fill="{c["page"]}"/>'
     o += f'<g transform="translate({pw[0]} {pw[1]})">{penelope(c)}</g>'
     # lettering
@@ -473,7 +473,7 @@ def scales(c):
 
 
 CAST = [
-    (owl, "Athena", "plans before she moves"), (horse, "Cassandra", "sees it coming"), (thread_ball, "Ariadne", "plans the way back"),
+    (owl, "Athena", "plans first"), (horse, "Cassandra", "sees it coming"), (thread_ball, "Ariadne", "plans the way back"),
     (wing, "Daedalus", "knows the limits"), (lens, "Sherlock Holmes", "looks, then decides"),
     (horn, "Heimdall", "hears trouble first"), (lamp, "Scheherazade", "earns your attention"), (windmill, "Sancho Panza", "says what he sees"),
     (anvil, "Hephaestus", "makes it to last"), (scales, "Thoth", "keeps a true record"),
@@ -491,8 +491,8 @@ def cast(c):
         row = k // 5
         cx, cy = x[k % 5], (104, 458)[row]
         o += f'<g transform="translate({cx} {cy})">{draw(c)}</g>'
-        ty = (246, 598)[row]
-        o += text(name, cx, ty, 32, ink, 700, "middle") + text(does, cx, ty + 33, 25.5, ink, 400, "middle")
+        ty = (244, 596)[row]
+        o += text(name, cx, ty, 34, ink, 700, "middle") + text(does, cx, ty + 36, 30, ink, 400, "middle")
     return svg(W, H, "Ten of the cast", "Ten characters shown as parts: " + "; ".join(f"{n} {d}" for _, n, d in CAST) + ".", o)
 
 

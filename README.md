@@ -28,7 +28,7 @@ A water heater has burst, and the water is getting near the power outlets. The p
 
 <sub>Real replies, one from each prompt, for a made-up plumbing firm. Across <a href="research/pilots/recast">that first trial run</a>, scored by us, the original prompts passed five of six moments, plain rewrites passed five, and the versions with a character passed six. A good start, and too small to prove anything.</sub>
 
-## Take one apart
+## Take an agent apart
 
 Odysseus spent ten years getting home and never gave up. When a stranger arrived claiming to be him, his wife Penelope set a test that only the real man could pass. Put the two of them in one agent and each keeps the other in balance.
 
@@ -37,13 +37,13 @@ Odysseus spent ten years getting home and never gave up. When a stranger arrived
   <img src="assets/readme/apart-light.svg" width="100%" alt="The same machine pulled apart along one red thread: 1, the drive, a wheel of waves. 2, the check, a red catch. 3, the tiebreak, a ratchet that turns one way. 4, the alarm, a bell. 5, your rules, a slab of writing.">
 </picture>
 
-| | In the prompt of a sales agent |
+| Part | What it says in a sales agent's prompt |
 |---|---|
-| **1. The drive** | You have the persistence of Odysseus, who spent ten years getting home and treated every storm as weather. When a deal stalls, name the next step and take it. |
-| **2. The check** | Penelope keeps that in check. She set the one test only her real husband could pass. Before you chase a lead, ask the one question only a real buyer could answer. |
-| **3. The tiebreak** | When the two pull apart, Penelope wins. If the answer is no, thank them and let them go. |
-| **4. The alarm** | Watch for chasing a sale after it has stopped being good for the customer. |
-| **5. Your rules** | Never offer a discount without approval. *(And every other rule you already have.)* |
+| **1.&nbsp;The&nbsp;drive** | You have the persistence of Odysseus, who spent ten years getting home and treated every storm as weather. When a deal stalls, name the next step and take it. |
+| **2.&nbsp;The&nbsp;check** | Penelope keeps that in check. She set the one test only her real husband could pass. Before you chase a lead, ask the one question only a real buyer could answer. |
+| **3.&nbsp;The&nbsp;tiebreak** | When the two pull apart, Penelope wins. If the answer is no, thank them and let them go. |
+| **4.&nbsp;The&nbsp;alarm** | Watch for chasing a sale after it has stopped being good for the customer. |
+| **5.&nbsp;Your&nbsp;rules** | Never offer a discount without approval. *(And every other rule you already have.)* |
 
 Read the right-hand column from top to bottom and you have the prompt. Your customers never hear about Odysseus: **Borrow the trait, not the costume.**
 
@@ -69,7 +69,7 @@ You get back the two rules that collided, a new prompt with your own rules kept,
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/cast-dark.svg">
-  <img src="assets/readme/cast-light.svg" width="100%" alt="Ten characters and what each one brings. Athena plans before she moves. Cassandra sees it coming. Ariadne plans the way back. Daedalus knows the limits. Sherlock Holmes looks, then decides. Heimdall hears trouble first. Scheherazade earns your attention. Sancho Panza says what he sees. Hephaestus makes it to last. Thoth keeps a true record.">
+  <img src="assets/readme/cast-light.svg" width="100%" alt="Ten characters and what each one brings. Athena plans first. Cassandra sees it coming. Ariadne plans the way back. Daedalus knows the limits. Sherlock Holmes looks, then decides. Heimdall hears trouble first. Scheherazade earns your attention. Sancho Panza says what he sees. Hephaestus makes it to last. Thoth keeps a true record.">
 </picture>
 
 These are ten of 47. Each comes with its story, what it is good at, how that goes wrong, and who keeps it honest. **[Meet them all](docs/corpus.md)**, or bring your own: a coach you admired, or your favourite detective.
