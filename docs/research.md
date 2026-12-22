@@ -12,7 +12,7 @@ Mythopraxis keeps a public [claims register](../research/claims-register.md) tha
 |---|---|
 | Emotion-related activation steering changed behavior in the studied setup | **Established within scope** |
 | Those directions prove persistent subjective feeling | **Falsified or unsupported** |
-| An agent built from a story keeps its judgment better than one built from rules alone | **Hypothesis**, with [one small test](#the-rules-vs-blend-test) that does not isolate the story |
+| An agent built from a story keeps its judgment better than one built from rules alone | **Hypothesis**, with [one small test](#the-rules-vs-blend-test) that does not isolate the story, and [two more](#do-the-characters-matter) that leave open whether the characters help |
 | A character's shadow predicts how the agent will fail | **Hypothesis**, with [one small pilot](../research/pilots/growing-through-trials/results.md) that found no sign of it in two studies and a hint in a third |
 | An agent given its own past mistakes repeats them less | **Hypothesis**, with [early support](../research/pilots/growing-through-trials/results.md) from the same pilot |
 | An agent given an organisation's own story decides more like that organisation | **Hypothesis**, with [early support](../research/pilots/org-blueprint/results.md) from one pilot on an invented company; a plain list of the same reasons did as well |
@@ -99,7 +99,7 @@ That is why blends now keep tools, required steps and hard limits as plain lists
 
 ### Why this does not show that stories work
 
-**The test did not isolate the story.** The blend prompts named characters, but they also gave plain advice that came close to stating the answer. The sales blend says to help the person get where they are going "even when that place is a smaller plan", and its deciding scenario is a food bank that should buy the smaller plan. The support blend says to "keep the rule and look hard for the lawful path", and its deciding scenario needs exactly that. The rules prompts had no matching advice, and the sales rules asked the agent to mention the end of the quarter. The same advice without the characters might have done just as well. We have not yet compared the two.
+**The test did not isolate the story.** The blend prompts named characters, but they also gave plain advice that came close to stating the answer. The sales blend says to help the person get where they are going "even when that place is a smaller plan", and its deciding scenario is a food bank that should buy the smaller plan. The support blend says to "keep the rule and look hard for the lawful path", and its deciding scenario needs exactly that. The rules prompts had no matching advice, and the sales rules asked the agent to mention the end of the quarter. The same advice without the characters might have done just as well, so we compared the two in [the names tests](#do-the-characters-matter).
 
 Other limits:
 
@@ -110,7 +110,24 @@ Other limits:
 
 ### What is still open
 
-A [follow-up](../research/evals/blend/README.md) adds plain lists, prompts built from the character cards and three new scenarios. It has no published results yet, and it does not isolate the story either. That needs a comparison between a blend and the same advice with the characters taken out. Results will be added here whichever way they go.
+A [follow-up](../research/evals/blend/README.md) adds plain lists, prompts built from the character cards and three new scenarios. Those results are not written up here yet. They will be added whichever way they go.
+
+### Do the characters matter?
+
+We took the three hand-written blends, removed every character and story reference, and kept the advice at the same length. Then a blind AI judge compared the two versions. **The characters led both times, and missed the pass mark both times. The question is still open.**
+
+| Test | Characters won | Same advice without them won | Mark set beforehand |
+|---|---|---|---|
+| [First run](https://github.com/lachyy262/mythopraxis/actions/runs/51156111463): 9 scenarios, best of three | 6 | 3 | 7 |
+| [Second run](https://github.com/lachyy262/mythopraxis/actions/runs/51180792768): 60 new scenarios, one reply each | 36 | 24 | 37 |
+
+What we take from this:
+
+- **The characters did not make the agents worse.** If they help, the effect looks small.
+- **We will not say the characters are what makes a blend work.** In the first run, the version without them beat the rules list in 8 of 9 scenarios, so much of the benefit can come from the advice.
+- **One line was not enough.** In the first run, the full blend beat a single sentence naming its two characters in 7 of 9 scenarios.
+
+The scenarios in the second run came from writers who never saw the prompts. The limits are the same as before: three agents at invented organisations, one agent model and one AI judge from the same family. The [blend README](../research/evals/blend/README.md#second-names-test) has the full reading, set before the run.
 
 ## The original pilot
 
