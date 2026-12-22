@@ -20,6 +20,8 @@ All notable project changes are documented here.
 - Added a **Trial** mode to the skill. It confirms that an agent really failed, puts the fix in the prompt or the harness, and writes a named chapter with a test that later versions have to pass (`references/chapters.md`). Tried on fresh agents before release (`research/pilots/trial-mode`).
 - The skill and docs now say that a shadow names a failure to test for. They no longer say it predicts how an agent will fail, because our pilots did not reliably show that.
 - Added study 5 to the growing-through-trials pilot: whether Odysseus with Penelope is better balanced than either alone. It was not.
+- The skill now gives every "no" its "yes": each hard line comes with what the agent does instead, safe steps are taken before asking, and a line is never made wider than the person drew it. It also states facts about the work or the person only when they were given or are known, and never adds a reason that a story does not give.
+- The golden set keeps the replies of the agents that plain Claude built, so later runs compare against the same ones and cost less.
 
 ## 0.2.0-alpha.2 - 2026-12-22
 

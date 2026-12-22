@@ -53,12 +53,15 @@ def test_blend_keeps_levers_steps_and_lines_out_of_the_story() -> None:
     assert "What I added or guessed" in blend
     assert "held for review" in blend
     assert "ten years in this job" in blend and "each with its reason" in blend
+    for phrase in ("Give every no its yes", "Safe steps first", "No wider than they drew it"):
+        assert phrase in blend, phrase
 
 
 def test_answers_are_written_for_someone_who_has_not_read_the_skill() -> None:
     how = section(SKILL.read_text(encoding="utf-8"), "How to answer")
     for phrase in ("at most 200 words", "| You think | You write |", "Say when a character is ours", "Match the reader",
-                   "Retell only what happened"):
+                   "Retell only what happened", "Claim only what you can stand behind",
+                   "Hand back the size they asked for"):
         assert phrase in how, phrase
     example = how[how.index("```") :]
     for term in ("casting sheet", "ledger", "gift", "foil", "shadow"):
