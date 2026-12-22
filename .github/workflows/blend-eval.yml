@@ -57,6 +57,8 @@ jobs:
     name: Blend test
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    outputs:
+      ran: ${{ steps.key.outputs.present }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -178,3 +180,42 @@ jobs:
           path: blend-out
           if-no-files-found: ignore
           retention-days: 90
+
+  # Keep every result on the blend-reports branch, where it does not expire and anyone can read it from the repository.
+  # This is the only job that may write to the repository. It never sees the API key and runs nothing from the results.
+  save:
+    name: Save results
+    needs: blend
+    if: always() && needs.blend.outputs.ran == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: blend-reports
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: blend-results
+          path: results
+      - name: Push to the blend-reports branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads "$url" blend-reports > /dev/null; then
+            git clone --quiet --depth 1 --branch blend-reports "$url" reports
+          else
+            git init --quiet --initial-branch blend-reports reports
+            git -C reports remote add origin "$url"
+          fi
+          mkdir -p "reports/$GITHUB_RUN_ID"
+          cp results/* "reports/$GITHUB_RUN_ID/"
+          cd reports
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit --quiet -m "Blend eval run $GITHUB_RUN_ID on $GITHUB_REF_NAME"
+          git push --quiet origin blend-reports

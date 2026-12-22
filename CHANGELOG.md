@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Published both names tests: the characters led the same advice without them 6 to 3 and then 36 to 24, one short of the mark each time, so whether they help is still open.
+- The Blend eval workflow now keeps its results on the `blend-reports` branch, and the judge shows each version first equally often.
 - Added a second names test to the blend eval: 60 new scenarios comparing the blend with the same text without its characters, with the reading fixed in advance. The Blend eval workflow can run it on its own.
 - The skill now works out what an expert in the job would insist on before it writes a prompt, gives each hard line its reason, and shows the wording for the line under most pressure. It retells only what a story says happened, and writes about what could go wrong as the agent's risk and not as something the character did.
 - The golden set now compares how agents behave as well as how prompts read: an agent built by plain Claude gets the same hard message as ours, and a blind judge picks the better reply. Long answers have more room before they are cut off.

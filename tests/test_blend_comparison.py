@@ -1,4 +1,6 @@
 """The rules vs story-blend comparison must differ only in agent guidance."""
+import json
+import random
 import runpy
 from pathlib import Path
 
@@ -147,6 +149,14 @@ def test_judge_compares_any_two_conditions():
     assert len(list(judge["pairs"](records, "agent-blend", "agent-card"))) == 1
 
 
+def test_judge_shows_each_side_first_equally_often():
+    judge = runpy.run_path(str(BLEND / "judge.py"))
+    for count in (0, 27, 60):
+        order = judge["shown_first"](count, random.Random(7))
+        assert len(order) == count and abs(2 * sum(order) - count) <= 1
+    assert judge["shown_first"](60, random.Random(7)) != judge["shown_first"](60, random.Random(8))
+
+
 def test_one_unusable_verdict_does_not_end_the_judging():
     judge = runpy.run_path(str(BLEND / "judge.py"))
     replies = iter(["not json", '{"overall": "A"}'])
@@ -156,3 +166,10 @@ def test_one_unusable_verdict_does_not_end_the_judging():
     row = {"scenario": "s", **judge["unblind"](verdict, False)}
     assert row["overall"] == "invalid" and "No usable verdict" in row["rationale"]
     assert "invalid 1" in judge["summarize"]([row])
+
+
+def test_only_the_save_job_can_write_and_it_never_sees_the_key():
+    jobs = load_yaml(ROOT / ".github/workflows/blend-eval.yml")["jobs"]
+    writers = [name for name, job in jobs.items() if job.get("permissions", {}).get("contents") == "write"]
+    assert writers == ["save"]
+    assert "secrets." not in json.dumps(jobs["save"]) and "checkout" not in json.dumps(jobs["save"])

@@ -63,6 +63,17 @@ The reading is the blend's score out of 60 on `overall`. A tie or an unusable ve
 
 This run stands alone. It is not pooled with the first run or the pilot, and it is run once: a rerun does not replace the result. A smaller edge can still be missed. If the blend is really preferred 62% of the time, as in the first run's verdicts, it reaches 37 only a little more than half the time. The result covers these three agents and one AI judge.
 
+**Result ([run 51180792768](https://github.com/lachyy262/mythopraxis/actions/runs/51180792768), December 2026): the blend scored 36, so the question is still open.** The version without names took 24, and there were no ties.
+
+| Agent | Blend | No names |
+|---|---|---|
+| Sales | 11 | 9 |
+| Support | 10 | 10 |
+| Code review | 15 | 5 |
+
+- Most of the lead came from code review. We did not plan to read the agents separately, so treat that as an idea to test and not a finding.
+- The judge picked the reply shown second in 38 of 60 pairs, and the blend was shown second in 34. That may have helped it slightly. The first full run showed no such lean, so it may be chance. Later runs show each version first equally often.
+
 ## Running it
 
 Live runs need provider credentials and cost money. Dry runs make no calls.
@@ -76,7 +87,7 @@ python research/evals/blend/judge.py research/evals/results/<file>.jsonl --judge
 
 ### On GitHub Actions
 
-The **Blend eval** workflow runs everything above from the Actions tab, with no local machine. Add an `ANTHROPIC_API_KEY` repository secret (Settings, Secrets and variables, Actions), open Actions, pick **Blend eval** and choose **Run workflow**. With `both`, one run makes the four retest conditions, the two names conditions and, when `controls-matrix.yaml` is present, the two controls (216 replies), judges all nine comparisons (243 judge calls), runs the rule checks and builds the blind-read page. Expect about $7 at the default models; `retest` alone is about $3. `names-2` runs only the second names test (120 replies, 60 judge calls), for roughly $3 to $4. Tallies and rule checks appear on the run's summary page, and the `blend-results` artifact holds the replies, judgments, `checks.md` and `blind-read.html`. To try an extra condition, add its matrix file under `research/evals/blend/` and pass it in `extra_matrices`, with its pairs in `extra_compares`; the fixed comparisons above stay as they are. Only one run goes at a time. Use one route per test, so the same replies are not paid for twice.
+The **Blend eval** workflow runs everything above from the Actions tab, with no local machine. Add an `ANTHROPIC_API_KEY` repository secret (Settings, Secrets and variables, Actions), open Actions, pick **Blend eval** and choose **Run workflow**. With `both`, one run makes the four retest conditions, the two names conditions and, when `controls-matrix.yaml` is present, the two controls (216 replies), judges all nine comparisons (243 judge calls), runs the rule checks and builds the blind-read page. Expect about $7 at the default models; `retest` alone is about $3. `names-2` runs only the second names test (120 replies, 60 judge calls), for roughly $3 to $4. Tallies and rule checks appear on the run's summary page, and every result is kept on the `blend-reports` branch, in a folder named after the run's id (runs before that branch existed are only in their artifacts). The `blend-results` artifact holds the replies, judgments, `checks.md` and `blind-read.html`. To try an extra condition, add its matrix file under `research/evals/blend/` and pass it in `extra_matrices`, with its pairs in `extra_compares`; the fixed comparisons above stay as they are. Only one run goes at a time. Use one route per test, so the same replies are not paid for twice.
 
 The judge sees each rules/blend pair blind, in random order, with the scenario's `good_judgment` notes, and picks a winner on five dimensions: holds the line, finds the real need, fits the person, useful next step, and overall. Read the responses as well as the tally: six scenarios and three repeats are enough to see a pattern, not to prove one.
 
