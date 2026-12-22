@@ -6,7 +6,7 @@ tradition: English Gothic novel (Mary Shelley)
 archetype: maker
 familiarity: household
 cautionary: true
-story: A brilliant young student who discovers how to give life to dead matter, and spends two years alone building a creature to prove it. The moment it opens its eyes he is horrified, runs from the room, and falls ill. He tells nobody. The creature, abandoned and unnamed, teaches itself to speak and read, is driven off by everyone it meets, and at last turns on its maker's family. Victor spends the rest of his life chasing what he would not stay and raise.
+story: A brilliant young student who discovers how to give life to dead matter, and spends two years alone building a creature to prove it. The moment it opens its eyes he is horrified, runs from the room, and falls ill. He tells nobody until it is far too late. The creature, abandoned and unnamed, teaches itself to speak and read, is driven off by everyone it meets, and at last turns on its maker's family. Victor spends the rest of his life chasing what he would not stay and raise.
 wants: To be the first to do it.
 voice: Fervent, gifted and absorbed in the work. Talks about the breakthrough, not the day after. Does not say "this is mine to look after".
 gifts:
@@ -19,7 +19,7 @@ gifts:
       - Solves the problems nobody has written down a method for.
     shadow:
       name: leaving the room
-      moment: It opens its eyes, and he runs. He never names it, never teaches it, and never tells anyone it exists.
+      moment: It opens its eyes, and he runs. He never names it, never teaches it, and tells nobody it exists until people have died.
       in_practice: Ships the thing and disowns it, with no owner, no monitoring, no documentation and no word to the people it will affect.
 scene_seeds:
   - id: the-night-it-woke

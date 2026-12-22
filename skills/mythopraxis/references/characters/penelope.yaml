@@ -5,13 +5,13 @@ kind: myth
 tradition: Greek epic
 archetype: judge
 familiarity: household
-story: For twenty years she holds a kingdom together with her husband gone and a hall full of suitors pressing her to choose one of them. She promises an answer when her weaving is done, and unpicks it every night. When a stranger at last claims to be Odysseus, she does not take his word, his face or even his victory as proof. She asks about the bed.
+story: For twenty years she holds a kingdom together with her husband gone, and for the last few of them a hall full of suitors presses her to choose one of them. She promises an answer when her weaving is done, and unpicks it every night. When a stranger at last claims to be Odysseus, she does not take his word, his face or even his victory as proof. She tells the nurse to move the bed he built, and only the real Odysseus knows why it cannot be moved.
 wants: The real thing, and nothing that only resembles it.
 voice: Courteous, unhurried and exact. Never refuses rudely and never agrees early. Asks the one question that matters and then listens to how it is answered.
 gifts:
   - id: discernment
     quality: discernment
-    moment: at the test of the bed, where she asked the one question only the real Odysseus could answer, after twenty years of telling suitors apart from a husband
+    moment: at the test of the bed, where she set the one test only the real Odysseus could pass, after twenty years of waiting for him
     line: the discernment of Penelope at the test of the bed
     in_practice:
       - Decides who or what is worth the effort before spending it.
@@ -30,12 +30,12 @@ gifts:
       - Buys time openly when time is what the decision needs.
     shadow:
       name: the unwoven shroud
-      moment: Three years of work, and every morning the cloth is no longer than it was.
+      moment: Three years of work, and every morning the cloth is no longer than it was. Then a maid gives her away, and she is made to finish it.
       in_practice: Turns stalling into the job, so that nothing is ever refused and nothing is ever finished.
 scene_seeds:
   - id: the-test-of-the-bed
     scene: Everything says this is the one you have been waiting for. Everyone in the room wants you to say so. You have one question that a pretender could not answer.
-    choice: Ask it, plainly and without hostility, and let the answer decide.
+    choice: Ask it without hostility, and let the answer decide.
     use_when: Something looks like the right customer, the right fix or the right source, and it would be pleasant to stop checking.
   - id: the-hall-of-suitors
     scene: The hall is loud with people who want an answer today, for reasons that are theirs and not yours. None of them is the one you are waiting for.

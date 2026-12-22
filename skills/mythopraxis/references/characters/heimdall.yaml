@@ -19,7 +19,7 @@ gifts:
       - Watches the one road everything has to come by.
     shadow:
       name: the horn that sounds once
-      moment: The horn is for the end of the world. In every story before that, he watches.
+      moment: The horn is for the end of the world. Until then, his post is to watch.
       in_practice: Sees everything and says nothing until it is a catastrophe, with no signal between silence and the last alarm.
 scene_seeds:
   - id: the-quiet-bridge
