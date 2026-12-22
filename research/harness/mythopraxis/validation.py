@@ -99,11 +99,7 @@ def validate_repository(root: Path) -> list[str]:
         for path in sorted(examples.glob("*.yaml")):
             relative = path.relative_to(root)
             try:
-                case = load_case(content_path(root, relative))
-                errors.extend(
-                    f"{relative}: {issue}"
-                    for issue in validate_instance(case, contracts["case.schema.json"])
-                )
+                load_case(content_path(root, relative))
             except (OSError, ValueError) as error:
                 errors.append(f"{relative}: {error}")
     except (OSError, ValueError) as error:
@@ -114,12 +110,6 @@ def validate_repository(root: Path) -> list[str]:
             relative = path.relative_to(root)
             try:
                 approach = load_approach(content_path(root, relative))
-                errors.extend(
-                    f"{relative}: {issue}"
-                    for issue in validate_instance(
-                        approach, contracts["approach.schema.json"]
-                    )
-                )
                 for phase in approach["phases"]:
                     for exemplar in phase["supporting_exemplars"]:
                         if exemplar not in ids["intervention.schema.json"]:

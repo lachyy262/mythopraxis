@@ -8,11 +8,11 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Mythopraxis",
-    "shortDescription": "The stories agents carry under pressure.",
-    "longDescription": "Turn plain instructions into bounded narrative rehearsals, apply original character exemplars, and audit agent prompts for imbalance, sycophancy, overclaiming, and persona drift.",
+    "shortDescription": "Use stories to build your agents.",
+    "longDescription": "Blend agent identities from characters in myth and literature, each checked by a foil. Cast contrasting teams, rehearse a scene for a hard moment, and review prompts for unchecked shadows.",
     "developerName": "Lachlan Christie",
     "category": "Productivity",
     "capabilities": [],
-    "defaultPrompt": "Use Mythopraxis to weave this instruction into a bounded narrative rehearsal, then apply it to the real task."
+    "defaultPrompt": "Use Mythopraxis to blend a support agent that is patient with upset customers but never promises a refund it cannot give."
   }
 }

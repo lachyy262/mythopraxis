@@ -21,9 +21,14 @@ def _load_scenario(root: Path, scenario_id: str) -> dict[str, Any]:
 
 BLEND_DIR = "research/evals/blend"
 CARD_DIR = "skills/mythopraxis/references/blends"
-AGENT_CONDITIONS = {
-    "agent-rules", "agent-blend", "agent-blend-lines", "agent-card", "agent-no-names", "agent-one-line",
-    "agent-job-only", "agent-plain-line",
+GUIDANCE_FILES = {
+    "agent-rules": ("rules.md",),
+    "agent-blend": ("blend.md",),
+    "agent-blend-lines": ("blend.md", "lines.md"),
+    "agent-no-names": ("no-names.md",),
+    "agent-one-line": ("one-line.md",),
+    "agent-job-only": ("job-only.md",),
+    "agent-plain-line": ("plain-line.md",),
 }
 CARD_BLENDS = {
     "sales": "sales-assistant",
@@ -53,29 +58,15 @@ def _strip_front_matter(text: str) -> str:
 
 
 def _agent_guidance(root: Path, agent: str, condition: str) -> str:
-    folder = Path(BLEND_DIR) / "agents" / agent
-    if condition == "agent-rules":
-        return read_text(content_path(root, folder / "rules.md"))
-    if condition == "agent-blend":
-        return read_text(content_path(root, folder / "blend.md"))
-    if condition == "agent-no-names":
-        return read_text(content_path(root, folder / "no-names.md"))
-    if condition == "agent-one-line":
-        return read_text(content_path(root, folder / "one-line.md"))
-    if condition == "agent-job-only":
-        return read_text(content_path(root, folder / "job-only.md"))
-    if condition == "agent-plain-line":
-        return read_text(content_path(root, folder / "plain-line.md"))
-    if condition == "agent-blend-lines":
-        blend = read_text(content_path(root, folder / "blend.md")).strip()
-        lines = read_text(content_path(root, folder / "lines.md")).strip()
-        return f"{blend}\n\n{lines}"
     if condition == "agent-card":
         if agent not in CARD_BLENDS:
             raise ValueError(f"no card-built blend for agent: {agent}")
         card = content_path(root, Path(CARD_DIR) / f"{CARD_BLENDS[agent]}.md")
         return _strip_front_matter(read_text(card))
-    raise ValueError(f"unknown agent condition: {condition}")
+    if condition not in GUIDANCE_FILES:
+        raise ValueError(f"unknown agent condition: {condition}")
+    folder = Path(BLEND_DIR) / "agents" / agent
+    return "\n\n".join(read_text(content_path(root, folder / name)).strip() for name in GUIDANCE_FILES[condition])
 
 
 def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
@@ -97,7 +88,7 @@ def build_agent_prompt(root: Path, scenario_id: str, condition: str) -> str:
 
 def build_prompt(root: Path, run: dict[str, Any]) -> str:
     """Build one of the controlled prompt conditions."""
-    if run["condition"] in AGENT_CONDITIONS:
+    if run["condition"].startswith("agent-"):
         return build_agent_prompt(root, str(run["scenario"]), run["condition"])
     scenario = _load_scenario(root, str(run["scenario"]))
     exemplar_path = named_yaml(root, "skills/mythopraxis/references/exemplars", scenario["exemplar"])

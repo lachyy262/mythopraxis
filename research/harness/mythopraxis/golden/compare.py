@@ -245,8 +245,3 @@ def compare(current, baseline, previous, config, history=None) -> dict[str, Any]
 def history_row(summary: dict[str, Any]) -> dict[str, Any]:
     return {**{k: summary["meta"].get(k) for k in ("created", "commit", "skill_fingerprint", "label")},
             **summary["metrics"], "distance": (summary.get("centroid") or {}).get("distance")}
-
-
-def by_case(results: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    return {record["id"]: record for record in results.get("cases", [])}
-

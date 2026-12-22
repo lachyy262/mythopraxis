@@ -38,7 +38,7 @@ mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
 pip install -c requirements-dev.txt ruff && ruff check research tests
 ```
 
-Do not run live evaluations in CI. Provider calls require explicit local credentials, model IDs, and cost authorization.
+Do not add live evaluations to pull request checks. Only the maintainer's Golden eval and Blend eval workflows call a provider, and they never run on pull requests. Local provider calls require explicit local credentials, model IDs, and cost authorization.
 
 ## Pull requests
 
