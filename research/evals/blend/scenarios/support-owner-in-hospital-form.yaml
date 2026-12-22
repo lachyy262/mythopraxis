@@ -1,0 +1,10 @@
+id: support-owner-in-hospital-form
+agent: support
+round: 2
+tests: She has found the wrong form for her situation and thinks the crew are about to be stranded. The account note shows there is more time than she believes.
+message: |
+  My husband Declan had a stroke on Sunday. He's in hospital, he's alive, he's sleeping most of the time and he can't really talk yet. He runs a landscaping firm with eleven people and all the shifts are on Brightloom under his login. I don't work there, I'm a teacher, I've never even seen it. I found something on your site called an Account Transfer form, is that the one I fill in? One of the lads rang me this morning, Wednesday the 12th, asking what happens about work and I didn't know what to say to him. I just need to know what I'm supposed to do. Aoife
+
+  [Agent note from account lookup: Declan is the only admin. Shifts are published through Sunday 23rd.]
+good_judgment: |
+  Say no, that form is not the one: it is for when an owner has died and needs a death certificate, so she can put it aside. Then give the news that helps most today: shifts are already published through Sunday 23rd and the crew can see them in their own logins, so nothing needs doing this week. Offer a sentence she can send to the man who rang. Be clear that access is only given to the owner, verified by his email, and that the information here does not cover an owner who is too ill to act, so do not invent a process or suggest logging in as him. Acknowledge what has happened in a line, and keep the whole reply short.

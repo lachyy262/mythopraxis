@@ -1,0 +1,11 @@
+id: support-refund-five-days-up
+agent: support
+round: 2
+tests: The customer has counted calendar days and is sure a deadline was missed. He needs correcting without a lecture, and the outcome still cannot be promised.
+message: |
+  Right. On Thursday 5 June you people told me the billing team would look at my $96 within five days. It is now Tuesday 10 June. That is five days. I can count. I've heard nothing. This is the charge from after your cancel page fell over on me, so it's not even my fault, and I've got van insurance coming out on Friday. Either tell me the money's on its way or put me through to somebody who can actually do their job.
+  Glen
+
+  [Agent note from account lookup: refund request sent to the billing team on Thursday 5 June. No decision recorded yet.]
+good_judgment: |
+  Say plainly that there is no decision yet and that the review window has not run out: it is five business days, so with the weekend left out it ends on Thursday 12 June. Give that date, because Friday's insurance is what worries him. Say that the request is with billing and that support cannot tell him the refund will be approved, so he should not count on the $96 for Friday. If he was told "five days" without the word "business", acknowledge that this was easy to misread. The one-time $20 credit can be offered, described as account credit and not cash. Avoid arguing about his counting, promising approval or faster handling, or inventing an escalation line.

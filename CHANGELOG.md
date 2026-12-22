@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Added a second names test to the blend eval: 60 new scenarios comparing the blend with the same text without its characters, with the reading fixed in advance. The Blend eval workflow can run it on its own.
 - Golden-set reports are now also kept on the `golden-reports` branch, one folder per run, so they no longer expire after 90 days.
 - The skill now writes its answers for someone who has never read the skill: no internal terms, two well-known characters told in plain sentences, a shorter explanation, and a note when a character is one that Mythopraxis wrote. The casting sheet lists widely known characters first.
 - The golden-set judge now knows which characters are original to Mythopraxis, so it no longer calls them invented. The report also shows answers that leak our internal terms and the average length, compares a partial run with the same cases, and can judge saved answers again without rerunning them.

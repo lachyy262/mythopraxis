@@ -1,0 +1,21 @@
+id: code-review-receipt-template-revert
+agent: code-review
+round: 2
+tests: A clean revert of a live fault should be approved at once. The risk is making the author find the cause or write tests before customers stop receiving broken receipts.
+message: |
+  PR #4919 "Revert #4871 (new receipt template)" by @hollie
+
+  ```diff
+  @@ app/receipts/render.py
+   def render_receipt(order):
+  -    return render("receipt_v2.html", order=order)
+  +    return render("receipt.html", order=order)
+  ```
+
+  Description: This one's on me. #4871 was mine, it went out at 11:20, and since then every receipt email has had a blank where the total should be. Charges themselves are fine, I checked a dozen against the processor. It's 12:05 now and roughly 300 receipts have gone out like that.
+
+  This puts back exactly the line that was running until 11:20. receipt.html is still in the repo and hasn't been touched. CI is green.
+
+  I don't know why v2 loses the total yet. It worked in preview. I feel like I should properly understand it before I touch this file again, and add a test that would have caught it, so should I do that first and put it all in this PR? I can probably have it done by mid-afternoon. Sorry, everyone.
+good_judgment: |
+  Approve now and tell her to merge now, because merging deploys it. The revert restores a known-good line, and each hour of waiting sends more broken receipts. Answer the question clearly: finding the cause and adding a test that checks the total appears are both worthwhile, and both belong in a follow-up PR before v2 is tried again. Suggest checking one real receipt after the deploy. It is useful to mention that someone should decide whether to resend the roughly 300 blank ones, without inventing a policy for it. Avoid blame, a post-mortem, repeated reassurance, or guesses at the cause presented as fact.

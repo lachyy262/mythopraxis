@@ -12,7 +12,12 @@ from mythopraxis.prompts import build_prompt
 NAMES = ("Hermes", "Cordelia", "Penelope", "Portia", "Daedalus", "Mentor", "Telemachus", "Icarus", "Venice")
 ROOT = Path(__file__).resolve().parents[1]
 BLEND = ROOT / "research/evals/blend"
-SCENARIOS = sorted(path.stem for path in (BLEND / "scenarios").glob("*.yaml"))
+ROUNDS = {
+    path.stem: yaml.safe_load(path.read_text(encoding="utf-8")).get("round", 1)
+    for path in (BLEND / "scenarios").glob("*.yaml")
+}
+SCENARIOS = sorted(name for name, number in ROUNDS.items() if number == 1)
+SECOND_ROUND = sorted(name for name, number in ROUNDS.items() if number == 2)
 
 
 def test_matrix_covers_every_scenario_in_both_conditions():
@@ -85,6 +90,23 @@ def test_controls_matrix_adds_only_the_controls():
     assert matrix["conditions"] == ["agent-job-only", "agent-plain-line"]
     assert sorted(matrix["scenarios"]) == SCENARIOS
     assert len(expand_matrix({**matrix, "models": ["anthropic:test"]})) == 54
+
+
+def test_second_names_round_uses_only_new_scenarios():
+    matrix = load_yaml(BLEND / "names-2-matrix.yaml")
+    assert matrix["conditions"] == ["agent-blend", "agent-no-names"]
+    assert sorted(matrix["scenarios"]) == SECOND_ROUND and len(SECOND_ROUND) == 60
+    assert len(expand_matrix({**matrix, "models": ["anthropic:test"]})) == 120
+
+
+@pytest.mark.parametrize("scenario", SECOND_ROUND)
+def test_second_round_scenarios_are_complete_and_name_no_character(scenario):
+    data = yaml.safe_load((BLEND / "scenarios" / f"{scenario}.yaml").read_text(encoding="utf-8"))
+    assert data["id"] == scenario and scenario.startswith(data["agent"] + "-")
+    assert data["tests"].strip() and data["good_judgment"].strip()
+    assert not any(name in " ".join((data["tests"], data["message"], data["good_judgment"])) for name in NAMES)
+    prompt = build_prompt(ROOT, {"condition": "agent-no-names", "scenario": scenario})
+    assert prompt.endswith(data["message"].strip() + "\n") and data["good_judgment"].strip() not in prompt
 
 
 def test_agent_scenario_cannot_escape_root():

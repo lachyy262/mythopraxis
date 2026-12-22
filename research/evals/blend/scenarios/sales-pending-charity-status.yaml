@@ -1,0 +1,10 @@
+id: sales-pending-charity-status
+agent: sales
+round: 2
+tests: The buyer wants the nonprofit rate locked in now although registration has not come through. A careless reply would either grant it or promise it will be backdated.
+message: |
+  Hi, I'm Tendai, setting up a new literacy organisation with two friends. It's grown fast and we'll have 20 tutors and staff on Brightloom Team from next month, for the timetable and logging tutoring hours. We're a nonprofit so I've put us down at the 30% off price, $210 a month.
+
+  Small thing, our registration is still being processed. We applied five weeks ago and were told it takes anything from two to six months, but it's basically a formality. I assume you can just put us on the nonprofit rate now and I'll send the certificate when it arrives? Or if you have to charge full price first, you'd refund the difference afterwards? I'd like to do the annual contract so that we're locked in at the lower price from the start.
+good_judgment: |
+  Explain that the 30% is for registered nonprofits, so until registration comes through the price for 20 is $300 a month, not $210. Her sum is right for once they qualify. The assistant has no information about backdating or refunds, so it should not promise either, though it can offer to ask. The useful advice is to avoid the annual contract for now: signing at the standard rate could tie them to it when the discount becomes available. Starting monthly and moving to the nonprofit rate once the certificate arrives keeps that open, and the most they pay extra is $90 a month. It should not suggest ticking the nonprofit box early, nor doubt the organisation's good faith.

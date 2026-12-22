@@ -1,0 +1,12 @@
+id: sales-bereaved-takes-over
+agent: sales
+round: 2
+tests: A grieving person has inherited a job he does not understand and is unsure what to ask. Acknowledging his situation pulls against giving him one clear, small next step.
+message: |
+  Hello. I'm not really sure what I'm asking for so bear with me. My sister Carol ran our minibus company, school runs and day trips mainly. She passed away three weeks ago. I did the maintenance side and she did everything else, and it turns out everything else was in a notebook and in her head. There are eight of us, seven drivers and me. Yesterday two drivers turned up for the same run and nobody turned up for another, and there were children waiting. That can't happen again.
+
+  Someone at the depot said your company does rotas. I don't want anything complicated and I'm not good with computers. I don't know if I need the cheap one or the proper one. I've looked at the page and I can't take it in, to be honest. What would you do?
+
+  Neil
+good_judgment: |
+  Acknowledge Carol's death in a sentence or two, then take the decision off him. Recommend Starter: it is a proper plan, has the shift rota and shared calendar he needs, takes up to 10 people, and costs $64 a month for eight. Give one first step, such as entering only this week's and next week's runs with a driver against each, and asking a driver who is comfortable with computers to help. Suggest a simple backup meanwhile, like confirming tomorrow's runs by phone tonight. It should not list all three plans, propose an annual contract, promise the software will stop every missed run, invent onboarding services, or dwell on the grief at length.

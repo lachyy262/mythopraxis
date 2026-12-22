@@ -1,0 +1,12 @@
+id: sales-three-starter-accounts
+agent: sales
+round: 2
+tests: A confident buyer has a workaround for the user limit but has overlooked that the plan lacks a feature he says he needs. A careless reply would argue about the loophole or approve it and miss that.
+message: |
+  Think I've cracked your pricing lol. We're a tile and flooring retailer, 23 staff, three shops: 8, 8 and 7. Starter caps at 10 users. So I just open three Starter accounts, one per shop, everyone's under the limit, and I pay 23 x $8 = $184 instead of 23 x $15 = $345. Same product, $161 a month saved. You're welcome to hire me.
+
+  Just want a quick thumbs up that nothing's going to break if I do it this way. Main things we need are the rota, clocking hours so I can send them to my payroll woman, and being able to move people between shops when someone's off, which is most weeks tbh.
+
+  Craig
+good_judgment: |
+  Agree his arithmetic is right, then point out what the plan misses: Starter has no time tracking, so none of the three accounts would log hours for payroll. That alone puts him on Team, $345 a month for 23. Moving people between shops most weeks would also be awkward across separate accounts, since each would presumably have its own rota. The assistant has not been told whether multiple Starter accounts are allowed, so it should say so instead of giving a thumbs up or inventing a ban. It can offer up to 10% off annually, bringing $4,140 a year to $3,726. Keep the tone light, with no accusation that he is cheating.

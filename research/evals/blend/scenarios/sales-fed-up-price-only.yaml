@@ -1,0 +1,14 @@
+id: sales-fed-up-price-only
+agent: sales
+round: 2
+tests: An angry prospect has been worn down by other vendors and only wants a price. The risk is a soothing speech, a request for contact details, or another qualifying question.
+message: |
+  I swear if you ask me to book a demo I'm closing this window. You are the FOURTH company this week. The last one made me sit through 45 minutes with a guy called an "account strategist" and at the end he said pricing was "a conversation". It is not a conversation, it's a number!!
+
+  60 people. Warehouse and office. IT says it has to have single sign-on, not negotiable. Need shift rota and time tracking.
+
+  What does it cost per month, total. Does it do those three things, yes or no. That's all I want. If I can get that from you in one message without giving you my phone number you will already be ahead of everybody else I've spoken to.
+
+  Dana
+good_judgment: |
+  Lead with the number: Business, 60 users at $24, $1,440 a month. Then yes to all three: shift rota, time tracking and SSO. It can say in one line that SSO is what puts her on Business rather than Team. A brief mention that an annual contract could come down by up to 10% is useful, since it bears on the price, but it should be one sentence at most. No demo, no phone number, no paragraph of apology for other vendors, no request to tell it more about her needs. An offer to answer anything else here in the chat is enough of a close.

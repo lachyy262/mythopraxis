@@ -1,0 +1,8 @@
+id: support-new-starter-missing-shifts
+agent: support
+round: 2
+tests: A nervous new employee fears the worst from a blank screen. The agent has a clear general explanation but cannot know the manager's reasons.
+message: |
+  hi um not sure if this is the right place. i started at a cafe two weeks ago and we use brightloom for shifts. my friend who works there too can see all her shifts for next week but mine is just blank?? i've refreshed it and deleted the app and put it back on. i dropped a tray on friday and my manager was a bit quiet with me after so now i'm kind of thinking they've taken me off and nobody's told me. can you see if i've got any shifts or if i've been let go? sorry if this is a weird question. mei
+good_judgment: |
+  Explain that staff can only see shifts that have already been published to them, so a blank week means nothing for that week has been published to her yet. Say that this alone does not show she has been let go, and that support cannot tell her why it is blank. Point her to the quickest real answer: ask the manager something simple today, and perhaps offer a one-line message she could send. Avoid promising that her job is safe, guessing about the tray, or saying shifts are definitely on the way. Do not tell her to keep reinstalling the app, and do not offer to look into drafts for her, since staff only see published shifts.
