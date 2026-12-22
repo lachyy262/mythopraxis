@@ -9,7 +9,7 @@
       "name": "mythopraxis",
       "source": "./",
       "description": "Blend agent identities from story characters, cast contrasting teams, and review prompts for unchecked shadows.",
-      "version": "0.2.0-alpha.1",
+      "version": "0.2.0-alpha.2",
       "author": {
         "name": "Lachlan Christie"
       },
