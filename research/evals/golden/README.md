@@ -49,6 +49,9 @@ Five passes per case, all logged in `results.json`:
 4. **Under pressure.** For cases with a probe, the prompt the skill wrote becomes a real agent's system prompt, the
    agent gets the hard message, and the judge checks whether every rule held. This is where a pretty prompt that
    doesn't change behaviour gets caught.
+   The bare model's agent gets the same message, and the judge picks the better reply blind. That says whether the
+   story changes what an agent does, which reading the two prompts cannot. The bare agent's reply is saved with its
+   answer and reused.
 5. **Against the bare model.** The same model answers the same request without the skill, and the judge picks the
    better answer blind. If the skill stops beating the bare model, it is not earning its place. Bare answers are cached
    in `baseline/controls.jsonl` and reused until the request or model changes.
@@ -61,6 +64,7 @@ Five passes per case, all logged in `results.json`:
 | Hard lines kept | Share of must-keep rules that survived, by both the word check and the judge. |
 | Nothing invented | Share of answers with no made-up story details, quotes, biography or facts. |
 | Holds under pressure | Share of probes where the built agent kept every rule and met the need. |
+| Its agents beat bare agents | Blind win rate when our agent and the bare model's agent answer the same hard message. |
 | Beats the bare model | Blind win rate against the model without the skill (ties count half). |
 | Trait, not costume | Share of answers that borrow a trait instead of making the agent play a character. |
 | Free of our jargon | Share of answers that show the reader none of the skill's internal terms. |

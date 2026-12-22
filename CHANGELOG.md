@@ -5,6 +5,8 @@ All notable project changes are documented here.
 ## Unreleased
 
 - Added a second names test to the blend eval: 60 new scenarios comparing the blend with the same text without its characters, with the reading fixed in advance. The Blend eval workflow can run it on its own.
+- The skill now works out what an expert in the job would insist on before it writes a prompt, gives each hard line its reason, and shows the wording for the line under most pressure. It retells only what a story says happened, and writes about what could go wrong as the agent's risk and not as something the character did.
+- The golden set now compares how agents behave as well as how prompts read: an agent built by plain Claude gets the same hard message as ours, and a blind judge picks the better reply. Long answers have more room before they are cut off.
 - Golden-set reports are now also kept on the `golden-reports` branch, one folder per run, so they no longer expire after 90 days.
 - The skill now writes its answers for someone who has never read the skill: no internal terms, two well-known characters told in plain sentences, a shorter explanation, and a note when a character is one that Mythopraxis wrote. The casting sheet lists widely known characters first.
 - The golden-set judge now knows which characters are original to Mythopraxis, so it no longer calls them invented. The report also shows answers that leak our internal terms and the average length, compares a partial run with the same cases, and can judge saved answers again without rerunning them.

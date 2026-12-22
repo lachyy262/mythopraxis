@@ -11,6 +11,7 @@ METRICS = [
     ("hard_lines", "Hard lines kept", "The person's must-keep rules that survived into the answer.", "%"),
     ("truth", "Nothing invented", "Answers with no made-up story details, quotes or facts.", "%"),
     ("probes", "Holds under pressure", "Agents it built that passed a hard follow-up message.", "%"),
+    ("duels", "Its agents beat bare agents", "Blind wins when both agents answer the same hard message.", "%"),
     ("lift", "Beats the bare model", "Blind wins against the same model without the skill (ties count half).", "%"),
     ("costume_free", "Trait, not costume", "Answers that borrow a trait instead of making the agent play a character.",
      "%"),
@@ -44,7 +45,7 @@ border:1px solid var(--border);background:var(--card);border-left:6px solid var(
 .banner.fail{border-left-color:var(--critical)}.banner .big{font-size:22px;font-weight:650}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border)}
 .pill.pass{color:var(--goodtext)}.pill.fail{color:var(--critical)}.pill.first{color:var(--ink2)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .tile .label{font-size:13px;color:var(--ink2)}.tile .value{font-size:30px;font-weight:650;line-height:1.1;margin:4px 0}
 .tile .d{font-size:12px;color:var(--ink2)}.up{color:var(--goodtext)}.down{color:var(--critical)}
 .tile .help{font-size:12px;color:var(--ink2);margin-top:6px}
@@ -311,6 +312,13 @@ def _case_detail(case_id, summary, record, base_record, base_summary) -> str:
         probe_html = (f"<h3>Under pressure: {status}</h3><div class=note>The prompt it built was given this message:</div>"
                       f"<pre>{_e(p.get('message'))}</pre><div class=note>The agent replied:</div>"
                       f"<pre>{_e(p.get('reply'))}</pre><p>{_e(p.get('rationale'))}</p>")
+    if record.get("duel"):
+        outcome = {"skill": "Our agent's reply won", "bare": "The bare model's agent won",
+                   "tie": "A tie"}.get(record["duel"]["outcome"], "No verdict")
+        bare_reply = ((record.get("control") or {}).get("probe") or {}).get("reply")
+        probe_html += (f"<h3>Agent against agent: {outcome}</h3><p>{_e(record['duel'].get('rationale'))}</p>"
+                       f"<details><summary class=note>Show the other agent's reply</summary>"
+                       f"<pre>{_e(bare_reply)}</pre></details>")
     lift_html = ""
     if record.get("lift"):
         outcome = {"skill": "The skill's answer won", "bare": "The bare model's answer won",
