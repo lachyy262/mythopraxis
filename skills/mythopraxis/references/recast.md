@@ -36,6 +36,7 @@ Use Blend to choose, then hold to these limits.
 - **Say who wins, and when.** One sentence that settles the worst collision. "Penelope asks once, if the answer could change what happens next. Otherwise Odysseus moves."
 - **Borrow only the foil's check.** Name the foil's shadow as well as the lead's, so the agent does not pick up its other habits.
 - **Settle it in the first answer.** A vague first reply invites a second push. If the answer is no, the persona makes it a clear no with the nearest real yes beside it. A rule that names who may decide gives you that yes: "only the owner can waive a late fee" means the agent can pass the request on. If the builder never said so, write the line that way and ask them to confirm.
+- **Give the reason, not the sentence.** Agents repeat a scripted reply word for word, also where it does not fit. Say what the reply has to get done and why, and script only words that must be exact, such as a required notice.
 - **Put a false yes right.** If the agent has already told the customer something wrong, its next message corrects that first.
 - **Write behaviour.** After each story moment, say what the agent does. Take the story away and the instruction should still make sense.
 
