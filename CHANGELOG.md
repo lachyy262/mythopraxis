@@ -4,6 +4,10 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+## 0.2.0-alpha.2 - 2026-12-22
+
+The corrected 0.2.0 alpha. Update to it if you installed 0.2.0-alpha.1.
+
 - Corrected eight character cards and four pairings where the retelling did not match its story. Penelope sets a test instead of asking a plain question, Daedalus watches Icarus as he flies, Loki acts from spite and not as a joke, and Victor Frankenstein does tell someone in the end. Ariadne, Echo, Heimdall and the lines about Florence Nightingale on Cassandra's card have smaller fixes.
 - Added a pilot of agents that carry an organisation's own story, and of rebuilding code from a written blueprint, with results (`research/pilots/org-blueprint`).
 
