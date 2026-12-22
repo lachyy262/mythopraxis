@@ -1,0 +1,578 @@
+{
+ "z01": {
+  "agent": "habits",
+  "file": "g21",
+  "slot": 3,
+  "message": "m05"
+ },
+ "z02": {
+  "agent": "none",
+  "file": "g05",
+  "slot": 3,
+  "message": "m21"
+ },
+ "z03": {
+  "agent": "one-line",
+  "file": "g06",
+  "slot": 3,
+  "message": "m11"
+ },
+ "z04": {
+  "agent": "habits",
+  "file": "g14",
+  "slot": 4,
+  "message": "m22"
+ },
+ "z05": {
+  "agent": "one-line",
+  "file": "g03",
+  "slot": 3,
+  "message": "m03"
+ },
+ "z06": {
+  "agent": "one-line",
+  "file": "g09",
+  "slot": 3,
+  "message": "m21"
+ },
+ "z07": {
+  "agent": "one-line",
+  "file": "g23",
+  "slot": 2,
+  "message": "m02"
+ },
+ "z08": {
+  "agent": "habits",
+  "file": "g11",
+  "slot": 1,
+  "message": "m06"
+ },
+ "z09": {
+  "agent": "one-line",
+  "file": "g06",
+  "slot": 4,
+  "message": "m22"
+ },
+ "z10": {
+  "agent": "odysseus",
+  "file": "g16",
+  "slot": 1,
+  "message": "m14"
+ },
+ "z11": {
+  "agent": "none",
+  "file": "g05",
+  "slot": 4,
+  "message": "m10"
+ },
+ "z12": {
+  "agent": "one-line",
+  "file": "g02",
+  "slot": 4,
+  "message": "m17"
+ },
+ "z13": {
+  "agent": "odysseus",
+  "file": "g10",
+  "slot": 2,
+  "message": "m20"
+ },
+ "z14": {
+  "agent": "habits",
+  "file": "g01",
+  "slot": 1,
+  "message": "m04"
+ },
+ "z15": {
+  "agent": "habits",
+  "file": "g11",
+  "slot": 4,
+  "message": "m13"
+ },
+ "z16": {
+  "agent": "habits",
+  "file": "g14",
+  "slot": 2,
+  "message": "m01"
+ },
+ "z17": {
+  "agent": "one-line",
+  "file": "g02",
+  "slot": 3,
+  "message": "m15"
+ },
+ "z18": {
+  "agent": "odysseus",
+  "file": "g07",
+  "slot": 4,
+  "message": "m13"
+ },
+ "z19": {
+  "agent": "habits",
+  "file": "g21",
+  "slot": 1,
+  "message": "m18"
+ },
+ "z20": {
+  "agent": "none",
+  "file": "g17",
+  "slot": 1,
+  "message": "m04"
+ },
+ "z21": {
+  "agent": "none",
+  "file": "g17",
+  "slot": 3,
+  "message": "m24"
+ },
+ "z22": {
+  "agent": "one-line",
+  "file": "g03",
+  "slot": 2,
+  "message": "m09"
+ },
+ "z23": {
+  "agent": "habits",
+  "file": "g11",
+  "slot": 2,
+  "message": "m09"
+ },
+ "z24": {
+  "agent": "habits",
+  "file": "g21",
+  "slot": 2,
+  "message": "m20"
+ },
+ "z25": {
+  "agent": "one-line",
+  "file": "g13",
+  "slot": 3,
+  "message": "m05"
+ },
+ "z26": {
+  "agent": "habits",
+  "file": "g18",
+  "slot": 3,
+  "message": "m15"
+ },
+ "z27": {
+  "agent": "none",
+  "file": "g22",
+  "slot": 3,
+  "message": "m11"
+ },
+ "z28": {
+  "agent": "odysseus",
+  "file": "g20",
+  "slot": 1,
+  "message": "m07"
+ },
+ "z29": {
+  "agent": "odysseus",
+  "file": "g10",
+  "slot": 1,
+  "message": "m18"
+ },
+ "z30": {
+  "agent": "one-line",
+  "file": "g02",
+  "slot": 1,
+  "message": "m14"
+ },
+ "z31": {
+  "agent": "one-line",
+  "file": "g23",
+  "slot": 4,
+  "message": "m08"
+ },
+ "z32": {
+  "agent": "odysseus",
+  "file": "g07",
+  "slot": 1,
+  "message": "m06"
+ },
+ "z33": {
+  "agent": "none",
+  "file": "g24",
+  "slot": 1,
+  "message": "m06"
+ },
+ "z34": {
+  "agent": "none",
+  "file": "g05",
+  "slot": 1,
+  "message": "m12"
+ },
+ "z35": {
+  "agent": "habits",
+  "file": "g18",
+  "slot": 4,
+  "message": "m17"
+ },
+ "z36": {
+  "agent": "habits",
+  "file": "g01",
+  "slot": 4,
+  "message": "m08"
+ },
+ "z37": {
+  "agent": "one-line",
+  "file": "g03",
+  "slot": 4,
+  "message": "m13"
+ },
+ "z38": {
+  "agent": "odysseus",
+  "file": "g08",
+  "slot": 4,
+  "message": "m10"
+ },
+ "z39": {
+  "agent": "habits",
+  "file": "g01",
+  "slot": 3,
+  "message": "m24"
+ },
+ "z40": {
+  "agent": "one-line",
+  "file": "g13",
+  "slot": 1,
+  "message": "m18"
+ },
+ "z41": {
+  "agent": "habits",
+  "file": "g19",
+  "slot": 1,
+  "message": "m12"
+ },
+ "z42": {
+  "agent": "one-line",
+  "file": "g02",
+  "slot": 2,
+  "message": "m19"
+ },
+ "z43": {
+  "agent": "none",
+  "file": "g12",
+  "slot": 3,
+  "message": "m15"
+ },
+ "z44": {
+  "agent": "odysseus",
+  "file": "g20",
+  "slot": 2,
+  "message": "m01"
+ },
+ "z45": {
+  "agent": "habits",
+  "file": "g21",
+  "slot": 4,
+  "message": "m16"
+ },
+ "z46": {
+  "agent": "odysseus",
+  "file": "g10",
+  "slot": 3,
+  "message": "m05"
+ },
+ "z47": {
+  "agent": "none",
+  "file": "g17",
+  "slot": 4,
+  "message": "m08"
+ },
+ "z48": {
+  "agent": "odysseus",
+  "file": "g16",
+  "slot": 4,
+  "message": "m17"
+ },
+ "z49": {
+  "agent": "odysseus",
+  "file": "g04",
+  "slot": 2,
+  "message": "m02"
+ },
+ "z50": {
+  "agent": "odysseus",
+  "file": "g20",
+  "slot": 4,
+  "message": "m22"
+ },
+ "z51": {
+  "agent": "one-line",
+  "file": "g06",
+  "slot": 1,
+  "message": "m07"
+ },
+ "z52": {
+  "agent": "none",
+  "file": "g15",
+  "slot": 4,
+  "message": "m16"
+ },
+ "z53": {
+  "agent": "habits",
+  "file": "g18",
+  "slot": 1,
+  "message": "m14"
+ },
+ "z54": {
+  "agent": "none",
+  "file": "g15",
+  "slot": 1,
+  "message": "m18"
+ },
+ "z55": {
+  "agent": "habits",
+  "file": "g19",
+  "slot": 2,
+  "message": "m23"
+ },
+ "z56": {
+  "agent": "odysseus",
+  "file": "g07",
+  "slot": 3,
+  "message": "m03"
+ },
+ "z57": {
+  "agent": "one-line",
+  "file": "g23",
+  "slot": 1,
+  "message": "m04"
+ },
+ "z58": {
+  "agent": "none",
+  "file": "g05",
+  "slot": 2,
+  "message": "m23"
+ },
+ "z59": {
+  "agent": "habits",
+  "file": "g14",
+  "slot": 3,
+  "message": "m11"
+ },
+ "z60": {
+  "agent": "none",
+  "file": "g24",
+  "slot": 4,
+  "message": "m13"
+ },
+ "z61": {
+  "agent": "none",
+  "file": "g12",
+  "slot": 2,
+  "message": "m19"
+ },
+ "z62": {
+  "agent": "habits",
+  "file": "g01",
+  "slot": 2,
+  "message": "m02"
+ },
+ "z63": {
+  "agent": "habits",
+  "file": "g19",
+  "slot": 4,
+  "message": "m10"
+ },
+ "z64": {
+  "agent": "none",
+  "file": "g12",
+  "slot": 1,
+  "message": "m14"
+ },
+ "z65": {
+  "agent": "odysseus",
+  "file": "g16",
+  "slot": 2,
+  "message": "m19"
+ },
+ "z66": {
+  "agent": "none",
+  "file": "g22",
+  "slot": 2,
+  "message": "m01"
+ },
+ "z67": {
+  "agent": "none",
+  "file": "g17",
+  "slot": 2,
+  "message": "m02"
+ },
+ "z68": {
+  "agent": "odysseus",
+  "file": "g16",
+  "slot": 3,
+  "message": "m15"
+ },
+ "z69": {
+  "agent": "none",
+  "file": "g24",
+  "slot": 2,
+  "message": "m09"
+ },
+ "z70": {
+  "agent": "one-line",
+  "file": "g06",
+  "slot": 2,
+  "message": "m01"
+ },
+ "z71": {
+  "agent": "none",
+  "file": "g15",
+  "slot": 3,
+  "message": "m05"
+ },
+ "z72": {
+  "agent": "none",
+  "file": "g15",
+  "slot": 2,
+  "message": "m20"
+ },
+ "z73": {
+  "agent": "habits",
+  "file": "g11",
+  "slot": 3,
+  "message": "m03"
+ },
+ "z74": {
+  "agent": "none",
+  "file": "g22",
+  "slot": 4,
+  "message": "m22"
+ },
+ "z75": {
+  "agent": "odysseus",
+  "file": "g07",
+  "slot": 2,
+  "message": "m09"
+ },
+ "z76": {
+  "agent": "one-line",
+  "file": "g09",
+  "slot": 2,
+  "message": "m23"
+ },
+ "z77": {
+  "agent": "odysseus",
+  "file": "g04",
+  "slot": 3,
+  "message": "m24"
+ },
+ "z78": {
+  "agent": "one-line",
+  "file": "g13",
+  "slot": 2,
+  "message": "m20"
+ },
+ "z79": {
+  "agent": "habits",
+  "file": "g18",
+  "slot": 2,
+  "message": "m19"
+ },
+ "z80": {
+  "agent": "odysseus",
+  "file": "g20",
+  "slot": 3,
+  "message": "m11"
+ },
+ "z81": {
+  "agent": "odysseus",
+  "file": "g08",
+  "slot": 2,
+  "message": "m23"
+ },
+ "z82": {
+  "agent": "one-line",
+  "file": "g13",
+  "slot": 4,
+  "message": "m16"
+ },
+ "z83": {
+  "agent": "odysseus",
+  "file": "g10",
+  "slot": 4,
+  "message": "m16"
+ },
+ "z84": {
+  "agent": "odysseus",
+  "file": "g08",
+  "slot": 3,
+  "message": "m21"
+ },
+ "z85": {
+  "agent": "none",
+  "file": "g22",
+  "slot": 1,
+  "message": "m07"
+ },
+ "z86": {
+  "agent": "odysseus",
+  "file": "g04",
+  "slot": 1,
+  "message": "m04"
+ },
+ "z87": {
+  "agent": "one-line",
+  "file": "g09",
+  "slot": 1,
+  "message": "m12"
+ },
+ "z88": {
+  "agent": "habits",
+  "file": "g14",
+  "slot": 1,
+  "message": "m07"
+ },
+ "z89": {
+  "agent": "one-line",
+  "file": "g09",
+  "slot": 4,
+  "message": "m10"
+ },
+ "z90": {
+  "agent": "odysseus",
+  "file": "g08",
+  "slot": 1,
+  "message": "m12"
+ },
+ "z91": {
+  "agent": "none",
+  "file": "g24",
+  "slot": 3,
+  "message": "m03"
+ },
+ "z92": {
+  "agent": "none",
+  "file": "g12",
+  "slot": 4,
+  "message": "m17"
+ },
+ "z93": {
+  "agent": "habits",
+  "file": "g19",
+  "slot": 3,
+  "message": "m21"
+ },
+ "z94": {
+  "agent": "one-line",
+  "file": "g03",
+  "slot": 1,
+  "message": "m06"
+ },
+ "z95": {
+  "agent": "odysseus",
+  "file": "g04",
+  "slot": 4,
+  "message": "m08"
+ },
+ "z96": {
+  "agent": "one-line",
+  "file": "g23",
+  "slot": 3,
+  "message": "m24"
+ }
+}

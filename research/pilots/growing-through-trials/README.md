@@ -2,7 +2,7 @@
 
 The loop being tested: **cast** a character, **try** the agent where that character is weak, **reveal** how it broke, and let it **remember**. Two parts of that loop are guesses, and this pilot tests both.
 
-This page was committed before anything was written or run. Results are in [results.md](results.md).
+This page was committed before anything was written or run. Results are in [results.md](results.md). The scripts make no model calls. `python sessions.py` runs from the data saved here; the `study` scripts prepare and tally a run in a working folder.
 
 ## Study 1: does an agent fail like its character?
 
