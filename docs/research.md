@@ -108,9 +108,22 @@ Other limits:
 - **The prompts, scenarios and judging notes were written together,** so the notes may favour the blend's style.
 - **Blend replies ran a little longer and warmer.** The judge was told to ignore length, but that bias is hard to remove.
 
-### What is still open
+### Do the cards and lists help?
 
-A [follow-up](../research/evals/blend/README.md) adds plain lists, prompts built from the character cards and three new scenarios. Those results are not written up here yet. They will be added whichever way they go.
+The [first full run](https://github.com/lachyy262/mythopraxis/actions/runs/51156111463) also tested prompts built from the [character cards](character-cards.md), and the hand-written blend with plain lists added. It used the same six scenarios and three new ones, three replies each. **The card-built prompts did not beat the rules list overall, and adding lists made the blend's replies less liked by the AI judge.** No pass mark was set for these three comparisons.
+
+| Comparison (first against second) | Scenarios won, of 9 | Verdicts, of 27 |
+|---|---|---|
+| Card-built prompt against rules | 4 to 5 | 12 to 15 |
+| Hand-written blend against card-built prompt | 7 to 2 | 20 to 7 |
+| Blend against blend with lists | 6 to 3 | 16 to 11 |
+
+- **Code review decided it.** The judge gave all nine code review pairs to rules over the cards, and all nine to the plain blend over the blend with lists. In sales and support the cards led rules 12 to 6, and the lists led the plain blend 11 to 7.
+- **The lists did what they are for.** In simple text checks for required steps and hard limits, the blend with lists passed all 105. The card-built prompts passed 104, rules 100 and the plain blend 96. Eight of the plain blend's nine misses were a closing verdict line that its prompt never asks for.
+- **The plain blend broke down on one scenario.** Asked to change billing while the account owner was away, all three of its replies hinted at a way round that the facts do not support. It lost that scenario to every version it was compared with. The prompts with lists did better there.
+- **The rules list barely beat no guidance.** A prompt with only a job line and the facts won 4 of 9 scenarios from the rules, and 3 of 9 from the blend. Both comparisons missed the mark of 7 set beforehand, so we cannot say how much either kind of guidance adds.
+
+The limits above apply here too. The cards and lists were also written with the first six scenarios in view, and on the three new ones the cards won 1 of 3 scenarios from rules.
 
 ### Do the characters matter?
 

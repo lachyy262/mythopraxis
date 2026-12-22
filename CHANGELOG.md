@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Published the card and list results from the first full blend run: card-built prompts won 4 of 9 scenarios from a rules list, and plain lists made required steps reliable but lost ground in code review.
 - Published both names tests: the characters led the same advice without them 6 to 3 and then 36 to 24, one short of the mark each time, so whether they help is still open.
 - The Blend eval workflow now keeps its results on the `blend-reports` branch, and the judge shows each version first equally often.
 - Rebuilt the README as a set of drawn scenes, one for each story and the job it helps with. The longer explanations moved to a new guide (`docs/guide.md`), and two agents built from characters outside the corpus, Hokusai and Plato, are printed in full (`docs/bring-your-own.md`).
