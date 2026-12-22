@@ -86,6 +86,7 @@ Counted this way nothing passes, including the report memory. With so few sessio
 - Everything was written, answered and judged by Claude models, and all the replies come from Haiku. No person has checked the scores.
 - The runs were subagents in a coding tool, which adds its own instructions and some notes about this project.
 - Study 3 was meant to group its messages differently the second time. By chance the two runs used the same two groups in a different order.
+- The studies used the character cards as they stood in 0.2.0-alpha.1. Some, including Penelope's, were corrected in 0.2.0-alpha.2, so preparing a run again gives slightly different prompts.
 - P-values are one-sided and are not corrected for the number of comparisons.
 - The judges agreed on whether a reply clearly failed in 237 of 240 scores in study 1, 282 of 288 in study 2, 64 of 64 in study 3, 90 of 96 in study 4 and 176 of 192 in study 5.
 

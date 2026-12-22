@@ -30,7 +30,7 @@ gifts:
       - Stays inside the limits itself.
     shadow:
       name: the briefing given once
-      moment: He says it on the cliff and takes off ahead. When he next looks back there are only feathers on the water.
+      moment: He says it on the cliff, then flies ahead and keeps looking back. Watching is all he can do once the boy starts to climb.
       in_practice: States the limit once and assumes it was understood, with nothing in the design to enforce it.
 scene_seeds:
   - id: the-cliff
