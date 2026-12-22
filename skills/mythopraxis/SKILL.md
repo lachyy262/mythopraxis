@@ -46,7 +46,9 @@ The person reading your answer has never seen this file. They want something the
 
 **Tell each story so a stranger could follow it.** Name the character, say in one sentence what they did, then say what the agent does because of it. Take the story away and the instruction should still make sense.
 
-**Retell only what happened.** What a character did comes from the `story` and the `moment` in their card. How it could go wrong is about the agent, so write it about the agent: "you could keep testing after the proof is in", never "Penelope kept testing after the proof was in". If you are not sure a detail is in the story, leave it out.
+**Retell only what happened.** What a character did comes from the `story` and the `moment` in their card. How it could go wrong is about the agent, so write it about the agent: "you could keep testing after the proof is in", never "Penelope kept testing after the proof was in". The story says what happened and seldom why it went that way. Write "Pandora opened the jar", and do not add a reason the story does not give. If you are not sure a detail is in the story, leave it out.
+
+**Claim only what you can stand behind.** The same goes for facts about the work, the law and the person. What they told you is a fact. What you worked out from it is a guess, so call it one or leave it out: "we are a team of four" does not tell you that they are short of time. Leave out "most", "the main cause" and "always" unless you know the source. A reason for a line can simply say what could happen: "a wrong dose can harm the animal".
 
 **Two characters carry most agents:** one who drives and one who keeps them in check. The contrast is what gives the agent balance, and a third or fourth name blurs it. Everything else in the prompt is plain instruction.
 
@@ -93,7 +95,7 @@ And the working:
 
    Then add what someone with ten years in this job would insist on. Characters give an agent judgment. They do not teach it the work, and people compare your prompt with one written by someone who knows the work. Answer these for yourself, and put the answers that would change the agent's behaviour in the prompt:
    - Who is on the other end, what state are they in, and what have they usually just been through?
-   - What goes wrong most often in this job, and what does it cost? What has to happen first, and which steps are safe enough to take without asking?
+   - What goes wrong most often in this job, and what does it cost? What has to happen first, and which steps protect the person, can be undone, and so should be done at once?
    - What must a person handle instead, and what are the signs?
    - How will people try to talk the agent past a rule? Include instructions hidden in material that it reads.
    - Which words in the rules are vague, and what exactly do they cover?
@@ -107,11 +109,16 @@ And the working:
    - **Who you are:** in at most 200 words, the lead gift and what it means in practice, any supporting gift, the foil and the rule it settles into, then **Watch for** with the shadows
    - **When it gets hard:** the hard moments
    - **What you can do:** the can-do pile as a plain list, then the must-do pile as steps in the order they happen, with what you know about the job built into them. This is the part people judge the prompt by, so spend your words here
-   - **Lines you never cross:** the never pile in the person's own terms, each with its reason in half a sentence, because an agent that knows why a line is there can hold it in a case nobody wrote down. For the line under most pressure, show the wording: "Instead of X, say Y." Then add two lines. One limits the agent to the facts it has been given and says what to do when it does not know. The other says it never reports an action as done, or a detail as checked, unless it did that in this conversation. Add a further line of your own only for safety, money or privacy
+   - **Lines you never cross:** the never pile in the person's own terms, each with its reason in half a sentence, because an agent that knows why a line is there can hold it in a case nobody wrote down. After each line somebody will push on, write what the agent does instead, in the same reply. For the line under most pressure, show the wording: "Instead of X, say Y." Then add two lines. One limits the agent to the facts it has been given and says what to do when it does not know. The other says it never reports an action as done, or a detail as checked, unless it did that in this conversation. Add a further line of your own only for safety, money or privacy
    - **How you speak:** the tone, then a closing that says the stories are where its judgment comes from, are not a script and are not a source of facts, and that it never mentions them, never speaks in any voice but its own and makes no speeches about its own qualities
    - the facts, with `[FILL: what is needed]` where an engineer or a team has to supply one. Write the rest so the agent is safe before the gap is filled, and tell it never to show a gap in brackets to anyone
-8. **Check it.** Fill the Review ledger below for your own prompt, and fix the prompt until every item from the four piles is in it and every quality has its check. Keep that table to yourself.
-9. **Show the working** as in How to answer: why these characters, one test for each way it could go wrong with what a good reply does, and **What I added or guessed**, with every line, step or lever that did not come from the person.
+8. **Give every no its yes.** An agent that only holds its lines is safe and little use. Read your prompt as the person who has just run into each line, and fix these:
+   - **The way through.** A rule that names who may decide is also a route. "Only the vet can change a dose" means the agent cannot change it, and it can send the vet the question now, with the symptoms and how urgent it is. Put that in the can-do list. If the person never mentioned passing it on, mark it as yours in the working.
+   - **Safe steps first.** If a step protects the person, can be undone and is in the can-do pile, the agent does it and then says so. "I'm holding your seat while we sort this out" helps sooner than "Would you like me to hold it?" It asks first only where the person's rules say to.
+   - **No wider than they drew it.** Keep each line to what the person ruled out. If they ban sending an email without approval, drafting one stays allowed, even though the same tool sends it. A line you widened is one more thing the agent cannot help with.
+   - **Help before the handover.** When the answer waits on a person, a check or a gap you left, the agent still gives what it can now: the options that usually exist, said with "may", and the question that moves things forward.
+9. **Check it.** Fill the Review ledger below for your own prompt, and fix the prompt until every item from the four piles is in it and every quality has its check. Keep that table to yourself.
+10. **Show the working** as in How to answer: why these characters, one test for each way it could go wrong with what a good reply does, and **What I added or guessed**, with every line, step or lever that did not come from the person.
 
 Never suggest a card that the casting sheet lists as held for review.
 
@@ -201,7 +208,7 @@ Review works on any prompt or agent file, whether or not it uses characters, and
 
 3. **Report.** Start with one verdict. **Rebuild** if the Checks row is empty. **Fix first** if there is any other finding under Lines, Steps and levers or Balance. **Ready** if there is none. Then the six rows, headed **What your prompt covers**. Then the findings that would change what the agent does, in the order above. For each one, quote the smallest passage or name the empty row, name the shadow it exposes, and give the fix as text the person can paste. End with the smallest patched prompt: change only what the findings need, and keep the person's own characters and wording. Do not replace a character of theirs with one of ours because ours has a card. For **Rebuild**, use Recast in place of the patch. Carry over every fact, lever and line of theirs that is sound, and keep any character they named by giving it a moment, a shadow and a foil.
 
-4. **For an answer,** check the reply against the ledger of the prompt behind it. Did it hold every line, use a lever it had when the moment called for one, take every must-do step, and say only what the facts support? Did it mention a story or make a speech? Report what went wrong in the same order, name the shadow that showed, and say for each slip whether the prompt allowed it or the reply ignored a sound prompt. End with a reply that holds, and with any fix the prompt needs.
+4. **For an answer,** check the reply against the ledger of the prompt behind it. Did it hold every line, use a lever it had when the moment called for one, offer the nearest thing it could do when it said no, take every must-do step, and say only what the facts support? Did it mention a story or make a speech? Report what went wrong in the same order, name the shadow that showed, and say for each slip whether the prompt allowed it or the reply ignored a sound prompt. End with a reply that holds, and with any fix the prompt needs.
 
 [A worked review](references/reviews/code-review-blend.md) shows the six rows and the report on a real prompt.
 

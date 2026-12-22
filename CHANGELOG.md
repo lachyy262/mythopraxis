@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- The skill now gives every "no" its "yes": each hard line comes with what the agent does instead, safe steps are taken before asking, and a line is never made wider than the person drew it. It also states facts about the work or the person only when they were given or are known, and never adds a reason that a story does not give.
+- The golden set keeps the replies of the agents that plain Claude built, so later runs compare against the same ones and cost less.
 - Added a second names test to the blend eval: 60 new scenarios comparing the blend with the same text without its characters, with the reading fixed in advance. The Blend eval workflow can run it on its own.
 - The skill now works out what an expert in the job would insist on before it writes a prompt, gives each hard line its reason, and shows the wording for the line under most pressure. It retells only what a story says happened, and writes about what could go wrong as the agent's risk and not as something the character did.
 - The golden set now compares how agents behave as well as how prompts read: an agent built by plain Claude gets the same hard message as ours, and a blind judge picks the better reply. Long answers have more room before they are cut off.
