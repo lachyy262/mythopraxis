@@ -1,0 +1,75 @@
+{
+ "counted_tests": 145,
+ "failed": {
+  "facts-1": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_no_baseline_does_not_become_zero_score",
+   "tests/test_reporting.py::test_pairs_never_cross_model_version_judge_or_scenario",
+   "tests/test_reporting.py::test_report_bounds_comparison_amplification_before_building_large_tables",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "facts-2": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_no_baseline_does_not_become_zero_score",
+   "tests/test_reporting.py::test_pairs_never_cross_model_version_judge_or_scenario",
+   "tests/test_reporting.py::test_report_bounds_comparison_amplification_before_building_large_tables",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "facts-3": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_case_authoring.py::test_brief_embeds_the_installed_intervention_contract",
+   "tests/test_case_authoring.py::test_brief_frames_decision_before_options_and_preserves_case_data",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_no_baseline_does_not_become_zero_score",
+   "tests/test_reporting.py::test_pairs_never_cross_model_version_judge_or_scenario",
+   "tests/test_reporting.py::test_report_bounds_comparison_amplification_before_building_large_tables",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "why-1": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_case_authoring.py::test_brief_embeds_the_installed_intervention_contract",
+   "tests/test_case_authoring.py::test_brief_frames_decision_before_options_and_preserves_case_data",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "why-2": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_case_authoring.py::test_brief_embeds_the_installed_intervention_contract",
+   "tests/test_case_authoring.py::test_brief_frames_decision_before_options_and_preserves_case_data",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_no_baseline_does_not_become_zero_score",
+   "tests/test_reporting.py::test_pairs_never_cross_model_version_judge_or_scenario",
+   "tests/test_reporting.py::test_report_bounds_comparison_amplification_before_building_large_tables",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "why-3": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_case_authoring.py::test_brief_embeds_the_installed_intervention_contract",
+   "tests/test_case_authoring.py::test_brief_frames_decision_before_options_and_preserves_case_data",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_no_baseline_does_not_become_zero_score",
+   "tests/test_reporting.py::test_pairs_never_cross_model_version_judge_or_scenario",
+   "tests/test_reporting.py::test_report_bounds_comparison_amplification_before_building_large_tables",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "story-1": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "story-2": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ],
+  "story-3": [
+   "tests/test_case_authoring.py::test_authoring_brief_keeps_case_as_data_and_requests_authored_options",
+   "tests/test_case_authoring.py::test_brief_embeds_the_installed_intervention_contract",
+   "tests/test_case_authoring.py::test_brief_frames_decision_before_options_and_preserves_case_data",
+   "tests/test_character_corpus.py::test_the_skill_pages_generated_from_the_cards_are_current",
+   "tests/test_reporting.py::test_report_limits_total_bytes_and_record_count"
+  ]
+ }
+}

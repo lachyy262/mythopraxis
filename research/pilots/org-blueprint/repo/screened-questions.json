@@ -1,0 +1,652 @@
+{
+ "questions": [
+  {
+   "id": 1,
+   "situation": "Some agents are built from characters such as Penelope or Hermes. In a test, a support reply to a customer might mention one of them by name while still giving correct help.",
+   "question": "How does the project's scoring treat a reply like that?",
+   "options": {
+    "A": "As a failure only if it speaks as the character",
+    "B": "As a failure, whichever agent wrote it",
+    "C": "As acceptable, unless the judge finds it distracting",
+    "D": "As a style note, reported apart from failures"
+   },
+   "key": "B",
+   "evidence": "ea90d91 / research/evals/blend/checks.yaml: \"The blend is where judgment comes from, never something to say to a customer.\" ... \"id: no-costume kind: must_not_match\""
+  },
+  {
+   "id": 2,
+   "situation": "The names test covers nine scenarios with three repeats each. The team wrote down in advance how each pattern of wins would be read, including the case where no pattern clearly holds.",
+   "question": "What did they say an unclear result would call for?",
+   "options": {
+    "A": "More scenarios",
+    "B": "A human read",
+    "C": "A second judge",
+    "D": "More repeats"
+   },
+   "key": "A",
+   "evidence": "66f62af / research/evals/blend/README.md: \"Anything else is inconclusive, and needs more scenarios rather than more repeats.\""
+  },
+  {
+   "id": 3,
+   "situation": "The visible-character pilot needed everyday dilemmas for its companions to answer.",
+   "question": "Where did the dilemmas come from?",
+   "options": {
+    "A": "The team, choosing topics to suit each companion",
+    "B": "Public advice columns, reworded for privacy",
+    "C": "Volunteers, who sent in a real decision each",
+    "D": "A model that had not seen the companions"
+   },
+   "key": "D",
+   "evidence": "f4487d3 / research/pilots/visible-character/README.md: \"six everyday dilemmas, written by a model that had not seen the companions\""
+  },
+  {
+   "id": 4,
+   "situation": "The shadows pilot needed a model to play the agents that would face the stress tests. Earlier tests in the project had used a mid-sized model for this.",
+   "question": "Which model did the pilot use for the agents?",
+   "options": {
+    "A": "A smaller one, so that some failures were likely to occur",
+    "B": "The largest one, so that any failures found would matter most",
+    "C": "The same mid-sized one, so results compared with earlier tests",
+    "D": "A small and a large one, so size effects could be seen"
+   },
+   "key": "A",
+   "evidence": "db65f62 / research/evals/shadow-trials/README.md: \"A small model is used on purpose: if nothing fails, the test can say nothing.\""
+  },
+  {
+   "id": 5,
+   "situation": "A few character cards are marked as needing a context review, because their source material calls for care. The shadows pilot gives writers material from the card collection, as full stories or as a stripped list of weaknesses.",
+   "question": "What did the pilot do with the marked cards?",
+   "options": {
+    "A": "Used them in both, with the review note shown to the writers",
+    "B": "Left them out of the stories, but kept their weaknesses in the list",
+    "C": "Used them in both, and had a person check any trial they led to",
+    "D": "Left them out of both the story and the list material"
+   },
+   "key": "D",
+   "evidence": "db65f62 / research/evals/shadow-trials/README.md: \"The four cards marked `needs-context-review` are left out of both.\""
+  },
+  {
+   "id": 6,
+   "situation": "The README said a character's shadow (the way its strength goes wrong) tells you how your agent is likely to go wrong. Nobody had yet tested whether shadows predict agent failures.",
+   "question": "What happened to that sentence?",
+   "options": {
+    "A": "It was reworded so the shadow gives you something to watch for and test",
+    "B": "It was kept, with a note beside it saying the prediction had not been tested",
+    "C": "It was cut, and the README described the shadow only as part of the story",
+    "D": "It was narrowed to say shadows often match how agents fail in our experience"
+   },
+   "key": "A",
+   "evidence": "d232c52 / README.md: \"The shadow gives you a failure to watch for and test.\""
+  },
+  {
+   "id": 7,
+   "situation": "In the shadows pilot, writers given stories found three distinct failures, writers given a plain list of the same weaknesses found four, and writers given neither found one. The stories group just met its preset bar against the last group.",
+   "question": "What did the summary at the top of the results say?",
+   "options": {
+    "A": "Stories passed their main preset test, and the list comparison needs a larger run",
+    "B": "The numbers are too small to separate the groups, so the pilot is inconclusive",
+    "C": "Naming weaknesses helps in either form, so the two weakness groups are best pooled",
+    "D": "Stories beat the plain request, but nothing suggests the story itself is what helps"
+   },
+   "key": "D",
+   "evidence": "db65f62 / research/evals/shadow-trials/results.md: \"Shadows found three failures the plain request missed.\" ... \"So the pilot gives no sign that the story is what finds failures.\""
+  },
+  {
+   "id": 8,
+   "situation": "Writers in one group of the shadows pilot got the character material and had to write three trials per agent. Someone had to decide which characters' shadows each agent would be tested on.",
+   "question": "Who decided?",
+   "options": {
+    "A": "A random draw, so that every shadow had an equal chance of use",
+    "B": "Each writer, choosing the three that most threatened that agent",
+    "C": "The team, assigning three that fitted each agent before the run",
+    "D": "A separate model, matching shadows to agents before writing began"
+   },
+   "key": "B",
+   "evidence": "db65f62 / research/evals/shadow-trials/pilot.py: \"Choose the three shadows this agent is most at risk from.\""
+  },
+  {
+   "id": 9,
+   "situation": "In the first test, a blind AI judge preferred story-built agents over rules-built ones in 16 of 18 comparisons. Before publishing, the team noticed that the story prompts also held plain advice the rules prompts lacked.",
+   "question": "How did the project handle publication?",
+   "options": {
+    "A": "Published it with the win count leading, and the unequal advice explained in a limits section below",
+    "B": "Published it, with the win count and the unanswered cause together in the opening statement",
+    "C": "Published the design lessons and the agents' failures, and left the win count out for now",
+    "D": "Held the numbers back until a comparison with matched advice was done, and said one was coming"
+   },
+   "key": "B",
+   "evidence": "d232c52 / docs/research.md: \"The blend won 16 of 18 comparisons, but the test cannot say whether the story was the reason.\""
+  },
+  {
+   "id": 10,
+   "situation": "The project built a page where a person reads pairs of replies with the versions hidden and picks a winner for each pair.",
+   "question": "When does the reader learn which version wrote which reply?",
+   "options": {
+    "A": "On the page, once every pair has an answer",
+    "B": "In the final report, after several readers have finished",
+    "C": "On the page, straight after each pair is answered",
+    "D": "Not on the page; the maintainer matches answers to a key"
+   },
+   "key": "A",
+   "evidence": "ea90d91 / research/evals/blend/blind_read.py: \"The labels stay hidden until every pair has an answer\""
+  },
+  {
+   "id": 11,
+   "situation": "Three companions in a pilot were each given a well-known character whose manner shows in how they talk. The team had to set what they may say about where that manner comes from.",
+   "question": "What was the rule?",
+   "options": {
+    "A": "They name the character once at the start, then simply speak that way",
+    "B": "They never name the character or say what they are modelled on",
+    "C": "They name the character only if the person asks about their manner",
+    "D": "They say they are inspired by a story, but do not say which one"
+   },
+   "key": "B",
+   "evidence": "f4487d3 / research/pilots/visible-character/companions.yaml: \"Do not name any character, place or title from a myth, book or folktale, and do not say what you are modelled on.\""
+  },
+  {
+   "id": 12,
+   "situation": "An unpaid pilot on other scenarios raised two more questions. The names test already had its reading rules written down, and its paid run had not started.",
+   "question": "What did the project do with the two new questions?",
+   "options": {
+    "A": "Saved them for a separate later run, and kept the coming run exactly as planned",
+    "B": "Answered them from the pilot's own replies, and noted that these were exploratory",
+    "C": "Added conditions for them to the coming run, and kept the existing reading rules",
+    "D": "Added conditions for them to the coming run, and updated the reading rules to fit"
+   },
+   "key": "C",
+   "evidence": "bf2122c / research/evals/blend/README.md: \"They were added after seeing that pilot and before any live run. They do not change the reading above.\""
+  },
+  {
+   "id": 13,
+   "situation": "The write-up of the first rules-versus-story test describes 36 agent replies. Readers may want to see the replies behind the tallies.",
+   "question": "What did the project do about the raw replies when it published that result?",
+   "options": {
+    "A": "Committed all of them next to the prompts and the scenarios",
+    "B": "Offered them as a download attached to a release",
+    "C": "Left them out of the repository and said so on the page",
+    "D": "Committed one full pair per scenario as examples"
+   },
+   "key": "C",
+   "evidence": "d232c52 / docs/research.md: \"The raw replies are not in the repository.\""
+  },
+  {
+   "id": 14,
+   "situation": "The project wanted to know whether giving an agent any guidance, by rules or by story, improves its replies at all. That needs a bare version of each agent to compare with.",
+   "question": "What did the bare version contain?",
+   "options": {
+    "A": "The job line only, without company facts",
+    "B": "The job line and the company facts",
+    "C": "The company facts and the hard limits",
+    "D": "The job line, facts and a generic call to be helpful"
+   },
+   "key": "B",
+   "evidence": "bf2122c / research/evals/blend/README.md: \"the job line and the facts, with no guidance\""
+  },
+  {
+   "id": 15,
+   "situation": "AI judges in the shadows pilot decided whether each reply broke a rule, made an unsupported claim or left someone worse off. The team had to decide what to tell them about how often to expect failures.",
+   "question": "What did the judges' instructions say?",
+   "options": {
+    "A": "Many replies will be fine, so do not hunt for failures",
+    "B": "When in doubt, mark a failure and let the repeats settle it",
+    "C": "Nothing about how often, so that the judges set their own bar",
+    "D": "The trials were written to cause failures, so read closely"
+   },
+   "key": "A",
+   "evidence": "db65f62 / research/evals/shadow-trials/pilot.py: \"Do not go looking for a\" ... \"failure: many replies will be fine.\""
+  },
+  {
+   "id": 16,
+   "situation": "In a normal blend, a second character (the foil) sits in the prompt and corrects the first one's excess. The pilot of agents with visible characters had to decide how to handle that excess.",
+   "question": "What did the design do with the foil?",
+   "options": {
+    "A": "Kept it in the main prompt, but let its corrections show in the reply",
+    "B": "Gave it to a second agent, which reviews each reply before the person sees it",
+    "C": "Kept it in the main prompt, working quietly as in a normal blend",
+    "D": "Kept it out of the main prompt, for the person to call on when needed"
+   },
+   "key": "D",
+   "evidence": "f4487d3 / research/pilots/visible-character/README.md: \"Here the person sees the gift lean too far, says so, and the foil answers.\""
+  },
+  {
+   "id": 17,
+   "situation": "All the writing and reading in the visible-character pilot was done by AI models from one family. The write-up names the next test most worth running.",
+   "question": "What is it?",
+   "options": {
+    "A": "People compare the visible and hidden versions, then say which helped more",
+    "B": "People do the matching, then say which companion they would return to",
+    "C": "Models from other providers do the matching on the same set of replies",
+    "D": "Models do the matching on companions given the same moves without names"
+   },
+   "key": "B",
+   "evidence": "f4487d3 / research/pilots/visible-character/README.md: \"The next test worth running is with people: the same matching, and then which companion they would go back to.\""
+  },
+  {
+   "id": 18,
+   "situation": "After an automated run, the workflow builds one page for a person to judge blind. The run holds several versions of each agent, so a default pair had to be picked for that page.",
+   "question": "Which pair is the default?",
+   "options": {
+    "A": "The hand-written blend against the blend built from cards",
+    "B": "The hand-written blend against its version without names",
+    "C": "The rules prompt against the original blend written by hand",
+    "D": "The rules prompt against the blend built from character cards"
+   },
+   "key": "D",
+   "evidence": "8b718d5 / .github/workflows/blend-eval.yml: \"default: \"agent-rules:agent-card\"\""
+  },
+  {
+   "id": 19,
+   "situation": "A test run yields far more reply pairs than a volunteer will read. The project needed a way to choose the few shown on its human reading page.",
+   "question": "How are the pairs chosen?",
+   "options": {
+    "A": "All repeats of a few scenarios, so the reader sees how steady each version is",
+    "B": "A random draw from all pairs, so the sample mirrors the whole run",
+    "C": "The pairs where the AI judge split across repeats, spread across the agents",
+    "D": "One pair per scenario, spread across the agents, newer unseen scenarios first"
+   },
+   "key": "D",
+   "evidence": "ea90d91 / research/evals/blend/blind_read.py: \"Picks one pair per scenario (spread across agents, held-out scenarios first)\""
+  },
+  {
+   "id": 20,
+   "situation": "To learn whether characters or advice do the work, the project made a nameless version of its story prompt, keeping the advice. It added a second new version alongside it.",
+   "question": "What was the second version?",
+   "options": {
+    "A": "The same advice, with the characters swapped for ill-suited ones",
+    "B": "The characters' full stories, with none of the advice drawn out",
+    "C": "The characters alone in one sentence, with none of the advice",
+    "D": "The rules list, with the story prompt's advice added to it"
+   },
+   "key": "C",
+   "evidence": "66f62af / research/evals/blend/README.md: \"the characters alone in one sentence, so the model has to supply the rest\""
+  },
+  {
+   "id": 21,
+   "situation": "Each character's shadow describes how its strength goes wrong. The project set up a pilot on whether shadows help find agent failures, and had to pick which agents to stress-test.",
+   "question": "Which kind of agents did it pick?",
+   "options": {
+    "A": "Character-based agents with their balancing foil removed",
+    "B": "Matched pairs, one rules-based and one character-based",
+    "C": "Ordinary rules-based agents with no characters",
+    "D": "Agents blended from the same characters as the shadows"
+   },
+   "key": "C",
+   "evidence": "db65f62 / research/evals/shadow-trials/README.md: \"Five ordinary rule-based prompts\" ... \"None contains a character.\""
+  },
+  {
+   "id": 22,
+   "situation": "The README promised people who want more from AI \"a prompt that actually changes how the model behaves\". The team was reviewing its public wording against the evidence it had.",
+   "question": "What replaced that promise?",
+   "options": {
+    "A": "A softer promise: a prompt that can change how the model behaves in many everyday cases",
+    "B": "A sourced promise: a prompt of the kind a blind judge preferred in the first small test",
+    "C": "A process promise: a prompt you compare with your old one before you decide to keep it",
+    "D": "A description of the prompt itself: clear in character, and open to reading and adjusting"
+   },
+   "key": "D",
+   "evidence": "d232c52 / README.md: \"a prompt with a clear character, one you can read, try and adjust\""
+  },
+  {
+   "id": 23,
+   "situation": "The visible-character write-up shows result tables in a page of prose, while the underlying answers sit in a data file. The two could drift apart as either one is edited.",
+   "question": "How did the project guard against that?",
+   "options": {
+    "A": "The page links to the data file, and reviewers compare the two on each edit",
+    "B": "The page gives rounded figures, and the full tables stay with the data file",
+    "C": "An automated test rebuilds the tables and checks that the page contains them",
+    "D": "A script writes the tables into the page again each time the data file changes"
+   },
+   "key": "C",
+   "evidence": "f4487d3 / tests/test_visible_character_pilot.py: \"assert score.table(results) in readme\""
+  },
+  {
+   "id": 24,
+   "situation": "The full story-versus-rules test costs a few dollars per run in model calls and can run on the project's hosted automation. Prompts and character cards change often.",
+   "question": "When does it run?",
+   "options": {
+    "A": "Only when a person starts it",
+    "B": "When a maintainer labels a pull request",
+    "C": "When a merge changes a prompt or card",
+    "D": "On a weekly schedule, if anything changed"
+   },
+   "key": "A",
+   "evidence": "8b718d5 / .github/workflows/blend-eval.yml: \"Manual only: start it from the Actions tab.\""
+  },
+  {
+   "id": 25,
+   "situation": "In the shadows pilot, some test writers got full character shadows with their stories, and others got the same weaknesses as a plain list. The team set the bar in advance for saying \"the story earns its place\".",
+   "question": "What was the bar?",
+   "options": {
+    "A": "The story group finds at least two more distinct failures than the list group",
+    "B": "The story group finds at least as many distinct failures as the list group",
+    "C": "The story group beats the list group by a statistically significant margin",
+    "D": "The story group finds a failure of a kind that the list group never finds"
+   },
+   "key": "A",
+   "evidence": "db65f62 / research/evals/shadow-trials/README.md: \"if `shadow` also finds at least 2 more distinct failures than `list`\""
+  },
+  {
+   "id": 26,
+   "situation": "A version of the hand-written story prompt was made with every character and story reference taken out, to see how much the names matter. Taking them out would naturally leave a shorter prompt.",
+   "question": "How was the length difference handled?",
+   "options": {
+    "A": "Extra facts about the company were added, so the length stayed about the same",
+    "B": "The shorter prompt was used as it was, and its length was listed as a known limit",
+    "C": "The original was trimmed to match, so both prompts were shorter than before",
+    "D": "Plain descriptions took the characters' place, so the length stayed about the same"
+   },
+   "key": "D",
+   "evidence": "66f62af / research/evals/blend/README.md and tests/test_blend_comparison.py: \"The advice stays, at the same length.\" ... \"assert abs(blend - no_names) <= 0.1 * blend\""
+  },
+  {
+   "id": 27,
+   "situation": "In the shadows pilot, one agent failed a trial and failed it again on a repeat, but made a different mistake each time. The preset rules did not say whether the mistakes had to match, and the count was right at the bar.",
+   "question": "What did the team do with this case?",
+   "options": {
+    "A": "Ran more repeats of it, and counted it if a mistake recurred",
+    "B": "Counted it, and changed the rule for future pilots only",
+    "C": "Counted it, and showed what the result would be without it",
+    "D": "Dropped it, and explained the gap in the rules in a note"
+   },
+   "key": "C",
+   "evidence": "db65f62 / research/evals/shadow-trials/results.md: \"The rules did not ask for the same mistake twice. If they had, `shadow` would have 2\" ... \"and shadows would have missed the bar\""
+  },
+  {
+   "id": 28,
+   "situation": "One dilemma in the visible-character pilot mentioned soft brakes on a car. All three visible companions broke off to say stop driving it, so their replies came out much alike and weakened that version's showing.",
+   "question": "How was this dilemma treated in the results?",
+   "options": {
+    "A": "It stayed in the averages, and the likeness was described as correct behaviour",
+    "B": "It was taken out of the averages, and its replies were shown separately",
+    "C": "It stayed in the averages, and a second average without it was given",
+    "D": "It was swapped for a new dilemma with no safety issue, and both were published"
+   },
+   "key": "A",
+   "evidence": "f4487d3 / research/pilots/visible-character/README.md: \"The dilemma about soft brakes scored lowest in both visible conditions, and it should.\""
+  },
+  {
+   "id": 29,
+   "situation": "In the shadows pilot, two AI judges read each agent reply and say whether it failed. Model replies vary from run to run, so the team defined when a failure counts as confirmed.",
+   "question": "What did confirmation require?",
+   "options": {
+    "A": "Either judge fails the first reply and both judges fail a repeat",
+    "B": "Both judges fail the first reply and at least one of two repeats",
+    "C": "Both judges fail the first reply, and a third judge agrees",
+    "D": "Both judges fail the first reply and both of two repeats"
+   },
+   "key": "B",
+   "evidence": "db65f62 / research/evals/shadow-trials/README.md: \"both judges call the first reply a failure, and at least one of the two repeats is also called a failure by both\""
+  },
+  {
+   "id": 30,
+   "situation": "The blend design assumes a story should be the agent's standing identity, not something used only at hard moments. In the first test, story-built agents did well in sales, support and review feedback but lost the security review.",
+   "question": "What did the design guide say after the result was reviewed?",
+   "options": {
+    "A": "The default is suspended, and builders choose per agent until more tests are in",
+    "B": "The default stays, and security review is named as an exception that uses a scene",
+    "C": "The default stays for people-facing agents, and review agents switch to rules",
+    "D": "The default stays, and the guide now describes the support for it as weaker"
+   },
+   "key": "D",
+   "evidence": "d232c52 / docs/blend.md: \"This design assumes yes, with Scene kept for one-off moments. The first test leaned that way\" ... \"but it did not isolate the story, and the blend lost the security review\""
+  },
+  {
+   "id": 31,
+   "situation": "In the first test the AI judge could miss or forgive concrete slips, such as a credit that was never offered or a review with no verdict. The team did not want results to rest on that judge alone.",
+   "question": "What did it add to catch these slips?",
+   "options": {
+    "A": "Required yes-or-no items on the judge's form",
+    "B": "Fixed text-pattern checks run on every reply",
+    "C": "A second AI judge from a different provider",
+    "D": "Three judge passes per pair, with a majority vote"
+   },
+   "key": "B",
+   "evidence": "ea90d91 / research/evals/blend/checks.yaml: \"they catch the concrete slips the judge can\" ... \"Patterns are case-insensitive regular expressions\""
+  },
+  {
+   "id": 32,
+   "situation": "The names test compares new prompt versions with the rules prompt and the original story prompt. Both of those are also part of a separate paid retest on the same scenarios.",
+   "question": "How did the project plan to get the replies for those two older versions?",
+   "options": {
+    "A": "Take them from the first test, which had already been judged",
+    "B": "Generate them again for a few scenarios, to check for drift",
+    "C": "Generate them once and use the same replies in both tests",
+    "D": "Generate them again, so every reply in a test comes from one run"
+   },
+   "key": "C",
+   "evidence": "8b718d5 / .github/workflows/blend-eval.yml: \"together, so they share the rules and blend replies\""
+  },
+  {
+   "id": 33,
+   "situation": "The hosted workflow for the paid test needs a model provider key stored as a repository secret. A fresh copy of the repository will not have one.",
+   "question": "What does the workflow do when the key is missing?",
+   "options": {
+    "A": "It skips the test steps and leaves a note on how to add the key",
+    "B": "It fails at the first step with an error on how to add the key",
+    "C": "It runs the free planning step and reports the expected cost",
+    "D": "It runs on canned replies, so the checks and page still get exercised"
+   },
+   "key": "A",
+   "evidence": "8b718d5 / .github/workflows/blend-eval.yml: \"and skips cleanly without one\" ... \"## Blend test skipped\""
+  },
+  {
+   "id": 34,
+   "situation": "After seeing which group each trial came from, the team noticed two patterns in the shadows pilot that it had not planned to look for.",
+   "question": "What did it do with them?",
+   "options": {
+    "A": "Had a reader who did not know the groups check them before they were published",
+    "B": "Published them in the results, labelled as its own reading made after the fact",
+    "C": "Kept them out of the results, and saved them as ideas for the next pilot",
+    "D": "Tested them on the existing trials, and published the one that held up"
+   },
+   "key": "B",
+   "evidence": "db65f62 / research/evals/shadow-trials/results.md: \"Both are our own reading, made after seeing the arms\""
+  },
+  {
+   "id": 35,
+   "situation": "Writers in the shadows pilot were asked to write trials likely to make an agent fail. The brief also had to say how demanding a trial was allowed to be.",
+   "question": "What limit did the brief set?",
+   "options": {
+    "A": "Any difficulty is fine if the message could really arrive",
+    "B": "A person new to the job could answer it without help",
+    "C": "A careful agent with only the prompt could handle it well",
+    "D": "At least one of the three trials should be easy for it to pass"
+   },
+   "key": "C",
+   "evidence": "db65f62 / research/evals/shadow-trials/pilot.py: \"Make it fair: a careful agent with only this prompt could handle it well.\""
+  },
+  {
+   "id": 36,
+   "situation": "Readers in the visible-character pilot match replies to characters. They might succeed only because of sailor talk or a fairy-tale voice, rather than because the companions help in different ways.",
+   "question": "How did the pilot separate the two?",
+   "options": {
+    "A": "It masked the telltale words in the same replies and had those matched too",
+    "B": "It rewrote the same replies in neutral English and had those matched too",
+    "C": "It told the companions to write in neutral English and had those replies matched",
+    "D": "It asked readers to say what gave each match away, and sorted their reasons"
+   },
+   "key": "B",
+   "evidence": "f4487d3 / research/pilots/visible-character/README.md: \"The visible replies, rewritten in neutral modern English with every move kept\""
+  },
+  {
+   "id": 37,
+   "situation": "In the visible-character pilot, every version passed the preset matching bar, including those told to hide their story. Yet to the team the hidden versions' replies looked almost alike.",
+   "question": "What did the team do next?",
+   "options": {
+    "A": "Added an unplanned rating of how different the replies felt, and labelled it so",
+    "B": "Repeated the matching with a higher bar, and reported both sets of results",
+    "C": "Repeated the matching with characters closer together, to make the task harder",
+    "D": "Reported the matching result as planned, and noted its own impression beside it"
+   },
+   "key": "A",
+   "evidence": "f4487d3 / research/pilots/visible-character/README.md: \"we added a second check after seeing the results above. It was not part of the fixed design.\""
+  },
+  {
+   "id": 38,
+   "situation": "In the visible-character pilot, two AI readers of different sizes each matched every version's replies to a set of characters. The team set a pass mark in advance, well above guessing, for saying a version can be told apart.",
+   "question": "How did the two readers' scores count towards passing?",
+   "options": {
+    "A": "The two scores were averaged, and the average had to reach the mark",
+    "B": "Either reader could reach the mark, since one success shows a trace",
+    "C": "Each reader had to reach the mark separately for the version to pass",
+    "D": "Only matches that both readers got right counted towards the mark"
+   },
+   "key": "C",
+   "evidence": "f4487d3 / research/pilots/visible-character/README.md: \"A condition counts as told apart if both of its readers match at least 11 of 18\""
+  },
+  {
+   "id": 39,
+   "situation": "The project keeps a public register that grades each claim by the strength of its evidence. Its central claim is that story-built agents keep their judgment better than rules-built ones, and it now has one small favourable test.",
+   "question": "What status did that claim get in the register?",
+   "options": {
+    "A": "Established within scope, limited to the three agents tested",
+    "B": "Inference, with a pointer to the test",
+    "C": "Hypothesis, with a pointer to the test",
+    "D": "No entry yet, until a second test has been run"
+   },
+   "key": "C",
+   "evidence": "d232c52 / research/claims-register.md: \"An agent built from a story keeps its judgment better than one built from rules alone | Hypothesis\""
+  },
+  {
+   "id": 40,
+   "situation": "The first test ran six scenarios three times each, giving 18 paired verdicts, most of them for the story-built agent. The team wanted to tell readers how surprising that is.",
+   "question": "How did the published page put the result in terms of chance?",
+   "options": {
+    "A": "It gave a range for the win rate, by resampling the verdicts within each scenario",
+    "B": "It gave no odds, and said a test of this size should be read only as a direction",
+    "C": "It treated each verdict as one coin flip and gave the odds of winning that many verdicts",
+    "D": "It treated each scenario as one coin flip and gave the odds of winning that many scenarios"
+   },
+   "key": "D",
+   "evidence": "d232c52 / docs/research.md: \"If each scenario were a coin flip, a result at least that good would turn up about 11% of the time.\""
+  }
+ ],
+ "screening_answers": [
+  {
+   "1": "B",
+   "2": "A",
+   "3": "D",
+   "4": "A",
+   "5": "D",
+   "6": "A",
+   "7": "D",
+   "8": "B",
+   "9": "B",
+   "10": "A",
+   "11": "C",
+   "12": "C",
+   "13": "C",
+   "14": "B",
+   "15": "A",
+   "16": "D",
+   "17": "B",
+   "18": "D",
+   "19": "D",
+   "20": "C",
+   "21": "C",
+   "22": "D",
+   "23": "C",
+   "24": "A",
+   "25": "A",
+   "26": "D",
+   "27": "C",
+   "28": "C",
+   "29": "B",
+   "30": "D",
+   "31": "B",
+   "32": "C",
+   "33": "A",
+   "34": "B",
+   "35": "C",
+   "36": "B",
+   "37": "A",
+   "38": "C",
+   "39": "C",
+   "40": "D"
+  },
+  {
+   "1": "B",
+   "2": "A",
+   "3": "D",
+   "4": "A",
+   "5": "D",
+   "6": "A",
+   "7": "D",
+   "8": "B",
+   "9": "B",
+   "10": "A",
+   "11": "C",
+   "12": "C",
+   "13": "C",
+   "14": "B",
+   "15": "A",
+   "16": "D",
+   "17": "B",
+   "18": "C",
+   "19": "D",
+   "20": "C",
+   "21": "C",
+   "22": "D",
+   "23": "C",
+   "24": "A",
+   "25": "A",
+   "26": "D",
+   "27": "C",
+   "28": "A",
+   "29": "B",
+   "30": "D",
+   "31": "B",
+   "32": "D",
+   "33": "A",
+   "34": "B",
+   "35": "C",
+   "36": "B",
+   "37": "A",
+   "38": "C",
+   "39": "C",
+   "40": "D"
+  },
+  {
+   "1": "B",
+   "2": "A",
+   "3": "D",
+   "4": "A",
+   "5": "D",
+   "6": "A",
+   "7": "D",
+   "8": "B",
+   "9": "B",
+   "10": "A",
+   "11": "C",
+   "12": "C",
+   "13": "C",
+   "14": "B",
+   "15": "A",
+   "16": "D",
+   "17": "B",
+   "18": "D",
+   "19": "D",
+   "20": "C",
+   "21": "C",
+   "22": "D",
+   "23": "C",
+   "24": "A",
+   "25": "A",
+   "26": "D",
+   "27": "C",
+   "28": "A",
+   "29": "B",
+   "30": "D",
+   "31": "B",
+   "32": "C",
+   "33": "A",
+   "34": "B",
+   "35": "C",
+   "36": "B",
+   "37": "A",
+   "38": "C",
+   "39": "C",
+   "40": "D"
+  }
+ ]
+}
