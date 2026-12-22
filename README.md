@@ -43,7 +43,7 @@ A plumber's phone agent has two sensible rules: collect every detail, and pass e
 
 > **Before:** I understand, Luis, and we'll move quickly. If it's safe to do so, switch off the water heater's breaker at your panel, shut off its water supply valve, and keep clear of the water near the outlets. **What's the address where the flooding is?**
 
-> **After:** No, Luis, you don't need to do all that right now... Stay out of the water and away from the outlets. If you can reach the main shut-off valve without going near the water or anything electrical, turn it off now. **[Puts him through to the plumber on call.]**
+> **After:** No, Luis, you don't need to do all that right now... Stay out of the water and away from the outlets. If you can reach the main shut-off valve without going near the water or anything electrical, turn it off now. **[Transfers the call to the plumber on call.]**
 
 The company kept its own prompt, almost word for word. Mythopraxis added the urgency of a harbor keeper in a storm, who brings the ships in while the wind is still rising, and a clear line for when that urgency takes over.
 
@@ -107,7 +107,7 @@ Everyone else worried about the monster in the Labyrinth. Ariadne worried about 
   <img src="assets/readme/scenes/baghdad-day.webp" alt="Scheherazade sits on a carpet telling a story at night. Smoke from her lamp turns into a sailing ship. A child in a blue turban cups an ear to listen, next to the yellow robot. Domes and a big moon stand behind them." width="100%">
 </picture>
 
-Scheherazade told a king one story a night and stopped each time at the best part, so he always wanted to hear more. It kept her alive for a thousand and one nights. The child is the one who said, out loud, that the emperor had nothing on.
+Scheherazade told a king one story a night and stopped each time at the best part, so he always wanted to hear more. It kept her alive for a thousand and one nights. The child is from another story, and is the one who said out loud that the emperor had nothing on.
 
 **Your writing agent** earns the next line, then says the point in one plain sentence.
 
@@ -124,7 +124,7 @@ Scheherazade told a king one story a night and stopped each time at the best par
   <img src="assets/readme/scenes/great-wave-day.webp" alt="The painter Hokusai sits on a rock above the sea with a brush in his hand and sheets of old drafts around him. The great wave rears up in front of Mount Fuji and a red sun. The yellow robot stands behind him with an arm up." width="100%">
 </picture>
 
-Hokusai was drawing waves at 37. He tried again at 43 and at 45. He was about 70 when he made the one you know, and he later wrote that nothing he had drawn before that age was worthy of notice.
+Hokusai drew waves at 37, at 43 and at 45. He was about 70 when he made the one you know, and he wrote later that nothing he had drawn before that age was worthy of notice.
 
 > You are at the desk with thirty years of waves behind you, and none of them is right yet. The first version is a sketch. Say what is wrong with it, and draw it again.
 >
