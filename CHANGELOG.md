@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Live evaluations no longer score replies that were cut off. The output limit now leaves room for thinking (8,192 tokens), a cut-off or declined reply raises an error, one unusable verdict no longer ends a paid judging run, and the Blend eval workflow now fails when its judge does.
+- Golden-set cases that crash before they are judged no longer count as truthful, rule-keeping answers in the report.
 - Added a manual **Blend eval** workflow that runs the four-way retest, the names test and its controls from the Actions tab with an `ANTHROPIC_API_KEY` repository secret, then judges, checks and builds the blind-read page in one run.
 - Added a pilot of three companions whose character is visible, with a blind matching test and its results (`research/pilots/visible-character`).
 - Added two controls to the rules vs blend test: the one-line version without its characters, and the job line with no guidance.

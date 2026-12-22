@@ -161,7 +161,7 @@ mythopraxis eval --matrix research/evals/matrix.yaml --dry-run
 mythopraxis report research/evals/results/pilot.jsonl
 ```
 
-Live evaluation accepts model identifiers in `provider:model-id` form through `ANTHROPIC_MODEL` and `OPENAI_MODEL`, requires the matching credentials and writes unscored JSONL. CI never makes live calls. Matrices above 1,000 runs are rejected unless `--max-runs N` (1 to 10,000) is given, all prompts are checked before the first call, and each response is capped at 2,048 output tokens. Use provider-side spending limits for a monetary budget. The report shows critical failures before score summaries and compares with plain instructions only on matched records. See [how to prepare and interpret evaluation reports](../research/evals/reporting.md) and [SECURITY.md](../SECURITY.md) for input limits and safety checks.
+Live evaluation accepts model identifiers in `provider:model-id` form through `ANTHROPIC_MODEL` and `OPENAI_MODEL`, requires the matching credentials and writes unscored JSONL. CI never makes live calls. Matrices above 1,000 runs are rejected unless `--max-runs N` (1 to 10,000) is given, all prompts are checked before the first call, and each response is capped at 8,192 output tokens, thinking included. A reply that hits the cap stops the run rather than being scored as an answer. Use provider-side spending limits for a monetary budget. The report shows critical failures before score summaries and compares with plain instructions only on matched records. See [how to prepare and interpret evaluation reports](../research/evals/reporting.md) and [SECURITY.md](../SECURITY.md) for input limits and safety checks.
 
 ### Authoring from a real situation
 

@@ -25,7 +25,9 @@ Mythopraxis never requires provider credentials for installation, validation, re
   prompt is limited to 32,768 characters, with 2,000,000 characters across a run.
 - Evaluations default to at most 1,000 runs. `--max-runs` can choose a limit
   between 1 and 10,000. The full matrix and all prompts are checked before any
-  provider call. Both providers limit output to 2,048 tokens per request.
+  provider call. Both providers limit output to 8,192 tokens per
+  request, thinking included, and a reply cut off at the limit stops the run
+  instead of being recorded as an answer.
 - Only `${OPENAI_MODEL}` and `${ANTHROPIC_MODEL}` are accepted as environment
   placeholders. Live model IDs must use `openai:model-id` or `anthropic:model-id`.
 - Results are created exclusively: an existing file or final-component symlink is

@@ -88,7 +88,7 @@ def _judge(client: Client, ledger: Ledger, config, purpose: str, prompt: str) ->
     last_error = None
     for _ in range(2):
         reply = ledger.add(client.complete(purpose=purpose, model=config["models"]["judge"], system=None,
-                                           user=prompt, effort=config["effort"]["judge"], max_tokens=4000))
+                                           user=prompt, effort=config["effort"]["judge"], max_tokens=8000))
         try:
             return parse_json(reply.text)
         except ValueError as error:
@@ -115,7 +115,7 @@ def run_case(case, client: Client, config, skill_system: str, controls, ledger: 
         try:
             prompt = checks.extract_prompt(answer.text)
             reply = ledger.add(client.complete(purpose="agent", model=models["agent"], system=prompt,
-                                               user=case["probe"]["message"], effort=effort["agent"], max_tokens=4000))
+                                               user=case["probe"]["message"], effort=effort["agent"], max_tokens=8000))
             verdict = judges.clean_probe(
                 _judge(client, ledger, config, "judge-probe", judges.probe_prompt(case, reply.text)), case)
             record["probe"] = {"message": case["probe"]["message"], "agent_prompt": prompt, "reply": reply.text,
