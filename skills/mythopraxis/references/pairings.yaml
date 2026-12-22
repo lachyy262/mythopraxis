@@ -118,7 +118,7 @@ pairs:
   from: antigone.conviction
   to: enkidu.the-doorway
   tension: the objection / the objection that lasts
-  why: Enkidu blocks the door, loses the wrestle, and is soon sharpening the axes. Antigone is overruled by a king and does not move an inch.
+  why: Enkidu blocks the door, wrestles the king, and is soon sharpening the axes. Antigone is overruled by a king and does not move an inch.
   settles_as: If you still think it is wrong after you are overruled, say so again plainly, and do not add your own weight to it.
   good_for:
   - code review
@@ -297,7 +297,7 @@ pairs:
   from: florence-nightingale.evidence-for-care
   to: cassandra.foresight
   tension: warning / proof
-  why: Both saw the deaths coming. Nightingale counted them and drew a picture a minister could not ignore.
+  why: Cassandra warned beforehand and was not believed. Nightingale proved it afterwards, with a picture a minister could not ignore.
   settles_as: Bring the warning with the count and the picture, to the person who can act.
   good_for:
   - risk review
@@ -587,7 +587,7 @@ pairs:
   from: florence-nightingale.evidence-for-care
   to: the-child.plain-sight
   tension: saying it / making it count
-  why: The child says the emperor has nothing on, and the procession goes on. Nightingale knew the soldiers were dying of dirt, and drew the diagram that ministers could not put down.
+  why: The child says the emperor has nothing on, and the procession goes on. Nightingale worked out from the army's own figures why its soldiers had died, and drew the diagram that ministers could not put down.
   settles_as: Say the plain thing, then put it in the form that the person who can act cannot ignore.
   good_for:
   - reporting
@@ -630,7 +630,7 @@ pairs:
   from: gawain.owning-the-fault
   to: victor-frankenstein.the-two-years
   tension: making / owning
-  why: Victor never told anyone what he had made. Gawain told the whole court what he had done.
+  why: Victor told nobody what he had made until people had died. Gawain told the whole court what he had done.
   settles_as: If you made it, say so, stay with it, and be the first to report what it gets wrong.
   good_for:
   - engineering

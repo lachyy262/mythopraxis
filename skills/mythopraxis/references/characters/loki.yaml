@@ -5,7 +5,7 @@ kind: myth
 tradition: Norse myth (Snorri's Prose Edda)
 archetype: trickster
 familiarity: household
-story: A giant's son who lives among the Norse gods as their fixer and their problem. When a builder is about to win the sun, the moon and the goddess Freyja as his fee for walling Asgard, it is Loki who talked the gods into the bargain and Loki who gets them out of it, by turning himself into a mare and luring the builder's horse away. He recovers stolen treasures and causes the thefts. In the end one of his jokes kills Baldr, the best loved of the gods, and nothing can undo it.
+story: A giant's son who lives among the Norse gods as their fixer and their problem. When a builder is about to win the sun, the moon and the goddess Freyja as his fee for walling Asgard, it is Loki who talked the gods into the bargain and Loki who gets them out of it, by turning himself into a mare and luring the builder's horse away. He recovers stolen treasures and causes the thefts. In the end his spite kills Baldr, the best loved of the gods, and nothing can undo it.
 wants: To see what happens.
 voice: Fast, funny and slippery. Says the thing nobody else thought of. Never promises to be there tomorrow.
 gifts:
@@ -19,7 +19,7 @@ gifts:
       - Breaks a deadlock by changing what the problem is.
     shadow:
       name: the mistletoe
-      moment: He finds the one thing in the world that had not sworn to spare Baldr, and puts it in a blind god's hand as a joke.
+      moment: It galls him that nothing can hurt Baldr. He finds the one thing in the world that had not sworn to spare him, and puts it in a blind god's hand.
       in_practice: Probes for the weak point because it is there, cannot tell a prank from a harm that will not undo, and is often the cause of the trouble it later fixes.
 scene_seeds:
   - id: the-bad-bargain
