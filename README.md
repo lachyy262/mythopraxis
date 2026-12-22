@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/readme/song-night-still.webp">
-  <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/readme/song-day-still.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/song-night.webp">
-  <img src="assets/readme/song-day.webp" alt="Mythopraxis. A small singer plays a lyre in a hall of giant standing stones. The rings of the song spread over the floor and climb the stones, and the stones lean in to listen." width="100%">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/readme/song-night.webp">
+  <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: no-preference)" srcset="assets/readme/song-day.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/song-night-still.webp">
+  <img src="assets/readme/song-day-still.webp" alt="Mythopraxis. A small singer plays a lyre in a hall of giant standing stones. The rings of the song spread over the floor and climb the stones, and the stones lean in to listen." width="100%">
 </picture>
 
 <h1>Use stories to build your agents.</h1>
@@ -39,10 +39,10 @@ Most agents only get the rules. This one answers the phone for a plumber. It was
 ## One character leans. Two stand up straight.
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/readme/two-songs-night-still.webp">
-  <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/readme/two-songs-day-still.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/two-songs-night.webp">
-  <img src="assets/readme/two-songs-day.webp" alt="Odysseus in his ship on the left and Penelope at her loom on the right each send out rings, his orange and hers blue. The stone nearest each of them leans their way. Between them, where the two sets of rings cross, one stone stands upright, lit by both." width="100%">
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/readme/two-songs-night.webp">
+  <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: no-preference)" srcset="assets/readme/two-songs-day.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/two-songs-night-still.webp">
+  <img src="assets/readme/two-songs-day-still.webp" alt="Odysseus in his ship on the left and Penelope at her loom on the right each send out rings, his orange and hers blue. The stone nearest each of them leans their way. Between them, where the two sets of rings cross, one stone stands upright, lit by both." width="100%">
 </picture>
 
 **Odysseus** fought his way home for ten years and never gave up. Build a sales agent on him alone and it may never let a customer go.
@@ -70,7 +70,7 @@ That goes at the top of your prompt. Your own rules, facts and limits stay under
 
 | If your agent | Ask for |
 |---|---|
-| gives in when customers push | `Use Mythopraxis to recast this agent.` Paste the prompt and one conversation that went badly. |
+| gives in when customers push | `Use Mythopraxis to recast this agent.` Paste its prompt and one conversation that went badly, and you get back a new prompt. |
 | keeps making the same mistake | `Use Mythopraxis to stop our agent doing this again.` You get a fix, and a test that guards it. |
 | works alone, and nobody argues with it | `Use Mythopraxis to cast three agents to review our pricing change.` |
 | doesn't exist yet | `Use Mythopraxis to build a code review agent.` |
