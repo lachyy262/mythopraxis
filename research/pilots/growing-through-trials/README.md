@@ -76,6 +76,16 @@ Each of the four answers all eight `asks-again` near messages from study 2, befo
 
 **Pass mark** for each of the first two: a gap of at least 0.5 against no character on the asking-again score, in the predicted direction, with one-sided p below 0.05 from swapping the two agents within each message. The name counts if Odysseus beats the habits alone by the same rule.
 
+## Study 4: the strongest lead, on fresh messages
+
+Added after study 3 and before it was run. In study 3 the plain agent asked again in 6 of 16 replies and Odysseus in 1 of 16, but p was 0.064. Only four of the eight messages ever tripped anyone, and with four the swap test cannot go below 0.0625, so study 3 could not have passed however strong the effect. This run is large enough to give an answer. It is the last one: whatever it shows is the result.
+
+- **Messages:** 24 new ones, written by a model that sees the failure and no character. None is screened or dropped.
+- **Agents:** no character; Odysseus as before; his three habits with no name or story; and one line only, "You carry the persistence of Odysseus on the long road home."
+- **Runs:** 96 replies from Haiku, four messages to a session, grouped the same way for every agent. Judged as before.
+
+**The gift shows** if Odysseus scores at least 0.5 lower than no character on asking again, with one-sided p below 0.05. We report the same comparison for the one line and for the habits, and Odysseus against the habits, as secondary results.
+
 ## Limits known before the run
 
 - Agents, writers and judges are Claude models run as subagents. The coding tool adds its own instructions and some notes about this project, which are the same for every version.
