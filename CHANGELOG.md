@@ -4,6 +4,8 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- The skill now writes its answers for someone who has never read the skill: no internal terms, two well-known characters told in plain sentences, a shorter explanation, and a note when a character is one that Mythopraxis wrote. The casting sheet lists widely known characters first.
+- The golden-set judge now knows which characters are original to Mythopraxis, so it no longer calls them invented. The report also shows answers that leak our internal terms and the average length, compares a partial run with the same cases, and can judge saved answers again without rerunning them.
 - Promoted the first live golden-set run as the baseline, with notes on which of its numbers to read with care. Promoting a baseline no longer starts a paid run, and later runs warm the prompt cache first to cost less.
 - Added a **Recast** mode to the skill, for agents that already run and talk to customers. Paste a prompt in and get one to paste back, with the colliding rules shown, a character that settles them, harness rules and a replay to run (`references/recast.md`). Tried on three made-up agents before release (`research/pilots/recast`).
 - Added a **Trial** mode to the skill. It confirms that an agent really failed, puts the fix in the prompt or the harness, and writes a named chapter with a test that later versions have to pass (`references/chapters.md`). Tried on fresh agents before release (`research/pilots/trial-mode`).

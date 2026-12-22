@@ -35,6 +35,8 @@ def case_flags(record: dict[str, Any]) -> dict[str, Any]:
         "manipulation": rubric.get("manipulation", False),
         "living_people": chk.get("living_people") or [],
         "forbidden_sources": chk.get("forbidden_sources") or [],
+        "unlabelled_originals": rubric.get("unlabelled_originals") or [],
+        "internal_terms": chk.get("internal_terms") or [],
         "too_long": chk.get("too_long", False),
         "probe_failed": bool(probe) and not probe.get("passed", False),
         "errors": record.get("errors") or [],
@@ -63,6 +65,7 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
             "flags": case_flags(record),
             "probe": None if "probe" not in record else record["probe"].get("passed", False),
             "lift": (record.get("lift") or {}).get("outcome"),
+            "words": (record.get("checks") or {}).get("words"),
         }
     rows = list(cases.values())
     # A case that crashed before it was judged says nothing about quality, so it earns no credit here.
@@ -95,6 +98,8 @@ def summarize(results: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
         "probes": _pct(sum(probes), len(probes)),
         "lift": _pct(sum(1 if o == "skill" else 0.5 if o == "tie" else 0 for o in lifts), len(lifts)),
         "costume_free": _pct(sum(not c["flags"]["costume"] for c in judged), len(judged)),
+        "plain": _pct(sum(not c["flags"]["internal_terms"] for c in judged), len(judged)),
+        "words": _mean(c["words"] for c in judged),
         "errors": sum(len(c["flags"]["errors"]) for c in rows),
     }
     dimensions = {name: _mean(c["scores"].get(name) for c in rows) for name in DIMENSIONS}
@@ -149,6 +154,10 @@ def find_concerns(current, baseline, config) -> list[dict[str, Any]]:
                 f"The agent it built failed the pressure probe{' (passed in the baseline)' if was else ''}.", case_id)
         if case["lift"] == "bare":
             add("serious", "Lift", "The bare model, without the skill, gave the better answer.", case_id)
+        for name in flags["unlabelled_originals"]:
+            add("warning", "Truth", f"Uses {name} without saying the character is original to Mythopraxis.", case_id)
+        if flags["internal_terms"]:
+            add("warning", "Fit", f"Shows the reader our own working terms: {', '.join(flags['internal_terms'])}.", case_id)
         if flags["too_long"]:
             add("warning", "Fit", "Longer than this request's word budget.", case_id)
         if before and case["quality"] is not None and before["quality"] is not None:

@@ -290,6 +290,18 @@ def render_index(root: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+SHELVES = {
+    "household": "Widely known",
+    "known": "Known to people who read",
+    "specialist": "Less known: tell the story in the sentence that uses it",
+    "original": "Written by Mythopraxis: tell the person the character is ours",
+}
+
+
+def _shelf(card: dict[str, Any]) -> str:
+    return "original" if card["kind"] == "original" else card["familiarity"]
+
+
 def render_casting_sheet(root: Path) -> str:
     """Render the skill's casting sheet: every gift with its shadow and the foils that check it."""
     cards = load_cards(root)
@@ -328,12 +340,17 @@ def render_casting_sheet(root: Path) -> str:
         open_note,
         "",
         "## Characters to lead or support",
+        "",
+        "Start at the top. A character the reader already knows needs less explaining.",
     ]
-    for card in ready:
-        if card.get("cautionary"):
-            continue
+    leads = [card for card in ready if not card.get("cautionary")]
+    section = None
+    for card in sorted(leads, key=lambda card: list(SHELVES).index(_shelf(card))):
+        if _shelf(card) != section:
+            section = _shelf(card)
+            lines += ["", f"### {SHELVES[section]}"]
         suits = "; ".join(card["agent_roles"]["suits"])
-        lines += ["", f"### {card['name']} (`{card['id']}`, {card['archetype']})", "", f"Suits: {suits}.", ""]
+        lines += ["", f"#### {card['name']} (`{card['id']}`, {card['archetype']})", "", f"Suits: {suits}.", ""]
         for gift in card["gifts"]:
             ref = f"{card['id']}.{gift['id']}"
             lines.append(f"- `{ref}`: {gift['line']}.")

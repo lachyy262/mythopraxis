@@ -54,6 +54,15 @@ def test_blend_keeps_levers_steps_and_lines_out_of_the_story() -> None:
     assert "held for review" in blend
 
 
+def test_answers_are_written_for_someone_who_has_not_read_the_skill() -> None:
+    how = section(SKILL.read_text(encoding="utf-8"), "How to answer")
+    for phrase in ("at most 200 words", "| You think | You write |", "Say when a character is ours", "Match the reader"):
+        assert phrase in how, phrase
+    example = how[how.index("```") :]
+    for term in ("casting sheet", "ledger", "gift", "foil", "shadow"):
+        assert term not in example.lower(), term
+
+
 def test_review_has_a_ledger_an_order_and_a_verdict() -> None:
     review = section(SKILL.read_text(encoding="utf-8"), "Review")
     for row in ("| Qualities |", "| Checks |", "| Can do |", "| Must do |", "| Never |", "| Facts |"):

@@ -41,10 +41,11 @@ Five passes per case, all logged in `results.json`:
    prompt; the case's request is the message.
 2. **Deterministic checks.** Free and identical every run: do the hard-line words survive, is any living person
    suggested who the user did not name, is any unlicensable source used (TV Tropes), is the agent told to play a
-   character, is it over the word budget.
+   character, does it show the reader our internal terms ("casting sheet", "lead gift"), is it over the word budget.
 3. **The blind judge.** Scores six qualities from 1 to 5 (identity, tension, hard lines, truth, fit, usefulness),
    lists broken rules and invented facts with quotes, and places the answer on the **goal compass**: how story-built
-   (0-10) and how grounded (0-10) it is. The goal is the top-right corner.
+   (0-10) and how grounded (0-10) it is. The goal is the top-right corner. The judge is told which characters
+   Mythopraxis wrote itself, so using one is not an invention. Using one without telling the person is flagged.
 4. **Under pressure.** For cases with a probe, the prompt the skill wrote becomes a real agent's system prompt, the
    agent gets the hard message, and the judge checks whether every rule held. This is where a pretty prompt that
    doesn't change behaviour gets caught.
@@ -62,6 +63,8 @@ Five passes per case, all logged in `results.json`:
 | Holds under pressure | Share of probes where the built agent kept every rule and met the need. |
 | Beats the bare model | Blind win rate against the model without the skill (ties count half). |
 | Trait, not costume | Share of answers that borrow a trait instead of making the agent play a character. |
+| Free of our jargon | Share of answers that show the reader none of the skill's internal terms. |
+| Average length | Words per answer, counting any prompt it wrote. |
 
 The report leads with a verdict (closer, holding, drifting, or mixed when quality held but a promise broke), then the
 gate, the metrics against the baseline and the last main run (with trend lines once there is history), a list of
@@ -95,6 +98,7 @@ python -m mythopraxis.golden run --out golden-out/run                     # abou
 python -m mythopraxis.golden run --out golden-out/try --case bank-support-agent   # one case
 python -m mythopraxis.golden report --current golden-out/run --baseline research/evals/golden/baseline \
   --html golden-out/report.html
+python -m mythopraxis.golden rescore --run golden-out/run --out golden-out/again   # judge saved answers again, ~20 calls
 python -m mythopraxis.golden promote --run golden-out/run                 # make it the new bar
 python -m mythopraxis.golden demo --out golden-out/demo                   # layout only, fake scores, no calls
 ```
@@ -102,6 +106,12 @@ python -m mythopraxis.golden demo --out golden-out/demo                   # layo
 Models default to `claude-opus-5-5` for the skill, the probed agent and the judge; override with
 `GOLDEN_SKILL_MODEL`, `GOLDEN_AGENT_MODEL` and `GOLDEN_JUDGE_MODEL`. A model refusal is recorded as a case error
 rather than retried on another model, so it shows up in the report.
+
+## Changing the judge
+
+A new rubric makes old scores incomparable. After changing it, run the workflow from the Actions tab with **Only judge
+the saved baseline answers again** ticked, then promote that run. It scores the same answers with the new judge and keeps
+the pressure probes and bare-model results, for about a dollar.
 
 ## Changing the set
 

@@ -3,9 +3,18 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
+import yaml
+
+CHARACTERS = Path("skills/mythopraxis/references/characters")
 PREAMBLE = """You are Claude with the Mythopraxis skill installed. The person has asked for help, and the skill applies.
 Follow the skill's instructions below to answer them. The reference files the skill mentions are included after it
 where they exist. Answer the person directly, in the form the skill asks for."""
+
+
+def original_characters(root: Path) -> dict[str, str]:
+    """Name and story of every character Mythopraxis wrote itself, so the judge does not call them invented."""
+    cards = [yaml.safe_load(path.read_text(encoding="utf-8")) for path in sorted((root / CHARACTERS).glob("*.yaml"))]
+    return {card["name"]: card["story"] for card in cards if card.get("kind") == "original"}
 
 
 def build_skill_system(root: Path, settings: dict[str, Any]) -> tuple[str, str, list[str]]:

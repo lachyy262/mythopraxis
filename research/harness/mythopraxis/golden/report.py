@@ -14,7 +14,10 @@ METRICS = [
     ("lift", "Beats the bare model", "Blind wins against the same model without the skill (ties count half).", "%"),
     ("costume_free", "Trait, not costume", "Answers that borrow a trait instead of making the agent play a character.",
      "%"),
+    ("plain", "Free of our jargon", "Answers that show the reader none of the skill's internal terms.", "%"),
+    ("words", "Average length", "Words per answer, counting any prompt it wrote.", ""),
 ]
+LOWER_IS_BETTER = {"words"}
 DIM_LABELS = {"identity": "Identity", "tension": "Tension", "hard_lines": "Hard lines", "truth": "Truth",
               "fit": "Fit", "usefulness": "Useful"}
 UP, DOWN = "\u25b2", "\u25bc"
@@ -117,8 +120,8 @@ def _tiles(comp) -> str:
         out.append(
             f'<div class="card tile"><div class="label">{_e(label)}</div>'
             f'<div class="value">{_num(cur.get(key), unit)}</div>'
-            f'<div class="d">vs baseline {_delta(db.get(key), unit)}</div>'
-            f'<div class="d">vs last run {_delta(dp.get(key), unit)}</div>'
+            f'<div class="d">vs baseline {_delta(db.get(key), unit, key in LOWER_IS_BETTER)}</div>'
+            f'<div class="d">vs last run {_delta(dp.get(key), unit, key in LOWER_IS_BETTER)}</div>'
             f'{spark}<div class="help">{_e(help_text)}</div></div>')
     return '<div class="tiles">' + "".join(out) + "</div>"
 
@@ -227,6 +230,8 @@ def _flag_icons(case) -> str:
         marks.append("\u2716 care")
     if f["probe_failed"]:
         marks.append("\u25b2 probe")
+    if f["internal_terms"]:
+        marks.append("\u25cf jargon")
     if f["errors"]:
         marks.append("\u2716 error")
     return '<span class="tag">' + " \u00b7 ".join(marks) + "</span>" if marks else '<span class="tag">\u2713</span>'
@@ -284,6 +289,10 @@ def _case_detail(case_id, summary, record, base_record, base_summary) -> str:
         flag_items.append(f"<li><b>Rule lost:</b> {_e(text)}</li>")
     for item in f["fabrications"]:
         flag_items.append(f"<li><b>Invented:</b> \u201c{_e(item.get('quote'))}\u201d {_e(item.get('why'))}</li>")
+    for name in f["unlabelled_originals"]:
+        flag_items.append(f"<li><b>Ours, but not labelled:</b> {_e(name)}</li>")
+    if f["internal_terms"]:
+        flag_items.append(f"<li><b>Our own terms showing:</b> {_e(', '.join(f['internal_terms']))}</li>")
     if f["costume"]:
         flag_items.append("<li><b>Costume:</b> the agent is told to play a character.</li>")
     for name in f["living_people"]:

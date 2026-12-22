@@ -187,6 +187,8 @@ def test_the_corpus_index_is_current() -> None:
 def test_the_skill_pages_generated_from_the_cards_are_current() -> None:
     references = ROOT / "skills" / "mythopraxis" / "references"
     sheet = (references / "casting-sheet.md").read_text(encoding="utf-8")
+    assert sheet.index("Widely known") < sheet.index("(`odysseus`") < sheet.index("### Written by Mythopraxis")
+    assert sheet.index("### Written by Mythopraxis") < sheet.index("(`honest-mirror`")
     assert sheet == render_casting_sheet(ROOT), "run: python -m mythopraxis.characters cast > .../casting-sheet.md"
     scenes = (references / "scene-index.md").read_text(encoding="utf-8")
     assert scenes == render_scene_index(ROOT), "run: python -m mythopraxis.characters scenes > .../scene-index.md"

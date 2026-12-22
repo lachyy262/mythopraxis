@@ -18,6 +18,11 @@ on:
         description: "Case ids to run, separated by spaces (blank runs all 20)"
         required: false
         default: ""
+      rescore_baseline:
+        description: "Only judge the saved baseline answers again (after changing the judge; about 20 calls)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -70,7 +75,12 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CASES: ${{ inputs.cases }}
+          RESCORE_BASELINE: ${{ inputs.rescore_baseline }}
         run: |
+          if [ "$RESCORE_BASELINE" = "true" ]; then
+            python -m mythopraxis.golden rescore --run research/evals/golden/baseline --out golden-out/run
+            exit 0
+          fi
           args=()
           for id in $CASES; do args+=(--case "$id"); done
           python -m mythopraxis.golden run --out golden-out/run --label "$GITHUB_REF_NAME" "${args[@]}"
@@ -78,7 +88,7 @@ jobs:
         id: report
         if: steps.key.outputs.present == 'true'
         env:
-          FULL_RUN_ON_MAIN: ${{ github.ref == 'refs/heads/main' && inputs.cases == '' }}
+          FULL_RUN_ON_MAIN: ${{ github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           record=()
@@ -99,7 +109,7 @@ jobs:
             cp golden-out/run/results.json .golden-history/last/results.json
           fi
       - name: Keep this run for the next comparison
-        if: steps.key.outputs.present == 'true' && github.ref == 'refs/heads/main' && inputs.cases == ''
+        if: steps.key.outputs.present == 'true' && github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .golden-history

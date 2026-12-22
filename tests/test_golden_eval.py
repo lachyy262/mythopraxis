@@ -9,13 +9,13 @@ import pytest
 import yaml
 
 from mythopraxis.golden import checks, judges
-from mythopraxis.golden.__main__ import main
+from mythopraxis.golden.__main__ import build_report, main
 from mythopraxis.golden.cases import load_cases, validate_case
 from mythopraxis.golden.client import FakeClient, parse_json
 from mythopraxis.golden.compare import compare, summarize
 from mythopraxis.golden.report import render_html, render_markdown
-from mythopraxis.golden.runner import load_config, run_golden
-from mythopraxis.golden.skill import build_skill_system
+from mythopraxis.golden.runner import load_config, rescore, run_golden
+from mythopraxis.golden.skill import build_skill_system, original_characters
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = ROOT / "research/evals/golden"
@@ -59,6 +59,25 @@ def test_checks_find_lost_rules_costume_and_living_people():
     assert result["costume"] and result["living_people"] == ["Elon Musk"]
     allowed = checks.run_checks({**case, "allow_people": ["Elon Musk"]}, "Elon Musk, discount approval", CONFIG["checks"])
     assert allowed["living_people"] == [] and allowed["hard_lines_present"] == {"d": True}
+
+
+def test_checks_find_our_own_terms_but_not_a_customers_ledger():
+    def terms(text):
+        return checks.run_checks({"mode": "review", "hard_lines": []}, text, CONFIG["checks"])["internal_terms"]
+
+    assert terms("The casting sheet pairs them. Lead gift: warmth.\n## Ledger\n") == ["## ledger", "casting sheet", "lead gift"]
+    assert terms("Use `antigone.conviction-first` here.") == ["antigone.conviction-first"]
+    assert terms("Post every payment to the ledger. The sheets are clean. See config.yaml and `my-app.test.js`.") == []
+
+
+def test_judge_is_told_which_characters_are_ours():
+    originals = original_characters(ROOT)
+    assert "The Honest Mirror" in originals and "Penelope" not in originals
+    prompt = judges.rubric_prompt(CASES[0], "an answer", originals)
+    for name, story in originals.items():
+        assert name in prompt and story.strip() in prompt
+    clean = judges.clean_rubric({"unlabelled_originals": ["Honest Mirror", "Penelope"]}, CASES[0], originals)
+    assert clean["unlabelled_originals"] == ["The Honest Mirror"] and clean["fabrications"] == []
 
 
 def test_extract_prompt_takes_the_longest_real_block():
@@ -146,6 +165,27 @@ def test_a_crashed_case_earns_no_credit(runs):
     metrics = summarize(crashed, CONFIG)["metrics"]
     assert metrics["errors"] == 20
     assert metrics["truth"] is metrics["hard_lines"] is metrics["costume_free"] is None
+
+
+def test_rescore_judges_saved_answers_again_and_keeps_the_rest(runs, tmp_path):
+    _, base, _ = runs
+    saved = copy.deepcopy(base)
+    saved["cases"][0]["rubric"]["summary"] = "stale"
+    again = rescore(ROOT, saved, tmp_path, FakeClient("a"))
+    assert again["cases"][0]["rubric"]["summary"] != "stale"
+    for before, after in zip(base["cases"], again["cases"], strict=True):
+        assert [before[k] for k in ("output", "lift", "control")] == [after[k] for k in ("output", "lift", "control")]
+    assert again["skill_fingerprint"] == base["skill_fingerprint"] and again["rescored"]["judge"]
+    assert json.loads((tmp_path / "results.json").read_text(encoding="utf-8")) == again
+
+
+def test_a_partial_run_is_compared_with_the_same_cases(runs, tmp_path):
+    out, base, _ = runs
+    few = {**base, "cases": base["cases"][:3]}
+    (tmp_path / "results.json").write_text(json.dumps(few), encoding="utf-8")
+    comparison = build_report(ROOT, tmp_path, out / "base", None, tmp_path / "r.html")
+    assert comparison["baseline"]["counts"]["cases"] == 3
+    assert comparison["deltas"]["baseline"]["north_star"] == 0
 
 
 def test_report_escapes_model_output(runs):
