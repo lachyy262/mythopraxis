@@ -1,3 +1,4 @@
+import re
 import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -23,3 +24,15 @@ def test_concept_map_has_accessible_metadata() -> None:
     description = root.find("svg:desc", namespace)
     assert title is not None and title.text == "A Map of Character Under Pressure"
     assert description is not None and "Assistant anchor" in (description.text or "")
+
+
+def test_the_bed_does_not_move_between_day_and_night() -> None:
+    day, night = (ROOT / "assets" / "readme" / f"bed-by-{time}.svg" for time in ("day", "night"))
+    namespace = "{http://www.w3.org/2000/svg}"
+    shapes = []
+    for picture in (day, night):
+        root = ET.parse(picture).getroot()
+        assert root.find(f"{namespace}title") is not None and root.find(f"{namespace}desc") is not None
+        assert picture.stat().st_size < 100_000
+        shapes.append(re.sub(r'fill="[^"]+"', "", picture.read_text(encoding="utf-8").split("</desc>")[1]))
+    assert shapes[0] == shapes[1]

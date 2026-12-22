@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Redesigned the README around one picture and one story. The bed that Penelope uses to test her husband is drawn by day for GitHub's light themes and by night for its dark ones, and everything else moved to the new [guide](docs/guide.md). An agent built with this skill did the editing, and [its instructions are published](docs/penelope-edits-the-readme.md).
 - The skill now writes its answers for someone who has never read the skill: no internal terms, two well-known characters told in plain sentences, a shorter explanation, and a note when a character is one that Mythopraxis wrote. The casting sheet lists widely known characters first.
 - The golden-set judge now knows which characters are original to Mythopraxis, so it no longer calls them invented. The report also shows answers that leak our internal terms and the average length, compares a partial run with the same cases, and can judge saved answers again without rerunning them.
 - Re-scored the golden-set baseline with the corrected judge, and recorded how much a second run of the same skill moves by chance. A reply cut off by the network is now sent again instead of losing the case.
