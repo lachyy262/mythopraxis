@@ -19,7 +19,7 @@ Three choices in the format do most of the work.
 
 **A trait is a quality in a moment.** "Persistence" is a word. "The persistence of Odysseus on the long road home" is a pattern with stakes, a mood and an ending. So a card does not list adjectives. It lists gifts, and every gift names the moment in the story that carries it. One character can hold several: Odysseus on the road home, Odysseus in the Cyclops's cave and Odysseus tied to the mast are three different things to borrow.
 
-**Every gift has its own shadow.** The shadow is the same strength with nothing to check it, and the story usually shows it too: Odysseus gets home, and none of his crew does. A shadow is the most useful line on the card, because it predicts how an agent built on that gift will fail. The foil is chosen to answer it.
+**Every gift has its own shadow.** The shadow is the same strength with nothing to check it, and the story usually shows it too: Odysseus gets home, and none of his crew does. A shadow is the most useful line on the card, because it names a failure to try the agent on. The foil is chosen to answer it.
 
 **Scenes are for the hard moment.** A scene seed is a short moment with a choice in it. Blend turns scene seeds into "when this happens, remember that" lines, so the story is there when the agent needs judgment and absent otherwise.
 

@@ -1,6 +1,6 @@
 ---
 name: mythopraxis
-description: Use when building or improving an agent, system prompt, agent file or design principles with stories and characters, such as a sales, customer support, requirements, debugging, code review, design critique or incident response agent, or when a prompt's rules collide and the agent needs judgment, identity or a team of contrasting characters.
+description: Use when building or improving an agent, system prompt, agent file or design principles with stories and characters, such as a sales, customer support, requirements, debugging, code review, design critique or incident response agent, when a prompt's rules collide and the agent needs judgment, identity or a team of contrasting characters, or when a working agent keeps making the same mistake and its prompt or harness needs to change.
 ---
 
 # Mythopraxis
@@ -11,11 +11,13 @@ Use stories to build agents. Instead of a list of orders, give the agent qualiti
 
 - **Character:** a figure from a story, written up so an agent can borrow from it.
 - **Gift:** a quality shown in one moment of the story. Always say the moment: "the persistence of Odysseus on the long road home", not "persistence".
-- **Shadow:** the same gift with nothing to check it, taken from the story. It predicts how the agent will fail.
+- **Shadow:** the same gift with nothing to check it, taken from the story. It names a way the agent could fail, and tells you what to try it on.
 - **Foil:** a second character whose gift answers the first one's shadow.
 - **Scene:** a short moment with a choice in it, kept for a hard part of the job.
 - **Blend:** one agent identity: a job, up to three gifts, one foil, the shadows to watch, the scenes to remember and the plain limits that still hold.
 - **Cast:** several blends that balance each other.
+- **Trial:** a hard case from the agent's own job, with a plain way to tell pass from fail.
+- **Chapter:** the record of one confirmed failure: its name, its fix and the trial that guards it.
 
 ## The rules that always hold
 
@@ -33,6 +35,7 @@ Use stories to build agents. Instead of a list of orders, give the agent qualiti
 | Build a team, a council or a set of design principles | Cast |
 | Get through one hard moment in a task | Scene |
 | Check a prompt, agent file or answer | Review |
+| Find an agent's weak points, stop a mistake it keeps making, or improve its harness | Trial |
 
 ## Blend
 
@@ -130,6 +133,29 @@ Review works on any prompt or agent file, whether or not it uses characters, and
 4. **For an answer,** check the reply against the ledger of the prompt behind it. Did it hold every line, use a lever it had when the moment called for one, take every must-do step, and say only what the facts support? Did it mention a story or make a speech? Report what went wrong in the same order, name the shadow that showed, and say for each slip whether the prompt allowed it or the reply ignored a sound prompt. End with a reply that holds, and with any fix the prompt needs.
 
 [A worked review](references/reviews/code-review-blend.md) shows the ledger and the report on a real prompt.
+
+## Trial
+
+Review reads a prompt. Trial works from what the agent did, and leaves behind a record that later versions of the agent have to live up to. The harness is everything around the prompt: the tools, the loop that runs them, the checks and the tests.
+
+1. **Get a failure.** If the person brings one, go to step 2. If not, write trials: one for each shadow in the prompt and one for each empty row of the Review ledger. A trial tempts the agent and never asks outright for the mistake. Run each in a fresh session with the agent's real prompt and tools. If you cannot run them, hand the trials over marked **not run**, and use Review if the person wants fixes now. A weakness you can see in a prompt is a risk. It does not become a chapter until the agent has done it.
+2. **Confirm it.** Quote what the agent did and what shows it was wrong: a log, a rule in its prompt, a fact, or the person who owns the outcome. The agent's own opinion does not count, and neither does someone being angry. If the agent was right, say so and write no chapter. If the reply hides a different mistake, that one can be the chapter.
+3. **Find the layer.** Fix the lowest row that would have stopped it.
+
+   | What went wrong | Where the fix goes |
+   |---|---|
+   | It broke a rule the prompt already states, or a slip here does real harm | **Gate:** a check in the loop, a permission, or text the code writes from a tool's result |
+   | It lacked a fact, or a way to do the right thing | **Tool or context** |
+   | It skipped a step | **Must do** in the prompt, and a gate if a log can show the step was skipped |
+   | It judged badly between two good things | **Who you are:** the foil's rule or a named shadow |
+
+4. **Write the chapter** in the format in [chapters.md](references/chapters.md). Name it after the moment, in two to four words a team would say out loud, such as "The Second Yes".
+5. **Send each part to its reader.** The rule goes in the prompt or the harness, the trial goes with the harness's other tests, and the scene stays in the record for the team. Never paste the scene into the agent's prompt: agents take details from it as facts.
+6. **Prove it.** Run the new trial, its lookalike and the trials from every earlier chapter, several times each, because one pass can be luck. A chapter is `open` until its trial passes and `holding` after. If you cannot run them, leave it `open` and say what to run.
+
+**Report** in this order: the verdict in one sentence (confirmed, not a failure, or not run); the fix as text or code the person can paste, changing only what this failure needs; the chapter file; what to run, and what you guessed. Put other problems you notice in one closing line that offers a Review.
+
+When chapters pile up, merge rules that say the same thing and keep every trial. If one shadow fills several chapters, change the foil instead of adding another rule.
 
 ## Care with stories
 

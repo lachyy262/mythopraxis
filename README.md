@@ -123,6 +123,18 @@ and which foil would fix that?
 [paste your prompt]
 ```
 
+## When your agent gets it wrong
+
+An agent's first bad day is worth keeping. Bring the conversation, and Mythopraxis turns it into three things: a fix in the right place, a test that every later version has to pass, and a short chapter your team will remember by name.
+
+```text
+Use Mythopraxis to stop our support agent doing this again.
+
+[paste the conversation, the prompt, and how the agent is run]
+```
+
+Sometimes the fix is a line in the prompt. If the prompt already says it, the fix belongs in the harness: a check in the loop, a permission or a better tool. In our first example, *The Second Yes*, an agent asked a customer to confirm something she had already confirmed. [See how a chapter is written](skills/mythopraxis/references/chapters.md).
+
 ## Bring your own characters
 
 The characters that ship with Mythopraxis come from myth, fiction and people who died long ago. Their stories are public domain, so anyone can build on them.
@@ -133,7 +145,7 @@ Your own prompts are yours. Name a coach you admired, a founder you study, or yo
 
 | Part | What it is |
 |---|---|
-| [The skill](skills/mythopraxis/SKILL.md) | Instructions any agent can follow to blend, cast, rehearse a scene and review a prompt. |
+| [The skill](skills/mythopraxis/SKILL.md) | Instructions any agent can follow to blend, cast, rehearse a scene, review a prompt and learn from a failure. |
 | [Character cards](docs/corpus.md) | The corpus: 47 characters ready to blend, from Odysseus and Scheherazade to Sherlock Holmes and Sancho Panza. Each [card](docs/character-cards.md) holds a character's story, wants, voice, gifts, shadows, scenes and foils, written in our own words from public-domain sources. |
 | [Pairing map](skills/mythopraxis/references/pairings.yaml) | Which characters balance which, why, and the working rule each pair settles into. |
 | [Casting sheet](skills/mythopraxis/references/casting-sheet.md) | Every gift on one page with its shadow and the foil that checks it, so an agent can choose a cast without opening every card. |

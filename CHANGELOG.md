@@ -4,6 +4,10 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Added a **Trial** mode to the skill. It confirms that an agent really failed, puts the fix in the prompt or the harness, and writes a named chapter with a test that later versions have to pass (`references/chapters.md`). Tried on fresh agents before release (`research/pilots/trial-mode`).
+- The skill and docs now say that a shadow names a failure to test for. They no longer say it predicts how an agent will fail, because our pilots did not reliably show that.
+- Added study 5 to the growing-through-trials pilot: whether Odysseus with Penelope is better balanced than either alone. It was not.
+
 ## 0.2.0-alpha.2 - 2026-12-22
 
 The corrected 0.2.0 alpha. Update to it if you installed 0.2.0-alpha.1.

@@ -16,7 +16,7 @@ Everything else in a blend is there to make those three sentences hold up in a r
 
 1. **Borrow the trait, not the costume.** The agent carries a character's gift. It never pretends to be the character, never mentions the story to a user, and never speaks in a borrowed voice.
 2. **A trait is a quality in a moment.** "Persistence" could mean anything. "Odysseus on the long road home" selects one kind of persistence, with a destination and a cost. Blend always writes the moment.
-3. **The shadow predicts the bug.** Every gift on a card has a shadow taken from the story. The lead gift's shadow is the most likely way the finished agent will fail, so blend names it in the prompt and builds the rest around it.
+3. **The shadow says what to test.** Every gift on a card has a shadow taken from the story. It names a way the finished agent could fail, though [our pilots](../research/pilots/growing-through-trials/results.md) have not shown that it is reliably the most likely one. So blend names it in the prompt and builds the rest around it.
 4. **The foil is aimed, not added.** A foil is chosen because the pairing map says its gift checks the lead's shadow. A second nice quality that does not touch the shadow is only another adjective.
 5. **Stories for judgment, lists for levers, rules for lines.** A story is good at telling an agent who to be when its instructions collide. It is bad at reminding the agent that it may issue a $20 credit, that it must end with a verdict, or that it may never promise a refund. Those stay as short plain lists underneath the story.
 
