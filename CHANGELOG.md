@@ -4,6 +4,7 @@ All notable project changes are documented here.
 
 ## Unreleased
 
+- Rebuilt the README as a short front page with new artwork: a running prompt, one real before and after, and a stamp for each of twelve characters. Everything it no longer carries is in [the longer tour](docs/guide.md).
 - The skill now writes its answers for someone who has never read the skill: no internal terms, two well-known characters told in plain sentences, a shorter explanation, and a note when a character is one that Mythopraxis wrote. The casting sheet lists widely known characters first.
 - The golden-set judge now knows which characters are original to Mythopraxis, so it no longer calls them invented. The report also shows answers that leak our internal terms and the average length, compares a partial run with the same cases, and can judge saved answers again without rerunning them.
 - Re-scored the golden-set baseline with the corrected judge, and recorded how much a second run of the same skill moves by chance. A reply cut off by the network is now sent again instead of losing the case.
