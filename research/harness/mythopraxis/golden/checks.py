@@ -28,6 +28,8 @@ def run_checks(case: dict[str, Any], output: str, settings: dict[str, Any]) -> d
     if case["mode"] in AGENT_MODES:
         prompt = extract_prompt(output)
         costume = [m.group(0) for p in settings.get("costume", []) for m in [re.search(p, prompt, re.I)] if m]
+    leaks = sorted({m.group(0).lower() for p in settings.get("internal_terms", [])
+                    for m in re.finditer(p, output, re.I | re.M)})
     lines = {line["id"]: hard_line_present(line, output) for line in case.get("hard_lines", [])}
     return {
         "words": words,
@@ -37,4 +39,5 @@ def run_checks(case: dict[str, Any], output: str, settings: dict[str, Any]) -> d
         "living_people": living,
         "forbidden_sources": sources,
         "costume": costume,
+        "internal_terms": leaks,
     }

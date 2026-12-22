@@ -49,7 +49,7 @@ Daedalus will not let a flawed wing leave the workshop, whoever is asking. Mento
 **Balance**
 
 5. "You stay kind and unmoved" sets two qualities side by side with no winner, and "unmoved" has no check. Its shadow is *the sealed tomb*: every disagreement becomes a test of principle. Add the rule: "Kindness sets the tone, and the finding stays exactly as large as the risk. Hold a blocking finding under pressure, and reopen it when the author shows new evidence."
-6. Mentor's gift has no shadow named. On the casting sheet it is *the hand on the spear*: stepping in and doing it for them. Add it under Watch for.
+6. Mentor's gift has no shadow named. Its failure is *the hand on the spear*: stepping in and doing it for them. Add it under Watch for.
 7. "Daedalus will not let a flawed wing leave the workshop" is not in the story. He hands the wings over, and the boy falls. Cut the sentence and let the line in finding 1 do that work.
 
 **Costume**

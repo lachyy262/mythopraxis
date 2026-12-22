@@ -1,4 +1,4 @@
-"""Command line: python -m mythopraxis.golden {run,report,promote,demo}."""
+"""Command line: python -m mythopraxis.golden {run,rescore,report,promote,demo}."""
 import argparse
 import json
 import shutil
@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 
 from mythopraxis.golden.compare import compare, history_row, summarize
-from mythopraxis.golden.report import render_html, render_markdown
-from mythopraxis.golden.runner import GOLDEN, load_config, run_golden
+from mythopraxis.golden.report import render_html, render_markdown, render_notice
+from mythopraxis.golden.runner import GOLDEN, load_config, rescore, run_golden
 
 
 def _load(path: Path | None):
@@ -33,6 +33,10 @@ def build_report(root: Path, current_dir: Path, baseline_dir: Path | None, previ
     if current_results is None:
         raise SystemExit(f"no results.json in {current_dir}")
     baseline_results, previous_results = _load(baseline_dir), _load(previous_dir)
+    ran = {record["id"] for record in current_results["cases"]}
+    for earlier in (baseline_results, previous_results):
+        if earlier:  # a run of a few cases is compared with those same cases, not with the whole set
+            earlier["cases"] = [record for record in earlier["cases"] if record["id"] in ran]
     current = summarize(current_results, config)
     baseline = summarize(baseline_results, config) if baseline_results else None
     previous = summarize(previous_results, config) if previous_results else None
@@ -68,6 +72,10 @@ def main(argv=None) -> int:
     run.add_argument("--controls", type=Path, help="controls.jsonl cache of bare-model answers")
     run.add_argument("--label", default="")
 
+    res = sub.add_parser("rescore", help="judge a run's saved answers again (about 20 calls)")
+    res.add_argument("--run", type=Path, required=True)
+    res.add_argument("--out", type=Path, required=True)
+
     rep = sub.add_parser("report", help="compare a run with the baseline and write the HTML report")
     rep.add_argument("--current", type=Path, required=True)
     rep.add_argument("--baseline", type=Path)
@@ -77,6 +85,7 @@ def main(argv=None) -> int:
     rep.add_argument("--html", type=Path, required=True)
     rep.add_argument("--summary", type=Path, help="append a Markdown summary here (e.g. $GITHUB_STEP_SUMMARY)")
     rep.add_argument("--hint", default="", help="a line added to the Markdown summary")
+    rep.add_argument("--notice", action="store_true", help="also print the metrics as a GitHub Actions notice")
     rep.add_argument("--gate", action="store_true", help="exit 1 when the quality gate fails")
 
     pro = sub.add_parser("promote", help="make a run the new baseline")
@@ -97,12 +106,25 @@ def main(argv=None) -> int:
               f"{results['seconds']:.0f}s -> {args.out / 'results.json'}")
         return 0
 
+    if args.command == "rescore":
+        from mythopraxis.golden.client import AnthropicClient
+        saved = _load(args.run)
+        if saved is None:
+            raise SystemExit(f"no results.json in {args.run}")
+        results = rescore(root, saved, args.out, AnthropicClient())
+        errors = sum(len(r["errors"]) for r in results["cases"])
+        print(f"{len(results['cases'])} answers judged again, {errors} errors, "
+              f"${results['rescored']['cost_usd']:.2f} -> {args.out / 'results.json'}")
+        return 0
+
     if args.command == "report":
         comparison = build_report(root, args.current, args.baseline, args.previous, args.html, args.history,
                                   args.record, args.summary, args.hint)
         print(f"{comparison['direction']['label']} | gate {comparison['gate']['status']} | {args.html}")
         for reason in comparison["gate"]["reasons"]:
             print(f"  - {reason}")
+        if args.notice:  # GitHub shows this on the run page, and the API returns it without a download
+            print(f"::notice title=Golden set::{render_notice(comparison)}")
         return 1 if args.gate and comparison["gate"]["status"] == "fail" else 0
 
     if args.command == "promote":

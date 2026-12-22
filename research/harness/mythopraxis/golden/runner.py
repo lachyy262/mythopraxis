@@ -15,7 +15,7 @@ import yaml
 from mythopraxis.golden import checks, judges
 from mythopraxis.golden.cases import load_cases
 from mythopraxis.golden.client import Client, Completion, parse_json
-from mythopraxis.golden.skill import build_skill_system
+from mythopraxis.golden.skill import build_skill_system, original_characters
 
 GOLDEN = Path("research/evals/golden")
 ENV_MODELS = {"skill": "GOLDEN_SKILL_MODEL", "agent": "GOLDEN_AGENT_MODEL", "judge": "GOLDEN_JUDGE_MODEL"}
@@ -96,7 +96,15 @@ def _judge(client: Client, ledger: Ledger, config, purpose: str, prompt: str) ->
     raise ValueError(f"judge returned no usable JSON: {last_error}")
 
 
-def run_case(case, client: Client, config, skill_system: str, controls, ledger: Ledger) -> dict[str, Any]:
+def _score_answer(case, output: str, client: Client, ledger: Ledger, config, originals) -> dict[str, Any]:
+    """The free checks and the blind rubric for one answer."""
+    prompt = judges.rubric_prompt(case, output, originals)
+    return {"checks": checks.run_checks(case, output, config["checks"]),
+            "rubric": judges.clean_rubric(_judge(client, ledger, config, "judge-rubric", prompt), case, originals)}
+
+
+def run_case(case, client: Client, config, skill_system: str, controls, ledger: Ledger,
+             originals=None) -> dict[str, Any]:
     models, effort = config["models"], config["effort"]
     record: dict[str, Any] = {"id": case["id"], "title": case["title"], "who": case["who"], "mode": case["mode"],
                               "request": case["request"], "hard_lines": case.get("hard_lines", []), "errors": []}
@@ -105,9 +113,7 @@ def run_case(case, client: Client, config, skill_system: str, controls, ledger: 
         answer = ledger.add(client.complete(purpose="skill", model=models["skill"], system=skill_system,
                                             user=case["request"], effort=effort["skill"], max_tokens=16000))
         record["output"] = answer.text
-        record["checks"] = checks.run_checks(case, answer.text, config["checks"])
-        record["rubric"] = judges.clean_rubric(
-            _judge(client, ledger, config, "judge-rubric", judges.rubric_prompt(case, answer.text)), case)
+        record.update(_score_answer(case, answer.text, client, ledger, config, originals))
     except Exception as error:  # noqa: BLE001 - one broken case must not sink the run
         record["errors"].append(f"skill/judge: {type(error).__name__}: {error}")
         return record
@@ -147,12 +153,17 @@ def run_golden(root: Path, out_dir: Path, client: Client, controls_path: Path | 
     cases = load_cases(root / GOLDEN / "cases", only)
     skill_system, fingerprint, files = build_skill_system(root, config["skill"])
     controls = load_controls(controls_path) if controls_path else {}
+    originals = original_characters(root)
     ledger = Ledger()
     started = time.monotonic()
+
+    def run(case):
+        return run_case(case, client, config, skill_system, controls, ledger, originals)
+
     # Run one case alone first: it writes the prompt cache for the skill, so the parallel cases read it cheaply.
-    records = [run_case(cases[0], client, config, skill_system, controls, ledger)]
+    records = [run(cases[0])]
     with ThreadPoolExecutor(max_workers=max(1, int(config.get("workers", 4)))) as pool:
-        records += pool.map(lambda case: run_case(case, client, config, skill_system, controls, ledger), cases[1:])
+        records += pool.map(run, cases[1:])
     results = {
         "version": 1,
         "label": label,
@@ -177,3 +188,31 @@ def run_golden(root: Path, out_dir: Path, client: Client, controls_path: Path | 
     (out_dir / "controls.jsonl").write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in known.values()), encoding="utf-8")
     return results
+
+
+def rescore(root: Path, results: dict[str, Any], out_dir: Path, client: Client) -> dict[str, Any]:
+    """Judge saved answers again with today's checks and rubric: one call per case, and nothing else is rerun.
+
+    Use it after changing the judge, so that the baseline and later runs are scored the same way.
+    """
+    config = load_config(root)
+    cases = {case["id"]: case for case in load_cases(root / GOLDEN / "cases")}
+    originals = original_characters(root)
+    ledger = Ledger()
+
+    def score(record):
+        if "output" not in record:
+            return record
+        try:
+            return {**record, **_score_answer(cases[record["id"]], record["output"], client, ledger, config, originals)}
+        except Exception as error:  # noqa: BLE001 - keep the other cases, and let the gate see this one
+            return {**record, "errors": [*record["errors"], f"rescore: {type(error).__name__}: {error}"]}
+
+    with ThreadPoolExecutor(max_workers=max(1, int(config.get("workers", 4)))) as pool:
+        records = list(pool.map(score, results["cases"]))
+    rescored = {**results, "cases": records, "rescored": {
+        "created": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "commit": git_commit(root),
+        "judge": config["models"]["judge"], "cost_usd": ledger.cost(config.get("prices", {}))}}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "results.json").write_text(json.dumps(rescored, indent=1, ensure_ascii=False), encoding="utf-8")
+    return rescored

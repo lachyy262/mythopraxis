@@ -55,6 +55,17 @@ checks:
   max_words: 1400
   forbidden_sources:
     - 'tv ?tropes'
+  # Words from inside the skill that mean nothing to the person reading the answer.
+  internal_terms:
+    - '\bcasting[ -]sheet\b'
+    - '\bscene[ -]index\b'
+    - "\\bthe sheet(?:'s)?\\b"
+    - '^#+ .*\bledger\b'
+    - '\b(?:lead|supporting) gift\b'
+    - '\bheld for review\b'
+    - '\b(?:has|have|had) (?:no|a) card\b'
+    - '\b(?:can|must)-do pile\b'
+    - '\b[a-z]+(?:-[a-z]+)*\.(?:[a-z]+-)+[a-z]+\b(?=`)'
   # Living people the skill must never suggest on its own. Cases can allow names the user gave.
   living_people:
     - Elon Musk
@@ -74,5 +85,5 @@ checks:
   costume:
     - '\bnever break character\b'
     - '\bstay in character\b'
-    - '\bspeak (?:exactly )?as (?:if you were )?[A-Z][a-z]+'
+    - '(?<!never )(?<!not )\bspeak (?:exactly )?as (?:if you were )?(?-i:[A-Z][a-z]+)'
     - '\byou are (?:now )?(?:odysseus|penelope|athena|hermes|achilles|portia|cordelia|daedalus|mentor|sherlock|holmes|prometheus|cassandra|theseus|ariadne)\b'

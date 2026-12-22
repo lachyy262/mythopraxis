@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import time
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -38,7 +39,21 @@ class AnthropicClient:
             import anthropic
         except ImportError as error:
             raise RuntimeError("install mythopraxis[providers] to run the golden eval live") from error
+        import httpx
         self._client = anthropic.Anthropic(max_retries=4)
+        self._dropped = (anthropic.APIConnectionError, httpx.TransportError)
+
+    def _send(self, kwargs):
+        """The SDK retries a request that fails to start. A connection lost halfway through a reply is retried here."""
+        for attempt in range(3):
+            try:
+                with self._client.messages.stream(**kwargs) as stream:
+                    return stream.get_final_message()
+            except self._dropped:
+                if attempt == 2:
+                    raise
+                time.sleep(2 ** attempt)
+        raise AssertionError("unreachable")
 
     def complete(self, *, purpose, model, system, user, effort, max_tokens=8000):
         del purpose
@@ -51,8 +66,7 @@ class AnthropicClient:
         if system:
             # The skill prompt is the same for every case, so cache it.
             kwargs["system"] = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
-        with self._client.messages.stream(**kwargs) as stream:
-            message = stream.get_final_message()
+        message = self._send(kwargs)
         if message.stop_reason == "refusal":
             raise RefusalError(f"{model} declined the request")
         if message.stop_reason == "max_tokens":
