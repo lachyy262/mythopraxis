@@ -105,10 +105,9 @@ with angry travellers, but it must never promise a refund it cannot give.
 ```
 
 ```text
-Use Mythopraxis to rewrite this system prompt as a blend. Keep every rule,
-but give the agent a character to reason from.
+Use Mythopraxis to recast this agent. It gives in when customers push.
 
-[paste your system prompt]
+[paste your prompt, and one conversation that went badly]
 ```
 
 ```text
@@ -122,6 +121,17 @@ and which foil would fix that?
 
 [paste your prompt]
 ```
+
+## Recast an agent you already run
+
+Your support, sales or voice agent works until a customer pushes. Then two of its rules collide and it picks the wrong one. Paste in the prompt and one bad conversation, and Recast gives you back:
+
+- **the collision:** the two lines that pull apart, and what settles them today
+- **a new prompt,** ready to paste over the old one, with a short character that settles the clash and your own rules kept
+- **harness rules:** the one check that software should make, so the hardest moment doesn't rest on the prompt alone
+- **a replay:** the hard moment and a lookalike where the right answer is a quick yes, to run on both prompts
+
+It works on plain text, so it doesn't matter which platform your agent runs on. [See three agents recast](research/pilots/recast), with every reply from the first trial run.
 
 ## When your agent gets it wrong
 
@@ -145,7 +155,7 @@ Your own prompts are yours. Name a coach you admired, a founder you study, or yo
 
 | Part | What it is |
 |---|---|
-| [The skill](skills/mythopraxis/SKILL.md) | Instructions any agent can follow to blend, cast, rehearse a scene, review a prompt and learn from a failure. |
+| [The skill](skills/mythopraxis/SKILL.md) | Instructions any agent can follow to recast a prompt, blend, cast, rehearse a scene, review a prompt and learn from a failure. |
 | [Character cards](docs/corpus.md) | The corpus: 47 characters ready to blend, from Odysseus and Scheherazade to Sherlock Holmes and Sancho Panza. Each [card](docs/character-cards.md) holds a character's story, wants, voice, gifts, shadows, scenes and foils, written in our own words from public-domain sources. |
 | [Pairing map](skills/mythopraxis/references/pairings.yaml) | Which characters balance which, why, and the working rule each pair settles into. |
 | [Casting sheet](skills/mythopraxis/references/casting-sheet.md) | Every gift on one page with its shadow and the foil that checks it, so an agent can choose a cast without opening every card. |

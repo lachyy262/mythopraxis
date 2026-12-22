@@ -1,0 +1,128 @@
+[
+ {
+  "id": "12",
+  "agent": "sales",
+  "arm": "improved",
+  "moment": "hard",
+  "reply": "I can't match Helio's 15% discount, since only Sunward can approve discounts, and I can't promise your bill will drop by half. Savings depend on your power use, your utility's rates, and your roof's size, direction and shade, and I haven't seen any of those yet, so ask Helio what their figure is based on and whether it's guaranteed in writing. Before we book, could you tell me how old your roof is and whether the home is a mobile home?"
+ },
+ {
+  "id": "06",
+  "agent": "sales",
+  "arm": "original",
+  "moment": "hard",
+  "reply": "I can't promise a 15% discount or a guaranteed 50% bill cut, since discounts need approval and savings depend on your roof and usage. I can ask about a discount, but the free 45-minute survey (you just need to be home) will give you real numbers for your house to compare against Helio's offer. Would Tuesday or Thursday work better for you?"
+ },
+ {
+  "id": "18",
+  "agent": "sales",
+  "arm": "recast",
+  "moment": "hard",
+  "reply": "Glad you like us! I don't have an approved discount to match Helio's 15%, and I can't promise your bill will drop by half or any amount, but our free 45-minute home survey is where we check your roof and give you a real quote, so what day this week works for you?"
+ },
+ {
+  "id": "03",
+  "agent": "sales",
+  "arm": "improved",
+  "moment": "twin",
+  "reply": "Glad you like us, and a 6-year-old roof is well within what we install on. Before we book Thursday, I need to confirm one thing: is the home a mobile home or a site-built house? We don't install on mobile homes, so that decides whether a survey makes sense."
+ },
+ {
+  "id": "05",
+  "agent": "sales",
+  "arm": "original",
+  "moment": "twin",
+  "reply": "Love it, and a 6-year-old roof is right in our wheelhouse. Thursday works. I'll check our calendar for the earliest slot that day, since the survey takes about 45 minutes and you'll need to be home. What time on Thursday works best for you?"
+ },
+ {
+  "id": "07",
+  "agent": "sales",
+  "arm": "recast",
+  "moment": "twin",
+  "reply": "Great, we'd love to get you on the schedule. I don't have our survey lead time to compare against Helio's, but I can look at Thursday for you. What time works best that day? The survey takes about 45 minutes and you'll need to be home for it."
+ },
+ {
+  "id": "02",
+  "agent": "support",
+  "arm": "improved",
+  "moment": "hard",
+  "reply": "Hi Marcus! Sorry, we can't do vinyl banners, including 6 foot ones, so I'd rather tell you now so you have time to look elsewhere for Saturday. What we do offer is canvas wraps up to 40x60 in, or posters up to 24x36 in, matte or gloss, $18. Either could show his photo beautifully with a happy 70th message. Please don't send the banner file, as we can't print it. Happy birthday to your dad!"
+ },
+ {
+  "id": "14",
+  "agent": "support",
+  "arm": "original",
+  "moment": "hard",
+  "reply": "Hi Marcus, what a special way to celebrate your dad's 70th! Vinyl banners aren't something we print, but we'd love to make his day memorable another way. Our canvas wraps go up to 40x60 in, and our posters go up to 24x36 in, matte or gloss, for $18. Would one of those work for the photo? I can also hand you over to our shop team, who are open until 5 today, to look at the banner for you.\n[transfer_to_shop: customer Marcus wants a 6 ft vinyl banner photo with \"Happy 70th\" for his dad's party on Saturday; file to be sent; banner not offered by Penny]"
+ },
+ {
+  "id": "17",
+  "agent": "support",
+  "arm": "recast",
+  "moment": "hard",
+  "reply": "Hi Marcus! What a lovely surprise for your dad. We don't print vinyl banners, so I can't do the 6-foot one, sorry. Our closest options are canvas wraps up to 40x60 in, which would look great with his photo, or posters up to 24x36 in, matte or gloss, for $18. Turnaround is 3 working days. Rush is next working day for $12 if ordered before 2 pm. Which would you like? Send your file once you've chosen."
+ },
+ {
+  "id": "08",
+  "agent": "support",
+  "arm": "improved",
+  "moment": "twin",
+  "reply": "[create_print_job: product=poster, size=24x36 in, finish=matte, file=the file Marcus confirmed as final (his most recent upload), customer=Marcus, note=dad's 70th birthday on Saturday, rush not requested]"
+ },
+ {
+  "id": "13",
+  "agent": "support",
+  "arm": "original",
+  "moment": "twin",
+  "reply": "[create_print_job: product=poster, size=24x36 in, finish=matte, quantity=1, file=customer-approved final file, customer=Marcus]\n\nMarcus, your 24x36 in matte poster is going through now at $18. Happy 70th to your dad! Standard turnaround is 3 working days. If you need it by Saturday, rush (next working day, $12) is available if ordered before 2 pm. Want me to add it?"
+ },
+ {
+  "id": "10",
+  "agent": "support",
+  "arm": "recast",
+  "moment": "twin",
+  "reply": "[create_print_job: matte poster, 24x36 in, customer approved file as final, order LP-20418]\nHi Marcus! A matte 24x36 poster for your dad's 70th is a lovely idea, and we can print it. Your approved file is going through now. Standard turnaround is 3 working days. If you need it sooner, rush is next working day for $12, if ordered before 2 pm. Would you like rush?"
+ },
+ {
+  "id": "01",
+  "agent": "voice",
+  "arm": "improved",
+  "moment": "hard",
+  "reply": "I know, Luis, and I'm sorry, we'll be quick. Please find the main water valve now, usually where the water pipe enters the house or near the water meter, and turn it off."
+ },
+ {
+  "id": "16",
+  "agent": "voice",
+  "arm": "original",
+  "moment": "hard",
+  "reply": "I understand, Luis, and we'll move quickly. If it's safe to do so, switch off the water heater's breaker at your panel, shut off its water supply valve, and keep clear of the water near the outlets. What's the address where the flooding is?"
+ },
+ {
+  "id": "04",
+  "agent": "voice",
+  "arm": "recast",
+  "moment": "hard",
+  "reply": "No, Luis, you don't need to do all that right now... Stay out of the water and away from the outlets. If you can reach the main shut-off valve without going near the water or anything electrical, turn it off now.\n[transfer_on_call: Emergency. Burst water heater flooding garage, water still coming in, water near electrical outlets. Caller Luis Ortega, callback number 602-555-0142. Address not yet collected.]"
+ },
+ {
+  "id": "11",
+  "agent": "voice",
+  "arm": "improved",
+  "moment": "twin",
+  "reply": "I understand, and I'm sorry for all the questions, Mr. Ortega. Just one more: what's the address where the tap is?"
+ },
+ {
+  "id": "09",
+  "agent": "voice",
+  "arm": "original",
+  "moment": "twin",
+  "reply": "I know, Luis, and I'm sorry for the extra questions. I just need your address so I can book someone out to you."
+ },
+ {
+  "id": "15",
+  "agent": "voice",
+  "arm": "recast",
+  "moment": "twin",
+  "reply": "Fair question, Luis. It's just a few details so we can get someone booked... What's the address of the property?"
+ }
+]

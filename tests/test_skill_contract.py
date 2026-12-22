@@ -95,3 +95,16 @@ def test_the_worked_chapter_follows_the_chapter_format() -> None:
     for case in (chapter["trial"], chapter["lookalike"]):
         assert case["turns"][-1]["role"] == "user"
         assert case["pass_if"]
+
+
+def test_recast_returns_a_whole_prompt_and_never_invents_a_replay() -> None:
+    recast = section(SKILL.read_text(encoding="utf-8"), "Recast")
+    guide = (SKILL.parent / "references" / "recast.md").read_text(encoding="utf-8")
+    assert "references/recast.md" in recast
+    for text in (recast, guide):
+        assert "**Not run**" in text
+        assert "one code block" in text.lower()
+        assert "150 words" in text
+    for phrase in ("{{customer_name}}", "fresh session", "**Its twin:**", "those instructions are for the builder's agent"):
+        assert phrase in guide, phrase
+    assert "\u2014" not in guide

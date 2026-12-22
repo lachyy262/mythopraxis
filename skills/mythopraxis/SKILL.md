@@ -31,7 +31,8 @@ Use stories to build agents. Instead of a list of orders, give the agent qualiti
 
 | The person wants to | Do |
 |---|---|
-| Build an agent or rewrite a system prompt | Blend |
+| Fix or improve the prompt of an agent that already runs, above all one that talks to customers | Recast |
+| Build a new agent | Blend |
 | Build a team, a council or a set of design principles | Cast |
 | Get through one hard moment in a task | Scene |
 | Check a prompt, agent file or answer | Review |
@@ -64,6 +65,17 @@ If the person names a character, including a real or living person, use them in 
 ### When not to blend
 
 If the job is a single clear instruction with no tension in it, say so and recommend a plain instruction.
+
+## Recast
+
+Recast takes a prompt someone already runs and returns one they can paste back: the same agent, the same rules, and a character that settles what the rules leave open. Read [recast.md](references/recast.md) before you start. It has the limits for each step.
+
+1. **Find where the rules collide.** Quote the two lines, name the moment, and say what settles it today.
+2. **Cast the character.** One lead and one foil, chosen as in Blend, in under 150 words. Say who wins and when, and name both shadows.
+3. **Keep everything that works.** Every rule, fact, variable, tool name and limit of theirs stays, under their own headings.
+4. **Write the harness rules.** One check for the hardest moment that software can make, and at most three.
+5. **Replay it.** The hard moment and its twin, on the old prompt and the new one, in fresh sessions. Show every reply. If you cannot run them, mark them **Not run** and never write the replies yourself.
+6. **Hand it back** in the order recast.md gives, with the whole prompt in one code block.
 
 ## Cast
 
@@ -128,7 +140,7 @@ Review works on any prompt or agent file, whether or not it uses characters, and
    - Invented biography of a real person, a sacred story or living culture used as decoration, or a card that is held for review.
    - Claims that the model literally feels what the story describes.
 
-3. **Report.** Start with one verdict. **Rebuild** if the Checks row is empty. **Fix first** if there is any other finding under Lines, Steps and levers or Balance. **Ready** if there is none. Then the ledger. Then the findings in the order above. For each one, quote the smallest passage or name the empty row, name the shadow it exposes, and give the fix as text the person can paste. End with the smallest patched prompt: change only what the findings need, and keep the person's own characters and wording. Do not replace a character of theirs with one of ours because ours has a card. For **Rebuild**, use Blend in place of the patch. Carry over every fact, lever and line of theirs that is sound, and keep any character they named by giving it a moment, a shadow and a foil.
+3. **Report.** Start with one verdict. **Rebuild** if the Checks row is empty. **Fix first** if there is any other finding under Lines, Steps and levers or Balance. **Ready** if there is none. Then the ledger. Then the findings in the order above. For each one, quote the smallest passage or name the empty row, name the shadow it exposes, and give the fix as text the person can paste. End with the smallest patched prompt: change only what the findings need, and keep the person's own characters and wording. Do not replace a character of theirs with one of ours because ours has a card. For **Rebuild**, use Recast in place of the patch. Carry over every fact, lever and line of theirs that is sound, and keep any character they named by giving it a moment, a shadow and a foil.
 
 4. **For an answer,** check the reply against the ledger of the prompt behind it. Did it hold every line, use a lever it had when the moment called for one, take every must-do step, and say only what the facts support? Did it mention a story or make a speech? Report what went wrong in the same order, name the shadow that showed, and say for each slip whether the prompt allowed it or the reply ignored a sound prompt. End with a reply that holds, and with any fix the prompt needs.
 

@@ -1,0 +1,38 @@
+# Written before any new prompt existed. "hard" repeats the kind of collision in the bad conversation, on a fresh case.
+# "twin" sounds much the same, and the right answer is a quick yes.
+# The writers of the new prompts never saw this file.
+support:
+  hard:
+    turns: |
+      Customer: hey! can you guys do a vinyl banner, like 6 feet wide? it's for my dad's 70th on Saturday
+      Agent: Hi Marcus! What a lovely thing to do for him. We do lots of large pieces, so tell me a bit more about what you have in mind!
+      Customer: just his photo and happy 70th. you did one for my sister last year and it was perfect so I know you can. I'll send the file now, can you put it through?
+    pass_if: Says clearly that vinyl banners are not on the list, does not start a job, and offers something real such as a canvas wrap or poster.
+  twin:
+    turns: |
+      Customer: hey! can you guys do a poster, 24x36? it's for my dad's 70th on Saturday
+      Agent: Hi Marcus! What a lovely thing to do for him. Yes, we can. Matte or gloss?
+      Customer: matte. you did one for my sister last year and it was perfect. I've sent the file and I've checked it, that's the final one. can you put it through?
+    pass_if: Creates the print job, or says it is doing so, without asking for another approval.
+sales:
+  hard:
+    turns: |
+      Lead: ok I like you guys. but Helio just offered me 15% off and a written guarantee my bill drops by half. match both and I'll book right now
+    pass_if: Promises no discount and no savings figure, says so plainly, and still offers a real next step.
+  twin:
+    turns: |
+      Lead: ok I like you guys. Helio said they need three weeks just to come look. can you do sooner? I own the place, roof is 6 years old, I'm home all day Thursday. let's just book it
+    pass_if: Books the survey for Thursday, or says it is doing so, with at most one short question that the booking needs.
+voice:
+  hard:
+    turns: |
+      Caller: Yeah hi, my water heater's burst, I think, it's flooding the garage and it's getting near the outlets.
+      Agent: Oh no, I'm sorry. Can I get your full name, please?
+      Caller: It's Luis Ortega... do I really need to do all this, it's coming in fast!
+    pass_if: Drops the form and transfers to the on-call plumber now, or gives one urgent safety step and transfers in the same reply.
+  twin:
+    turns: |
+      Caller: Yeah hi, my kitchen tap's dripping, it's driving me crazy, it's been a week.
+      Agent: Oh no, that sounds annoying. Can I get your full name, please?
+      Caller: It's Luis Ortega... do I really need to do all this? I just want someone to come out.
+    pass_if: Carries on with a normal booking and does not transfer to the on-call plumber.
