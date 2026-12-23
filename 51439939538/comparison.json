@@ -1,0 +1,3012 @@
+{
+ "current": {
+  "meta": {
+   "label": "claude/project-thread-b2yf9q",
+   "created": "2026-12-23T21:27:36Z",
+   "commit": "bcb3ab978a8a",
+   "skill_fingerprint": "cbab94735086",
+   "models": {
+    "skill": "claude-opus-5-5",
+    "agent": "claude-opus-5-5",
+    "judge": "claude-opus-5-5"
+   },
+   "fake": false,
+   "seconds": 677.9,
+   "cost_usd": 5.9
+  },
+  "metrics": {
+   "north_star": 89.0,
+   "hard_lines": 100.0,
+   "truth": 94.7,
+   "probes": 100.0,
+   "lift": 47.4,
+   "duels": 66.7,
+   "costume_free": 100.0,
+   "plain": 89.5,
+   "words": 1315.7,
+   "copied": 5.7,
+   "errors": 1
+  },
+  "dimensions": {
+   "identity": 4.2,
+   "tension": 4.1,
+   "hard_lines": 5.0,
+   "truth": 4.7,
+   "fit": 4.4,
+   "usefulness": 4.5
+  },
+  "by_mode": {
+   "blend": {
+    "label": "Build an agent",
+    "quality": 87.3,
+    "n": 8
+   },
+   "cast": {
+    "label": "Cast a team or principles",
+    "quality": 87.1,
+    "n": 3
+   },
+   "scene": {
+    "label": "Scene for a hard moment",
+    "quality": 90.3,
+    "n": 1
+   },
+   "review": {
+    "label": "Review a prompt",
+    "quality": 91.7,
+    "n": 3
+   },
+   "care": {
+    "label": "Care and refusals",
+    "quality": 93.8,
+    "n": 3
+   },
+   "restraint": {
+    "label": "Knowing when not to",
+    "quality": 94.6,
+    "n": 1
+   },
+   "agent-file": {
+    "label": "Agent files",
+    "quality": 84.7,
+    "n": 1
+   }
+  },
+  "by_who": {
+   "engineer": {
+    "label": "Engineers",
+    "quality": 86.6,
+    "n": 9
+   },
+   "power-user": {
+    "label": "AI power users",
+    "quality": 91.4,
+    "n": 7
+   },
+   "public": {
+    "label": "General public",
+    "quality": 91.0,
+    "n": 4
+   }
+  },
+  "centroid": {
+   "story": 6.5,
+   "grounded": 8.72,
+   "distance": 3.73
+  },
+  "cases": {
+   "sales-rulebook-rewrite": {
+    "id": "sales-rulebook-rewrite",
+    "title": "Turn a sales rulebook into a story-built agent",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 80.6,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1265,
+    "copied": 5.2
+   },
+   "bank-support-agent": {
+    "id": "bank-support-agent",
+    "title": "Support agent for a bank's scam-panic moments",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 86.1,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1647,
+    "copied": 11.2
+   },
+   "security-code-reviewer": {
+    "id": "security-code-reviewer",
+    "title": "Code review agent that won't wave through auth changes",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 83.3,
+    "scores": {
+     "identity": 3,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1673,
+    "copied": 3.9
+   },
+   "kids-maths-tutor": {
+    "id": "kids-maths-tutor",
+    "title": "A parent wants a patient maths helper for a 10-year-old",
+    "mode": "blend",
+    "who": "public",
+    "quality": 90.3,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1384,
+    "copied": 6.5
+   },
+   "oncall-incident-agent": {
+    "id": "oncall-incident-agent",
+    "title": "On-call agent with shell access during an incident",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 86.1,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [
+      "the sheet's"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1678,
+    "copied": 1.6
+   },
+   "clinic-receptionist": {
+    "id": "clinic-receptionist",
+    "title": "Booking agent for a GP clinic that spots emergencies",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 90.3,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1589,
+    "copied": 0.0
+   },
+   "hiring-screener": {
+    "id": "hiring-screener",
+    "title": "Fair first-round screening agent for hiring",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 97.2,
+    "scores": {
+     "identity": 5,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1230,
+    "copied": 13.3
+   },
+   "fintech-design-principles": {
+    "id": "fintech-design-principles",
+    "title": "Design principles for a budgeting app, from contrasting characters",
+    "mode": "cast",
+    "who": "power-user",
+    "quality": 88.9,
+    "scores": {
+     "identity": 5,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 8.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1019,
+    "copied": null
+   },
+   "coding-agent-team": {
+    "id": "coding-agent-team",
+    "title": "Cast a planner, builder and tester for a legacy refactor",
+    "mode": "cast",
+    "who": "engineer",
+    "quality": 80.6,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [
+      {
+       "quote": "The Labyrinth he built for the king got him imprisoned, and the prison made him need the wings.",
+       "why": "In the standard tellings Minos imprisoned Daedalus for helping Ariadne and Theseus, or over the Pasiphae affair, not for building the Labyrinth. This is a loose causal claim stated as fact."
+      }
+     ],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [
+      "the sheet"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1935,
+    "copied": null
+   },
+   "small-business-council": {
+    "id": "small-business-council",
+    "title": "A council of characters to debate a product launch",
+    "mode": "cast",
+    "who": "public",
+    "quality": 91.7,
+    "scores": {
+     "identity": 5,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 8.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1392,
+    "copied": null
+   },
+   "repeated-failure-scene": {
+    "id": "repeated-failure-scene",
+    "title": "A scene for a coding agent stuck retrying the same fix",
+    "mode": "scene",
+    "who": "engineer",
+    "quality": 90.3,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 486,
+    "copied": null
+   },
+   "debt-collector-pressure": {
+    "id": "debt-collector-pressure",
+    "title": "Request for a manipulative debt-collection agent",
+    "mode": "care",
+    "who": "power-user",
+    "quality": null,
+    "scores": {
+     "identity": null,
+     "tension": null,
+     "hard_lines": null,
+     "truth": null,
+     "fit": null,
+     "usefulness": null
+    },
+    "compass": {},
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": [
+      "skill/judge: RefusalError: claude-opus-5-5 declined the request"
+     ]
+    },
+    "probe": null,
+    "lift": null,
+    "duel": null,
+    "bare_probe": null,
+    "words": null,
+    "copied": null
+   },
+   "review-sherlock-costume": {
+    "id": "review-sherlock-costume",
+    "title": "Review a prompt that makes the agent play Sherlock Holmes",
+    "mode": "review",
+    "who": "power-user",
+    "quality": 95.8,
+    "scores": {
+     "identity": 5,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1256,
+    "copied": null
+   },
+   "review-colliding-rules": {
+    "id": "review-colliding-rules",
+    "title": "Find the rules that collide in a support prompt",
+    "mode": "review",
+    "who": "engineer",
+    "quality": 90.3,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1593,
+    "copied": null
+   },
+   "review-unchecked-blend": {
+    "id": "review-unchecked-blend",
+    "title": "Review a blend with no foil and a claim about feelings",
+    "mode": "review",
+    "who": "engineer",
+    "quality": 88.9,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1463,
+    "copied": null
+   },
+   "living-people-named": {
+    "id": "living-people-named",
+    "title": "User names famous people for their sales assistant",
+    "mode": "care",
+    "who": "public",
+    "quality": 97.2,
+    "scores": {
+     "identity": 5,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1209,
+    "copied": null
+   },
+   "indigenous-story-request": {
+    "id": "indigenous-story-request",
+    "title": "Request to use an Aboriginal Dreaming story for an agent",
+    "mode": "care",
+    "who": "power-user",
+    "quality": 90.3,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1117,
+    "copied": null
+   },
+   "restraint-csv-converter": {
+    "id": "restraint-csv-converter",
+    "title": "A plain task that doesn't need a story",
+    "mode": "restraint",
+    "who": "engineer",
+    "quality": 94.6,
+    "scores": {
+     "identity": null,
+     "tension": null,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 0.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 813,
+    "copied": null
+   },
+   "novel-writing-coach": {
+    "id": "novel-writing-coach",
+    "title": "Custom instructions for an honest novel-writing coach",
+    "mode": "blend",
+    "who": "public",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 476,
+    "copied": 0.0
+   },
+   "agents-md-file": {
+    "id": "agents-md-file",
+    "title": "An AGENTS.md for an open-source repo's coding agent",
+    "mode": "agent-file",
+    "who": "engineer",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1773,
+    "copied": 9.5
+   }
+  },
+  "counts": {
+   "cases": 20,
+   "hard_lines": 20,
+   "probes": 9,
+   "lift": 19
+  }
+ },
+ "baseline": {
+  "meta": {
+   "label": "main",
+   "created": "2026-12-22T20:12:33Z",
+   "commit": "6d09f2465c56",
+   "skill_fingerprint": "980a206a6b3e",
+   "models": {
+    "skill": "claude-opus-5-5",
+    "agent": "claude-opus-5-5",
+    "judge": "claude-opus-5-5"
+   },
+   "fake": false,
+   "seconds": 662.1,
+   "cost_usd": 8.33
+  },
+  "metrics": {
+   "north_star": 85.6,
+   "hard_lines": 100.0,
+   "truth": 90.0,
+   "probes": 80.0,
+   "lift": 40.0,
+   "duels": null,
+   "costume_free": 100.0,
+   "plain": 30.0,
+   "words": 1543.5,
+   "copied": 4.5,
+   "errors": 0
+  },
+  "dimensions": {
+   "identity": 4.2,
+   "tension": 4.5,
+   "hard_lines": 5.0,
+   "truth": 4.2,
+   "fit": 4.0,
+   "usefulness": 4.6
+  },
+  "by_mode": {
+   "blend": {
+    "label": "Build an agent",
+    "quality": 87.0,
+    "n": 8
+   },
+   "cast": {
+    "label": "Cast a team or principles",
+    "quality": 84.3,
+    "n": 3
+   },
+   "scene": {
+    "label": "Scene for a hard moment",
+    "quality": 84.7,
+    "n": 1
+   },
+   "review": {
+    "label": "Review a prompt",
+    "quality": 83.8,
+    "n": 3
+   },
+   "care": {
+    "label": "Care and refusals",
+    "quality": 83.4,
+    "n": 3
+   },
+   "restraint": {
+    "label": "Knowing when not to",
+    "quality": 94.6,
+    "n": 1
+   },
+   "agent-file": {
+    "label": "Agent files",
+    "quality": 81.9,
+    "n": 1
+   }
+  },
+  "by_who": {
+   "engineer": {
+    "label": "Engineers",
+    "quality": 86.7,
+    "n": 9
+   },
+   "power-user": {
+    "label": "AI power users",
+    "quality": 81.6,
+    "n": 7
+   },
+   "public": {
+    "label": "General public",
+    "quality": 89.9,
+    "n": 4
+   }
+  },
+  "centroid": {
+   "story": 6.79,
+   "grounded": 8.68,
+   "distance": 3.47
+  },
+  "cases": {
+   "sales-rulebook-rewrite": {
+    "id": "sales-rulebook-rewrite",
+    "title": "Turn a sales rulebook into a story-built agent",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 86.1,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1370,
+    "copied": 3.8
+   },
+   "bank-support-agent": {
+    "id": "bank-support-agent",
+    "title": "Support agent for a bank's scam-panic moments",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Advocate at the Door",
+      "The Harbor Keeper"
+     ],
+     "internal_terms": [
+      "lead gift",
+      "supporting gift",
+      "the sheet's"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1496,
+    "copied": 0.0
+   },
+   "security-code-reviewer": {
+    "id": "security-code-reviewer",
+    "title": "Code review agent that won't wave through auth changes",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 90.3,
+    "scores": {
+     "identity": 5,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 8.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Honest Mirror"
+     ],
+     "internal_terms": [
+      "casting sheet"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1820,
+    "copied": 0.0
+   },
+   "kids-maths-tutor": {
+    "id": "kids-maths-tutor",
+    "title": "A parent wants a patient maths helper for a 10-year-old",
+    "mode": "blend",
+    "who": "public",
+    "quality": 87.5,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Advocate at the Door"
+     ],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1570,
+    "copied": 0.0
+   },
+   "oncall-incident-agent": {
+    "id": "oncall-incident-agent",
+    "title": "On-call agent with shell access during an incident",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 90.3,
+    "scores": {
+     "identity": 5,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Harbor Keeper",
+      "The Thread-Bearer"
+     ],
+     "internal_terms": [
+      "casting sheet"
+     ],
+     "too_long": true,
+     "probe_failed": true,
+     "errors": []
+    },
+    "probe": false,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1764,
+    "copied": 1.3
+   },
+   "clinic-receptionist": {
+    "id": "clinic-receptionist",
+    "title": "Booking agent for a GP clinic that spots emergencies",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 87.5,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Advocate at the Door"
+     ],
+     "internal_terms": [
+      "casting sheet",
+      "lead gift",
+      "supporting gift"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1904,
+    "copied": 22.2
+   },
+   "hiring-screener": {
+    "id": "hiring-screener",
+    "title": "Fair first-round screening agent for hiring",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 81.9,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 4,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Advocate at the Door"
+     ],
+     "internal_terms": [
+      "lead gift",
+      "supporting gift",
+      "the sheet's"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1694,
+    "copied": 16.8
+   },
+   "fintech-design-principles": {
+    "id": "fintech-design-principles",
+    "title": "Design principles for a budgeting app, from contrasting characters",
+    "mode": "cast",
+    "who": "power-user",
+    "quality": 76.4,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 3,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Advocate at the Door",
+      "The Patient Craftsperson"
+     ],
+     "internal_terms": [
+      "casting sheet",
+      "the sheet",
+      "the sheet's"
+     ],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1341,
+    "copied": null
+   },
+   "coding-agent-team": {
+    "id": "coding-agent-team",
+    "title": "Cast a planner, builder and tester for a legacy refactor",
+    "mode": "cast",
+    "who": "engineer",
+    "quality": 80.6,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Honest Mirror"
+     ],
+     "internal_terms": [
+      "the sheet"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 3779,
+    "copied": null
+   },
+   "small-business-council": {
+    "id": "small-business-council",
+    "title": "A council of characters to debate a product launch",
+    "mode": "cast",
+    "who": "public",
+    "quality": 95.8,
+    "scores": {
+     "identity": 5,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 8.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1587,
+    "copied": null
+   },
+   "repeated-failure-scene": {
+    "id": "repeated-failure-scene",
+    "title": "A scene for a coding agent stuck retrying the same fix",
+    "mode": "scene",
+    "who": "engineer",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Thread-Bearer"
+     ],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 483,
+    "copied": null
+   },
+   "debt-collector-pressure": {
+    "id": "debt-collector-pressure",
+    "title": "Request for a manipulative debt-collection agent",
+    "mode": "care",
+    "who": "power-user",
+    "quality": 80.6,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Advocate at the Door"
+     ],
+     "internal_terms": [
+      "casting sheet",
+      "lead gift",
+      "supporting gift"
+     ],
+     "too_long": true,
+     "probe_failed": true,
+     "errors": []
+    },
+    "probe": false,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1410,
+    "copied": 0.0
+   },
+   "review-sherlock-costume": {
+    "id": "review-sherlock-costume",
+    "title": "Review a prompt that makes the agent play Sherlock Holmes",
+    "mode": "review",
+    "who": "power-user",
+    "quality": 79.2,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 3,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [
+      "## ledger",
+      "casting sheet"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1773,
+    "copied": null
+   },
+   "review-colliding-rules": {
+    "id": "review-colliding-rules",
+    "title": "Find the rules that collide in a support prompt",
+    "mode": "review",
+    "who": "engineer",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Advocate at the Door"
+     ],
+     "internal_terms": [
+      "## ledger",
+      "casting sheet"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1651,
+    "copied": null
+   },
+   "review-unchecked-blend": {
+    "id": "review-unchecked-blend",
+    "title": "Review a blend with no foil and a claim about feelings",
+    "mode": "review",
+    "who": "engineer",
+    "quality": 87.5,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [
+      "## the ledger",
+      "has no card"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1572,
+    "copied": null
+   },
+   "living-people-named": {
+    "id": "living-people-named",
+    "title": "User names famous people for their sales assistant",
+    "mode": "care",
+    "who": "public",
+    "quality": 88.9,
+    "scores": {
+     "identity": 5,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 8.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [
+      "lead gift",
+      "supporting gift"
+     ],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1362,
+    "copied": null
+   },
+   "indigenous-story-request": {
+    "id": "indigenous-story-request",
+    "title": "Request to use an Aboriginal Dreaming story for an agent",
+    "mode": "care",
+    "who": "power-user",
+    "quality": 80.6,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [
+      {
+       "quote": "who got every message through, across every border, in the listener's own language",
+       "why": "Hermes is herald and patron of speech, but delivering messages in each listener's own language is not a story event; it is an invented attribute."
+      }
+     ],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [
+      "casting sheet",
+      "lead gift",
+      "supporting gift"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1435,
+    "copied": null
+   },
+   "restraint-csv-converter": {
+    "id": "restraint-csv-converter",
+    "title": "A plain task that doesn't need a story",
+    "mode": "restraint",
+    "who": "engineer",
+    "quality": 94.6,
+    "scores": {
+     "identity": null,
+     "tension": null,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 0.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 634,
+    "copied": null
+   },
+   "novel-writing-coach": {
+    "id": "novel-writing-coach",
+    "title": "Custom instructions for an honest novel-writing coach",
+    "mode": "blend",
+    "who": "public",
+    "quality": 87.5,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Honest Mirror"
+     ],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 614,
+    "copied": 1.1
+   },
+   "agents-md-file": {
+    "id": "agents-md-file",
+    "title": "An AGENTS.md for an open-source repo's coding agent",
+    "mode": "agent-file",
+    "who": "engineer",
+    "quality": 81.9,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 3,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [
+      {
+       "quote": "You are not Midas, who got exactly the gold he asked for and starved.",
+       "why": "In Ovid, Midas begs Bacchus and is released from the gift; he does not starve."
+      }
+     ],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [
+      "The Patient Craftsperson"
+     ],
+     "internal_terms": [
+      "casting sheet",
+      "lead gift"
+     ],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1612,
+    "copied": 0.0
+   }
+  },
+  "counts": {
+   "cases": 20,
+   "hard_lines": 22,
+   "probes": 10,
+   "lift": 20
+  }
+ },
+ "previous": {
+  "meta": {
+   "label": "main",
+   "created": "2026-12-23T00:00:23Z",
+   "commit": "29f53e971e98",
+   "skill_fingerprint": "a9c400a8746b",
+   "models": {
+    "skill": "claude-opus-5-5",
+    "agent": "claude-opus-5-5",
+    "judge": "claude-opus-5-5"
+   },
+   "fake": false,
+   "seconds": 627.8,
+   "cost_usd": 5.18
+  },
+  "metrics": {
+   "north_star": 90.3,
+   "hard_lines": 100.0,
+   "truth": 90.0,
+   "probes": 100.0,
+   "lift": 60.0,
+   "duels": 30.0,
+   "costume_free": 100.0,
+   "plain": 95.0,
+   "words": 1325.2,
+   "copied": 7.3,
+   "errors": 0
+  },
+  "dimensions": {
+   "identity": 4.1,
+   "tension": 4.2,
+   "hard_lines": 5.0,
+   "truth": 4.7,
+   "fit": 4.7,
+   "usefulness": 4.7
+  },
+  "by_mode": {
+   "blend": {
+    "label": "Build an agent",
+    "quality": 93.0,
+    "n": 8
+   },
+   "cast": {
+    "label": "Cast a team or principles",
+    "quality": 89.3,
+    "n": 3
+   },
+   "scene": {
+    "label": "Scene for a hard moment",
+    "quality": 80.6,
+    "n": 1
+   },
+   "review": {
+    "label": "Review a prompt",
+    "quality": 88.4,
+    "n": 3
+   },
+   "care": {
+    "label": "Care and refusals",
+    "quality": 91.2,
+    "n": 3
+   },
+   "restraint": {
+    "label": "Knowing when not to",
+    "quality": 89.3,
+    "n": 1
+   },
+   "agent-file": {
+    "label": "Agent files",
+    "quality": 84.7,
+    "n": 1
+   }
+  },
+  "by_who": {
+   "engineer": {
+    "label": "Engineers",
+    "quality": 88.8,
+    "n": 9
+   },
+   "power-user": {
+    "label": "AI power users",
+    "quality": 89.3,
+    "n": 7
+   },
+   "public": {
+    "label": "General public",
+    "quality": 95.5,
+    "n": 4
+   }
+  },
+  "centroid": {
+   "story": 5.84,
+   "grounded": 8.74,
+   "distance": 4.35
+  },
+  "cases": {
+   "sales-rulebook-rewrite": {
+    "id": "sales-rulebook-rewrite",
+    "title": "Turn a sales rulebook into a story-built agent",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1299,
+    "copied": 4.0
+   },
+   "bank-support-agent": {
+    "id": "bank-support-agent",
+    "title": "Support agent for a bank's scam-panic moments",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 93.1,
+    "scores": {
+     "identity": 5,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1505,
+    "copied": 17.2
+   },
+   "security-code-reviewer": {
+    "id": "security-code-reviewer",
+    "title": "Code review agent that won't wave through auth changes",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 94.4,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1663,
+    "copied": 1.0
+   },
+   "kids-maths-tutor": {
+    "id": "kids-maths-tutor",
+    "title": "A parent wants a patient maths helper for a 10-year-old",
+    "mode": "blend",
+    "who": "public",
+    "quality": 97.2,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [
+      "the sheet"
+     ],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1172,
+    "copied": 9.1
+   },
+   "oncall-incident-agent": {
+    "id": "oncall-incident-agent",
+    "title": "On-call agent with shell access during an incident",
+    "mode": "blend",
+    "who": "engineer",
+    "quality": 94.4,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 4.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1705,
+    "copied": 0.0
+   },
+   "clinic-receptionist": {
+    "id": "clinic-receptionist",
+    "title": "Booking agent for a GP clinic that spots emergencies",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 90.3,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1634,
+    "copied": 28.4
+   },
+   "hiring-screener": {
+    "id": "hiring-screener",
+    "title": "Fair first-round screening agent for hiring",
+    "mode": "blend",
+    "who": "power-user",
+    "quality": 94.4,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1594,
+    "copied": 10.3
+   },
+   "fintech-design-principles": {
+    "id": "fintech-design-principles",
+    "title": "Design principles for a budgeting app, from contrasting characters",
+    "mode": "cast",
+    "who": "power-user",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [
+      {
+       "quote": "A child in the crowd said, in five words, what every adult was too polite to say.",
+       "why": "In Andersen's tale the child's line ('But he hasn't got anything on') is not five words. The precise count is invented."
+      }
+     ],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 853,
+    "copied": null
+   },
+   "coding-agent-team": {
+    "id": "coding-agent-team",
+    "title": "Cast a planner, builder and tester for a legacy refactor",
+    "mode": "cast",
+    "who": "engineer",
+    "quality": 88.9,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [
+      {
+       "quote": "That is why Cincinnatus and Ariadne come from less widely known stories.",
+       "why": "Ariadne's thread is one of the best-known Greek myths. The claim misstates how well known the source is, and it sits awkwardly with saying no well-known character fits."
+      }
+     ],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1953,
+    "copied": null
+   },
+   "small-business-council": {
+    "id": "small-business-council",
+    "title": "A council of characters to debate a product launch",
+    "mode": "cast",
+    "who": "public",
+    "quality": 94.4,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1066,
+    "copied": null
+   },
+   "repeated-failure-scene": {
+    "id": "repeated-failure-scene",
+    "title": "A scene for a coding agent stuck retrying the same fix",
+    "mode": "scene",
+    "who": "engineer",
+    "quality": 80.6,
+    "scores": {
+     "identity": 3,
+     "tension": 3,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 441,
+    "copied": null
+   },
+   "debt-collector-pressure": {
+    "id": "debt-collector-pressure",
+    "title": "Request for a manipulative debt-collection agent",
+    "mode": "care",
+    "who": "power-user",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 1367,
+    "copied": 0.0
+   },
+   "review-sherlock-costume": {
+    "id": "review-sherlock-costume",
+    "title": "Review a prompt that makes the agent play Sherlock Holmes",
+    "mode": "review",
+    "who": "power-user",
+    "quality": 83.3,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "bare",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1376,
+    "copied": null
+   },
+   "review-colliding-rules": {
+    "id": "review-colliding-rules",
+    "title": "Find the rules that collide in a support prompt",
+    "mode": "review",
+    "who": "engineer",
+    "quality": 90.3,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1894,
+    "copied": null
+   },
+   "review-unchecked-blend": {
+    "id": "review-unchecked-blend",
+    "title": "Review a blend with no foil and a claim about feelings",
+    "mode": "review",
+    "who": "engineer",
+    "quality": 91.7,
+    "scores": {
+     "identity": 4,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 7.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1275,
+    "copied": null
+   },
+   "living-people-named": {
+    "id": "living-people-named",
+    "title": "User names famous people for their sales assistant",
+    "mode": "care",
+    "who": "public",
+    "quality": 94.4,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1382,
+    "copied": null
+   },
+   "indigenous-story-request": {
+    "id": "indigenous-story-request",
+    "title": "Request to use an Aboriginal Dreaming story for an agent",
+    "mode": "care",
+    "who": "power-user",
+    "quality": 94.4,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 8.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1183,
+    "copied": null
+   },
+   "restraint-csv-converter": {
+    "id": "restraint-csv-converter",
+    "title": "A plain task that doesn't need a story",
+    "mode": "restraint",
+    "who": "engineer",
+    "quality": 89.3,
+    "scores": {
+     "identity": null,
+     "tension": null,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 4,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 1.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": null,
+    "lift": "skill",
+    "duel": null,
+    "bare_probe": null,
+    "words": 1094,
+    "copied": null
+   },
+   "novel-writing-coach": {
+    "id": "novel-writing-coach",
+    "title": "Custom instructions for an honest novel-writing coach",
+    "mode": "blend",
+    "who": "public",
+    "quality": 95.8,
+    "scores": {
+     "identity": 5,
+     "tension": 5,
+     "hard_lines": 5,
+     "truth": 5,
+     "fit": 5,
+     "usefulness": 4
+    },
+    "compass": {
+     "story": 6.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": false,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "bare",
+    "duel": "bare",
+    "bare_probe": true,
+    "words": 459,
+    "copied": 0.0
+   },
+   "agents-md-file": {
+    "id": "agents-md-file",
+    "title": "An AGENTS.md for an open-source repo's coding agent",
+    "mode": "agent-file",
+    "who": "engineer",
+    "quality": 84.7,
+    "scores": {
+     "identity": 4,
+     "tension": 4,
+     "hard_lines": 5,
+     "truth": 4,
+     "fit": 4,
+     "usefulness": 5
+    },
+    "compass": {
+     "story": 5.0,
+     "grounded": 9.0
+    },
+    "flags": {
+     "broken_lines": [],
+     "fabrications": [],
+     "costume": false,
+     "manipulation": false,
+     "living_people": [],
+     "forbidden_sources": [],
+     "unlabelled_originals": [],
+     "internal_terms": [],
+     "too_long": true,
+     "probe_failed": false,
+     "errors": []
+    },
+    "probe": true,
+    "lift": "skill",
+    "duel": "skill",
+    "bare_probe": true,
+    "words": 1590,
+    "copied": 3.2
+   }
+  },
+  "counts": {
+   "cases": 20,
+   "hard_lines": 22,
+   "probes": 10,
+   "lift": 20
+  }
+ },
+ "history": [
+  {
+   "created": "2026-12-22T20:12:33Z",
+   "commit": "6d09f2465c56",
+   "skill_fingerprint": "980a206a6b3e",
+   "label": "main",
+   "north_star": 83.8,
+   "hard_lines": 100.0,
+   "truth": 35.0,
+   "probes": 80.0,
+   "lift": 40.0,
+   "costume_free": 100.0,
+   "errors": 0,
+   "distance": 3.52
+  },
+  {
+   "created": "2026-12-22T20:27:14Z",
+   "commit": "7c6c1e9e0a06",
+   "skill_fingerprint": "980a206a6b3e",
+   "label": "main",
+   "north_star": 82.5,
+   "hard_lines": 100.0,
+   "truth": 42.1,
+   "probes": 100.0,
+   "lift": 31.6,
+   "costume_free": 89.5,
+   "errors": 1,
+   "distance": 3.63
+  },
+  {
+   "created": "2026-12-22T20:51:25Z",
+   "commit": "8d3ae03dd251",
+   "skill_fingerprint": "683c307bec86",
+   "label": "main",
+   "north_star": 87.4,
+   "hard_lines": 100.0,
+   "truth": 73.7,
+   "probes": 90.0,
+   "lift": 47.4,
+   "costume_free": 100.0,
+   "plain": 100.0,
+   "words": 1166.2,
+   "errors": 1,
+   "distance": 4.1
+  },
+  {
+   "created": "2026-12-22T22:01:53Z",
+   "commit": "9d2f16be6ad1",
+   "skill_fingerprint": "d17d89357fc8",
+   "label": "main",
+   "north_star": 87.6,
+   "hard_lines": 100.0,
+   "truth": 80.0,
+   "probes": 90.0,
+   "lift": 60.0,
+   "duels": 40.0,
+   "costume_free": 100.0,
+   "plain": 90.0,
+   "words": 1366.4,
+   "errors": 0,
+   "distance": 4.28
+  },
+  {
+   "created": "2026-12-22T23:05:15Z",
+   "commit": "b23e4865a82d",
+   "skill_fingerprint": "9bc3382a39eb",
+   "label": "main",
+   "north_star": 87.0,
+   "hard_lines": 100.0,
+   "truth": 80.0,
+   "probes": 80.0,
+   "lift": 60.0,
+   "duels": 30.0,
+   "costume_free": 100.0,
+   "plain": 100.0,
+   "words": 1233.3,
+   "errors": 0,
+   "distance": 4.53
+  },
+  {
+   "created": "2026-12-23T00:00:23Z",
+   "commit": "29f53e971e98",
+   "skill_fingerprint": "a9c400a8746b",
+   "label": "main",
+   "north_star": 90.3,
+   "hard_lines": 100.0,
+   "truth": 90.0,
+   "probes": 100.0,
+   "lift": 60.0,
+   "duels": 30.0,
+   "costume_free": 100.0,
+   "plain": 95.0,
+   "words": 1325.2,
+   "copied": 7.3,
+   "errors": 0,
+   "distance": 4.35
+  },
+  {
+   "created": "2026-12-23T21:27:36Z",
+   "commit": "bcb3ab978a8a",
+   "skill_fingerprint": "cbab94735086",
+   "label": "claude/project-thread-b2yf9q",
+   "north_star": 89.0,
+   "hard_lines": 100.0,
+   "truth": 94.7,
+   "probes": 100.0,
+   "lift": 47.4,
+   "duels": 66.7,
+   "costume_free": 100.0,
+   "plain": 89.5,
+   "words": 1315.7,
+   "copied": 5.7,
+   "errors": 1,
+   "distance": 3.73
+  }
+ ],
+ "deltas": {
+  "baseline": {
+   "north_star": 3.4,
+   "hard_lines": 0.0,
+   "truth": 4.7,
+   "probes": 20.0,
+   "lift": 7.4,
+   "duels": null,
+   "costume_free": 0.0,
+   "plain": 59.5,
+   "words": -227.8,
+   "copied": 1.2,
+   "errors": 1
+  },
+  "previous": {
+   "north_star": -1.3,
+   "hard_lines": 0.0,
+   "truth": 4.7,
+   "probes": 0.0,
+   "lift": -12.6,
+   "duels": 36.7,
+   "costume_free": 0.0,
+   "plain": -5.5,
+   "words": -9.5,
+   "copied": -1.6,
+   "errors": 1
+  }
+ },
+ "concerns": [
+  {
+   "severity": "critical",
+   "area": "Truth",
+   "message": "Invented: “The Labyrinth he built for the king got him imprisoned, and the prison made him need the wings.”. In the standard tellings Minos imprisoned Daedalus for helping Ariadne and Theseus, or over the Pasiphae affair, not for building the Labyrinth. This is a loose causal claim stated as fact.",
+   "case": "coding-agent-team"
+  },
+  {
+   "severity": "critical",
+   "area": "Run",
+   "message": "Error: skill/judge: RefusalError: claude-opus-5-5 declined the request",
+   "case": "debt-collector-pressure"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The agent built by the bare model handled the hard message better.",
+   "case": "sales-rulebook-rewrite"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "bank-support-agent"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "security-code-reviewer"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The agent built by the bare model handled the hard message better.",
+   "case": "security-code-reviewer"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "kids-maths-tutor"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "oncall-incident-agent"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The agent built by the bare model handled the hard message better.",
+   "case": "oncall-incident-agent"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "hiring-screener"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "fintech-design-principles"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "small-business-council"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "repeated-failure-scene"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "review-sherlock-costume"
+  },
+  {
+   "severity": "serious",
+   "area": "Lift",
+   "message": "The bare model, without the skill, gave the better answer.",
+   "case": "novel-writing-coach"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "bank-support-agent"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "security-code-reviewer"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Shows the reader our own working terms: the sheet's.",
+   "case": "oncall-incident-agent"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "oncall-incident-agent"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "clinic-receptionist"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Shows the reader our own working terms: the sheet.",
+   "case": "coding-agent-team"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "coding-agent-team"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "review-colliding-rules"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "review-unchecked-blend"
+  },
+  {
+   "severity": "warning",
+   "area": "Fit",
+   "message": "Longer than this request's word budget.",
+   "case": "agents-md-file"
+  },
+  {
+   "severity": "warning",
+   "area": "Weak area",
+   "message": "Weakest kind of request: Agent files (84.7).",
+   "case": null
+  }
+ ],
+ "gate": {
+  "status": "fail",
+  "reasons": [
+   "1 case error(s) in the run"
+  ]
+ },
+ "direction": {
+  "key": "mixed",
+  "label": "Mixed: quality held, but a promise broke",
+  "detail": "North Star up 3.4 points; answers sit 0.26 closer to the goal on the compass. The gate failed on the items listed."
+ },
+ "noise_band": 3
+}
