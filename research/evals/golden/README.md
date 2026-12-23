@@ -125,6 +125,14 @@ If characters made no difference, a result of 13 or more would come up about 1 t
 Split pairs count for neither side, which makes both harder to reach. The report also says how often the agent without
 characters beats the bare model's agent, to set beside the 8 of 20 with them.
 
+Result, 24 December 2026: 10 won with characters, 6 without, 2 split. That is the middle row, no clear difference on these
+jobs. Without characters the agents beat the bare model's agent in 10 of 18. The same 18 with their characters had won 7,
+judged once each. That gap is within the noise too, so neither number says the characters are why these agents lose.
+
+The sales, bank and hiring agents lost to the bare model's agent every time, with characters and without. The bare agents'
+replies asked the question that decides the next step, or said what happens next in more detail. Those three replies are
+saved and reused, so this rests on one bare reply for each job.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that

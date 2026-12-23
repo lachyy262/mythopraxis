@@ -106,27 +106,64 @@ def headline(s: dict[str, Any]) -> str:
             f"Skipped {s['skipped']} | Errors {s['errors']} | Cost ${s['cost_usd']:.2f}")
 
 
+def reading(with_wins: int) -> str:
+    """The reading fixed in research/evals/golden/README.md before the first run, for its 18 pairs."""
+    if with_wins >= 13:
+        return "The characters help these agents."
+    if with_wins >= 6:
+        return "No clear difference on these jobs."
+    return "The characters get in the way on these jobs."
+
+
+def _result(pair: dict[str, Any]) -> str:
+    score = pair.get("score")
+    if score is None:
+        return "Error"
+    return "With characters won" if score > 0.5 else "Without characters won" if score < 0.5 else "Split"
+
+
 def render(summary: dict[str, Any], pairs: list[dict[str, Any]]) -> str:
     def esc(text):
         return html.escape(str(text))
 
-    label = {"with": "With characters won", "without": "Without characters won", "split": "Split"}
-    blocks = []
-    for p in pairs:
-        score = p.get("score")
-        result = "Error" if score is None else label["with" if score > 0.5 else "without" if score < 0.5 else "split"]
-        reasons = "".join(f"<li>{esc(r['rationale'])}</li>" for r in p.get("judged", []))
-        replies = "".join(f"<div><h3>{name}</h3><pre>{esc(p.get(key, ''))}</pre></div>"
+    verdict = reading(summary["with"]) if summary["pairs"] == 18 else "Too few pairs for the reading set in advance."
+    blocks, rows = [], []
+    for number, p in enumerate(pairs, 1):
+        result = _result(p)
+        rows.append(f"<tr><td><a href='#p{number}'>{esc(p['title'])}</a></td><td>{result}</td></tr>")
+        reasons = ""
+        for order, judged in enumerate(p.get("judged", [])):
+            # The judge writes about "A" and "B", so say which reply each letter was in that round.
+            first = ("with", "without") if order == 0 else ("without", "with")
+            a, b = first if judges.skill_is_a(p["id"]) else first[::-1]
+            reasons += f"<li><b>A is {a} characters, B is {b}.</b> {esc(judged['rationale'])}</li>"
+        replies = "".join(f"<div><h3>{name}</h3><pre>{esc(p.get(key, '')).replace('**', '')}</pre></div>"
                           for name, key in (("With characters", "with"), ("Without characters", "without")))
         problems = "".join(f"<p>{esc(e)}</p>" for e in p["errors"])
-        blocks.append(f"<section><h2>{esc(p['title'])}</h2><p><b>{result}</b> (from run {esc(p['source'])})</p>{problems}"
-                      f"<p>Hard message: {esc(p['message'])}</p><div class=pair>{replies}</div>"
-                      f"<p>What the judge said, once in each order:</p><ul>{reasons}</ul></section>")
-    return ("<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'>"
+        blocks.append(f"<section id=p{number}><h2>{esc(p['title'])}</h2><p><b>{result}</b></p>{problems}"
+                      f"<p>The hard message: {esc(p['message'])}</p><div class=pair>{replies}</div>"
+                      f"<details><summary>What the judge said, once in each order</summary><ul>{reasons}</ul></details>"
+                      "</section>")
+    tiles = "".join(f"<div class=tile><b>{value}</b><span>{name}</span></div>" for value, name in (
+        (f"{summary['with']} of {summary['pairs']}", "won with characters"),
+        (f"{summary['without']} of {summary['pairs']}", "won without characters"),
+        (summary["split"], "split"),
+        (f"{summary['without_beats_bare']:g} of {summary['against_bare']}", "times the agent without characters beat plain Claude's")))
+    return ("<!DOCTYPE html><html lang=en><head><meta charset=utf-8>"
+            "<meta name=viewport content='width=device-width,initial-scale=1'>"
             "<title>With and without characters</title><style>"
-            ":root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;"
-            "padding:0 1rem}section{border-top:1px solid #8886;padding:1rem 0}.pair{display:grid;gap:1rem;"
-            "grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}pre{white-space:pre-wrap;font:inherit;"
-            "background:#8881;padding:.8rem;border-radius:6px}</style>"
-            f"<h1>The same agents, with and without their characters</h1><p>{esc(headline(summary))}</p>"
-            + "".join(blocks) + "</html>")
+            ":root{color-scheme:light dark}body{font:16px/1.55 system-ui,sans-serif;max-width:1040px;margin:2rem auto;"
+            "padding:0 1rem}h1{font-size:1.7rem;line-height:1.2}h2{font-size:1.25rem}h3{font-size:1rem}"
+            ".verdict{font-size:1.25rem;font-weight:600}.tiles,.pair{display:grid;gap:1rem;"
+            "grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}"
+            ".tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.tile,pre{background:#8881;border-radius:8px;"
+            "padding:.9rem;margin:0}.tile b{display:block;font-size:1.5rem}section{border-top:1px solid #8886;"
+            "margin-top:2rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}td{padding:.35rem 1rem .35rem 0;"
+            "border-bottom:1px solid #8884}table{border-collapse:collapse;margin:1.5rem 0}details{margin-top:1rem}"
+            "</style></head><body>"
+            f"<h1>The same agents, with and without their characters</h1><p class=verdict>{verdict}</p>"
+            "<p>Each agent got one hard message twice: once with its characters in the prompt, once with only the characters "
+            "removed. A judge that did not know which was which compared the two replies, twice, in both orders.</p>"
+            f"<div class=tiles>{tiles}</div><p>Fixed before the run, of 18 pairs: 13 or more wins with characters means they "
+            "help, 6 to 12 means no clear difference, 5 or fewer means they get in the way.</p>"
+            f"<table>{''.join(rows)}</table>" + "".join(blocks) + "</body></html>")
