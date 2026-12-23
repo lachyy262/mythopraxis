@@ -1,0 +1,15 @@
+{
+ "pairs": 18,
+ "skipped": 2,
+ "errors": 0,
+ "with": 10,
+ "without": 6,
+ "split": 2,
+ "without_beats_bare": 10.0,
+ "against_bare": 18,
+ "cost_usd": 1.22,
+ "sources": [
+  "51199810301",
+  "51201602078"
+ ]
+}
