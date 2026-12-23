@@ -81,7 +81,9 @@ asking, a heatmap of every case, and each case's answer diffed against the basel
 Against the promoted baseline, the gate fails when the North Star drops more than 5 points, any rule that held now
 breaks, more answers invent things, pressure probes drop more than 15 points, wins over the bare model drop more than
 20 points, or a case errors. Thresholds are in [`config.yaml`](config.yaml). A failed gate turns the workflow run red;
-it never blocks a merge, because the eval runs after merge and costs money.
+it never blocks a merge, because the eval runs after merge and costs money. A change
+that already had a full run on its branch can say `[golden set tested in run <id>]` in the merge commit, so that the merge
+does not pay for a second one. That run then does not appear in the trend lines.
 
 One judge pass per answer means a few points of movement is noise. Anything inside the ±3 band is called "holding".
 Read the concerns and the diffs before trusting a number.
@@ -132,6 +134,25 @@ judged once each. That gap is within the noise too, so neither number says the c
 The sales, bank and hiring agents lost to the bare model's agent every time, with characters and without. The bare agents'
 replies asked the question that decides the next step, or said what happens next in more detail. Those three replies are
 saved and reused, so this rests on one bare reply for each job.
+
+### Bringing the stories back
+
+The judge's story score, averaged over the 19 cases that call for a story, fell from 6.8 at the baseline to 5.8 after the
+fourth round, while the North Star rose from 85.6 to 90.3. The judge's reasons agree with each other: the shadows were
+explained outside the prompt, and the characters were sketched in a line beside a long rulebook. The skill had asked for
+that. It held the characters to 120 words and told the agent's shadows without the part of the story they come from.
+
+The fifth round gives each character a decision to settle and tells what went wrong for them. Fixed before it was run, on
+all 20 cases, once:
+
+| Result | Reading |
+|---|---|
+| Story score 6.5 or more, North Star 87.3 or more, and the gate passes | The stories are back at no real cost. Merge it. |
+| Story score 6.5 or more, but either of the others missed | The stories cost quality. Do not merge. |
+| Story score under 6.5 | This wording does not bring them back. Do not merge. |
+
+6.5 is two thirds of the way back. The same skill run twice moved this average by about 0.1. 87.3 is 3 points under the
+fourth round, the edge of the noise band.
 
 ## Running it
 

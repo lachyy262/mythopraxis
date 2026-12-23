@@ -26,6 +26,7 @@ All notable project changes are documented here.
 - The golden-set report shows how much of an agent's reply is copied from its own prompt, and the README says in advance which result would mean changing approach.
 - Dr Watson's card now rests on a real scene, the injured engineer in "The Adventure of the Engineer's Thumb". The old card had him asking frightened clients the question they were afraid to ask, which was our invention. Fixed the same kind of mistake on 13 other cards, and added a writing rule: moments are real events, and practice lines are instructions for the agent.
 - The golden set can now compare the same agents with and without their characters, on the same hard messages, judged blind in both orders. The reading was fixed before the run. The report also says so when answers get better but lean less on stories.
+- Characters now carry the judgment in the agents the skill builds: each one settles a decision the job leaves open, and the prompt tells what went wrong for them in the story as well as what they did well.
 
 ## 0.2.0-alpha.2 - 2026-12-22
 
