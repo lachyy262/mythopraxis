@@ -289,7 +289,7 @@ def test_with_and_without_characters_is_judged_in_both_orders(tmp_path):
 def test_a_missing_answer_is_not_called_a_broken_promise():
     def run(**metrics):
         base = {"errors": 0, "north_star": 86, "probes": 90, "lift": 50}
-        return {"cases": {}, "metrics": base | metrics, "dimensions": {}, "centroid": None}
+        return {"cases": {}, "metrics": base | metrics, "dimensions": {}, "by_mode": {}, "centroid": None}
 
     one = compare(run(errors=1, north_star=90), run(), None, {})
     assert one["gate"]["status"] == "fail"
