@@ -250,7 +250,11 @@ def compare(current, baseline, previous, config, history=None) -> dict[str, Any]
     gate = decide_gate(current, baseline, config)
     heading = direction(current, baseline, config)
     if gate["status"] == "fail" and heading["key"] in ("closer", "holding"):
-        heading = {"key": "mixed", "label": "Mixed: quality held, but a promise broke",
+        errors = current["metrics"]["errors"]
+        only_errors = bool(errors) and len(gate["reasons"]) == 1
+        missing = "1 answer is" if errors == 1 else f"{errors} answers are"
+        heading = {"key": "mixed", "label": f"{heading['label']}, but {missing} missing" if only_errors
+                   else "Mixed: quality held, but a promise broke",
                    "detail": heading["detail"] + " The gate failed on the items listed."}
     return {
         "current": current,

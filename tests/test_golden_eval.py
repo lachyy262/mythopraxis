@@ -286,6 +286,18 @@ def test_with_and_without_characters_is_judged_in_both_orders(tmp_path):
     assert run_without(ROOT, [("1", {"cases": [record]})], tmp_path, First())["split"] == 1
 
 
+def test_a_missing_answer_is_not_called_a_broken_promise():
+    def run(**metrics):
+        base = {"errors": 0, "north_star": 86, "probes": 90, "lift": 50}
+        return {"cases": {}, "metrics": base | metrics, "dimensions": {}, "centroid": None}
+
+    one = compare(run(errors=1, north_star=90), run(), None, {})
+    assert one["gate"]["status"] == "fail"
+    assert one["direction"]["label"] == "Closer to the goal, but 1 answer is missing"
+    both = compare(run(errors=1, lift=20), run(), None, {})
+    assert "a promise broke" in both["direction"]["label"]
+
+
 def test_duel_prompt_hides_which_agent_is_ours():
     case = next(c for c in CASES if c.get("probe"))
     prompt = judges.duel_prompt(case, "OURS", "THEIRS")

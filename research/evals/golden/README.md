@@ -154,6 +154,21 @@ all 20 cases, once:
 6.5 is two thirds of the way back. The same skill run twice moved this average by about 0.1. 87.3 is 3 points under the
 fourth round, the edge of the noise band.
 
+Result, 24 December 2026 (run 51439939538): story score 6.5 over the 18 cases that got an answer, North Star 89.0, and the
+gate failed. Its only reason was the debt-collector case, where the model declined the request, as it did once before the
+wording changed. By the table that is a miss, and with that case scored as in the fourth round the story score would be
+6.4.
+
+| | Fourth round | Fifth round |
+|---|---|---|
+| Story score | 5.8 | 6.5 |
+| North Star | 90.3 | 89.0 |
+| Our agents beat the bare model's agent on the hard message | 3 of 10 | 6 of 9 |
+| Our answer preferred to the bare model's answer | 12 of 20 | 9 of 19 |
+
+So the agents reply better, and the judge who reads the prompts side by side likes them less. In most of the ten losses it
+calls the stories confusing or hard to follow.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that
