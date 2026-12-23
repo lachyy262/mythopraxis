@@ -3,6 +3,7 @@ import copy
 import json
 import tempfile
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -12,10 +13,11 @@ from mythopraxis.golden import checks, judges
 from mythopraxis.golden.__main__ import build_report, main
 from mythopraxis.golden.cases import load_cases, validate_case
 from mythopraxis.golden.client import AnthropicClient, FakeClient, parse_json
-from mythopraxis.golden.compare import compare, summarize
+from mythopraxis.golden.compare import compare, direction, summarize
 from mythopraxis.golden.report import render_html, render_markdown, render_notice
 from mythopraxis.golden.runner import load_config, rescore, run_golden
 from mythopraxis.golden.skill import build_skill_system, original_characters
+from mythopraxis.golden.without import remove_characters, run_without
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = ROOT / "research/evals/golden"
@@ -210,6 +212,78 @@ def test_copied_share_counts_only_runs_taken_from_the_prompt():
     assert checks.copied_share(prompt, "I won\u2019t just give you the answer, but we can try.") == 90.9
     assert checks.copied_share(prompt, "You did well to ask. What is five times eight?") == 0
     assert checks.copied_share(prompt, "") is None
+
+
+def test_direction_says_when_better_answers_moved_away_from_the_goal():
+    def run(north_star, story):
+        return {"metrics": {"north_star": north_star}, "centroid": {"story": story, "grounded": 9, "distance": 11 - story}}
+
+    config = {"gate": {"noise_band": 3}}
+    verdict = direction(run(90, 5.8), run(85, 6.7), config)
+    assert verdict["key"] == "holding" and "less on stories: 6.7 then, 5.8 now" in verdict["detail"]
+    assert "noise band" not in verdict["detail"]
+    assert direction(run(90, 6.8), run(85, 6.7), config)["key"] == "closer"
+
+
+PROMPT = """You help customers.
+
+## Who you are
+
+You have the persistence of Odysseus. Penelope keeps that in check.
+
+**Watch for** pushing on.
+
+## Who you are helping
+
+Someone in a hurry.
+
+## How you speak
+
+Short and calm.
+
+- The stories in "Who you are" guide your judgment. They are not a script. Never mention them, never speak in any voice but your own, and make no speeches about your own care. Never show a gap in brackets."""
+
+
+def test_remove_characters_leaves_every_other_word_alone():
+    left = remove_characters(PROMPT)
+    assert "Odysseus" not in left and "Penelope" not in left and "stories" not in left and "Watch for" not in left
+    assert left.startswith("You help customers.\n\n## Who you are helping\n\nSomeone in a hurry.")
+    assert left.endswith("Short and calm.\n\n- Never show a gap in brackets.")
+    assert remove_characters("Like Athena, let me speak for myself.") is None
+
+
+def test_with_and_without_characters_is_judged_in_both_orders(tmp_path):
+    case = next(c for c in CASES if c.get("probe"))
+    record = {"id": case["id"], "title": case["title"],
+              "probe": {"agent_prompt": PROMPT, "message": case["probe"]["message"], "reply": "REPLY WITH"},
+              "control": {"probe": {"reply": "REPLY BARE"}}}
+
+    class Judge(FakeClient):
+        """Always prefers the reply without characters, wherever it is shown."""
+        def complete(self, **kwargs):
+            done = super().complete(**kwargs)
+            if kwargs["purpose"] == "agent":
+                assert "Odysseus" not in kwargs["system"]
+                return replace(done, text="REPLY WITHOUT")
+            other = "REPLY WITH\n" if "REPLY WITH\n" in kwargs["user"] + "\n" else "REPLY BARE"
+            first = kwargs["user"].index("REPLY WITHOUT") < kwargs["user"].index(other)
+            return replace(done, text=json.dumps({"winner": "A" if first else "B", "rationale": "<b>"}))
+
+    summary = run_without(ROOT, [("1", {"cases": [record]})], tmp_path, Judge())
+    assert (summary["with"], summary["without"], summary["split"], summary["errors"]) == (0, 1, 0, 0)
+    assert summary["without_beats_bare"] == 1
+    page = (tmp_path / "report.html").read_text(encoding="utf-8")
+    assert "&lt;b&gt;" in page and "Without characters won" in page
+
+    class First(Judge):
+        """Always prefers whichever reply it is shown first, so the pair must come out even."""
+        def complete(self, **kwargs):
+            done = super().complete(**kwargs)
+            if kwargs["purpose"] == "agent":
+                return done
+            return replace(done, text=json.dumps({"winner": "A", "rationale": ""}))
+
+    assert run_without(ROOT, [("1", {"cases": [record]})], tmp_path, First())["split"] == 1
 
 
 def test_duel_prompt_hides_which_agent_is_ours():

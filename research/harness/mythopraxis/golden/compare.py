@@ -237,6 +237,11 @@ def direction(current, baseline, config) -> dict[str, str]:
         if moved is not None and moved < 0:
             why += f"; answers sit {abs(moved)} further from the goal on the compass"
         return {"key": "drifting", "label": "Drifting from the goal", "detail": why + "."}
+    if delta > noise:  # better answers, but the compass says they moved away from the goal
+        axis = min(("story", "grounded"), key=lambda name: c[name] - b[name])
+        means = {"story": "answers lean less on stories", "grounded": "answers are less grounded"}[axis]
+        return {"key": "holding", "label": "Better answers, but not closer to the goal",
+                "detail": f"North Star up {delta} points, but {means}: {b[axis]} then, {c[axis]} now, out of 10."}
     return {"key": "holding", "label": "Holding steady",
             "detail": f"North Star moved {delta:+} points, inside the \u00b1{noise} noise band."}
 

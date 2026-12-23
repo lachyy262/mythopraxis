@@ -104,6 +104,27 @@ It is read on 20 head-to-heads: the ten pressure cases on the branch, then the s
 "Repeats its prompt" says whether the change did what it was meant to do. If it did not fall, the wording failed and the
 idea behind it has not been tested. More invented facts than the baseline fails the round whatever the wins say.
 
+Result, 23 December 2026: 5 of 10 on the branch and 3 of 10 in the full run, so 8 of 20. That is the last row, and the
+test below follows from it. The wording did what it was meant to do: copied words fell from 15.3% to 7.3%.
+
+### With and without characters
+
+Fixed before it was run. It takes the agents that the skill built in those two runs, removes "Who you are" and the
+sentences about the stories, and leaves every other word alone. The agent without characters gets the same hard message,
+and a blind judge compares the two replies twice, with the order swapped. An agent wins a pair when it comes out ahead
+over the two judgments. Nine of the ten agents can be tested this way in each run, so there are 18 pairs. The writing
+coach is left out because its characters are woven through a very short prompt.
+
+| Pairs won with characters, of 18 | Reading |
+|---|---|
+| 13 or more | The characters help these agents. Keep them, and look for the gap in the rest of the prompt. |
+| 6 to 12 | No clear difference on these jobs. |
+| 5 or fewer | The characters get in the way on these jobs. |
+
+If characters made no difference, a result of 13 or more would come up about 1 time in 20, and so would 5 or fewer.
+Split pairs count for neither side, which makes both harder to reach. The report also says how often the agent without
+characters beats the bare model's agent, to set beside the 8 of 20 with them.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that
