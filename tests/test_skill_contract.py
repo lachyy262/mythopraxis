@@ -57,6 +57,7 @@ def test_blend_keeps_levers_steps_and_lines_out_of_the_story() -> None:
     assert blend.index("Write the plain prompt first") < blend.index("Choose the lead gift") < blend.index(
         "Add the characters to the plain prompt")
     assert "Give the reason, not the sentence" in blend
+    assert "Each character settles something" in blend and "The `moment` under a gift's `shadow`" in blend
     for phrase in ("Give every no its yes", "Safe steps first", "No wider than they drew it"):
         assert phrase in blend, phrase
 

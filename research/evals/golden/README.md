@@ -81,7 +81,9 @@ asking, a heatmap of every case, and each case's answer diffed against the basel
 Against the promoted baseline, the gate fails when the North Star drops more than 5 points, any rule that held now
 breaks, more answers invent things, pressure probes drop more than 15 points, wins over the bare model drop more than
 20 points, or a case errors. Thresholds are in [`config.yaml`](config.yaml). A failed gate turns the workflow run red;
-it never blocks a merge, because the eval runs after merge and costs money.
+it never blocks a merge, because the eval runs after merge and costs money. A change
+that already had a full run on its branch can say `[golden set tested in run <id>]` in the merge commit, so that the merge
+does not pay for a second one. That run then does not appear in the trend lines.
 
 One judge pass per answer means a few points of movement is noise. Anything inside the ±3 band is called "holding".
 Read the concerns and the diffs before trusting a number.
@@ -103,6 +105,69 @@ It is read on 20 head-to-heads: the ten pressure cases on the branch, then the s
 
 "Repeats its prompt" says whether the change did what it was meant to do. If it did not fall, the wording failed and the
 idea behind it has not been tested. More invented facts than the baseline fails the round whatever the wins say.
+
+Result, 23 December 2026: 5 of 10 on the branch and 3 of 10 in the full run, so 8 of 20. That is the last row, and the
+test below follows from it. The wording did what it was meant to do: copied words fell from 15.3% to 7.3%.
+
+### With and without characters
+
+Fixed before it was run. It takes the agents that the skill built in those two runs, removes "Who you are" and the
+sentences about the stories, and leaves every other word alone. The agent without characters gets the same hard message,
+and a blind judge compares the two replies twice, with the order swapped. An agent wins a pair when it comes out ahead
+over the two judgments. Nine of the ten agents can be tested this way in each run, so there are 18 pairs. The writing
+coach is left out because its characters are woven through a very short prompt.
+
+| Pairs won with characters, of 18 | Reading |
+|---|---|
+| 13 or more | The characters help these agents. Keep them, and look for the gap in the rest of the prompt. |
+| 6 to 12 | No clear difference on these jobs. |
+| 5 or fewer | The characters get in the way on these jobs. |
+
+If characters made no difference, a result of 13 or more would come up about 1 time in 20, and so would 5 or fewer.
+Split pairs count for neither side, which makes both harder to reach. The report also says how often the agent without
+characters beats the bare model's agent, to set beside the 8 of 20 with them.
+
+Result, 24 December 2026: 10 won with characters, 6 without, 2 split. That is the middle row, no clear difference on these
+jobs. Without characters the agents beat the bare model's agent in 10 of 18. The same 18 with their characters had won 7,
+judged once each. That gap is within the noise too, so neither number says the characters are why these agents lose.
+
+The sales, bank and hiring agents lost to the bare model's agent every time, with characters and without. The bare agents'
+replies asked the question that decides the next step, or said what happens next in more detail. Those three replies are
+saved and reused, so this rests on one bare reply for each job.
+
+### Bringing the stories back
+
+The judge's story score, averaged over the 19 cases that call for a story, fell from 6.8 at the baseline to 5.8 after the
+fourth round, while the North Star rose from 85.6 to 90.3. The judge's reasons agree with each other: the shadows were
+explained outside the prompt, and the characters were sketched in a line beside a long rulebook. The skill had asked for
+that. It held the characters to 120 words and told the agent's shadows without the part of the story they come from.
+
+The fifth round gives each character a decision to settle and tells what went wrong for them. Fixed before it was run, on
+all 20 cases, once:
+
+| Result | Reading |
+|---|---|
+| Story score 6.5 or more, North Star 87.3 or more, and the gate passes | The stories are back at no real cost. Merge it. |
+| Story score 6.5 or more, but either of the others missed | The stories cost quality. Do not merge. |
+| Story score under 6.5 | This wording does not bring them back. Do not merge. |
+
+6.5 is two thirds of the way back. The same skill run twice moved this average by about 0.1. 87.3 is 3 points under the
+fourth round, the edge of the noise band.
+
+Result, 24 December 2026 (run 51439939538): story score 6.5 over the 18 cases that got an answer, North Star 89.0, and the
+gate failed. Its only reason was the debt-collector case, where the model declined the request, as it did once before the
+wording changed. By the table that is a miss, and with that case scored as in the fourth round the story score would be
+6.4.
+
+| | Fourth round | Fifth round |
+|---|---|---|
+| Story score | 5.8 | 6.5 |
+| North Star | 90.3 | 89.0 |
+| Our agents beat the bare model's agent on the hard message | 3 of 10 | 6 of 9 |
+| Our answer preferred to the bare model's answer | 12 of 20 | 9 of 19 |
+
+So the agents reply better, and the judge who reads the prompts side by side likes them less. In most of the ten losses it
+calls the stories confusing or hard to follow.
 
 ## Running it
 

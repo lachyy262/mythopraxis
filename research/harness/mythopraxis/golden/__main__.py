@@ -76,6 +76,10 @@ def main(argv=None) -> int:
     res.add_argument("--run", type=Path, required=True)
     res.add_argument("--out", type=Path, required=True)
 
+    wit = sub.add_parser("without-characters", help="compare saved agents with and without their characters (~4 calls each)")
+    wit.add_argument("--run", type=Path, action="append", required=True, help="a saved run (repeatable)")
+    wit.add_argument("--out", type=Path, required=True)
+
     rep = sub.add_parser("report", help="compare a run with the baseline and write the HTML report")
     rep.add_argument("--current", type=Path, required=True)
     rep.add_argument("--baseline", type=Path)
@@ -116,6 +120,17 @@ def main(argv=None) -> int:
         print(f"{len(results['cases'])} answers judged again, {errors} errors, "
               f"${results['rescored']['cost_usd']:.2f} -> {args.out / 'results.json'}")
         return 0
+
+    if args.command == "without-characters":
+        from mythopraxis.golden.client import AnthropicClient
+        from mythopraxis.golden.without import headline, run_without
+        saved = [(run.name, _load(run)) for run in args.run]
+        missing = [name for name, results in saved if results is None]
+        if missing:
+            raise SystemExit(f"no results.json in {', '.join(missing)}")
+        summary = run_without(root, saved, args.out, AnthropicClient())
+        print(f"::notice title=With and without characters::{headline(summary)}")
+        return 1 if summary["errors"] else 0
 
     if args.command == "report":
         comparison = build_report(root, args.current, args.baseline, args.previous, args.html, args.history,
