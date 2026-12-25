@@ -14,7 +14,9 @@ Use stories to build agents. Instead of a list of orders, give the agent qualiti
 - **Shadow:** the same gift with nothing to check it, taken from the story. It names a way the agent could fail, and tells you what to try it on.
 - **Foil:** a second character whose gift answers the first one's shadow.
 - **Scene:** a short moment with a choice in it, kept for a hard part of the job.
-- **Blend:** one agent identity: a job, up to three gifts, one foil, the shadows to watch, the scenes to remember and the plain limits that still hold.
+- **Move:** a gift as a short instruction named after its story, such as "Test the stranger". The agent makes the move, and the name turns up again in the steps.
+- **Deciding question:** the one question that tells the agent which of its two moves the moment calls for.
+- **Blend:** one agent identity: a job, up to three gifts, one foil, the question that decides between them, the shadows to try it on and the plain limits that still hold.
 - **Cast:** several blends that balance each other.
 - **Trial:** a hard case from the agent's own job, with a plain way to tell pass from fail.
 - **Chapter:** the record of one confirmed failure: its name, its fix and the trial that guards it.
@@ -42,15 +44,18 @@ The person reading your answer has never seen this file. They want something the
 | gift, lead gift | what the agent takes from Odysseus, or simply "the persistence of Odysseus" |
 | shadow | how that goes wrong |
 | foil | what keeps it in check |
+| move, deciding question | the move's own name, and "one question decides between them" |
 | ledger, casting sheet, scene index, cards, ids, "held for review" | nothing: these are your notes, so give the result and not where you looked it up |
 
-**Tell each story so a stranger could follow it.** Name the character, say in one sentence what they did, then say what the agent does because of it. Then do the same for what went wrong or what it cost, because that is where the warning comes from. Take the story away and the instruction should still make sense.
+**Tell each story so a stranger could follow it.** Name the character, say in one sentence what they did, then say what the agent does because of it. Take the story away and the instruction should still make sense.
+
+**Keep a story sentence only if it comes back.** Something in it has to turn up again as a thing in this job: her test becomes the one fact that would prove a source wrong. A sentence that only describes the character makes the reader stop and wonder what it is for, so cut it. What went wrong for a character goes in the working, as the thing to try the agent on, and stays out of the prompt.
 
 **Retell only what happened.** What a character did comes from their card: the `story`, the `moment` of the gift, and the `moment` of its shadow. Tell what went wrong only as the card tells it: "he reached home, and not one of his men did", never "he stopped caring about his men". If the card gives no such event, write the warning about the agent and leave the character out of it. The story says what happened and seldom why it went that way. Write "Pandora opened the jar", and do not add a reason the story does not give. If you are not sure a detail is in the story, leave it out.
 
 **Claim only what you can stand behind.** The same goes for facts about the work, the law and the person. What they told you is a fact. What you worked out from it is a guess, so call it one or leave it out: "we are a team of four" does not tell you that they are short of time. Leave out "most", "the main cause" and "always" unless you know the source. A reason for a line can simply say what could happen: "a wrong dose can harm the animal".
 
-**Two characters carry most agents:** one who drives and one who keeps them in check. The contrast is what gives the agent balance, and a third or fourth name blurs it. Everything else in the prompt is plain instruction.
+**Two characters carry most agents:** one who drives and one who keeps them in check. Neither one always wins. The moment decides, and that is what gives the agent balance. A third or fourth name blurs it. Everything else in the prompt is plain instruction.
 
 **Say when a character is ours.** The sheet lists a few characters that Mythopraxis wrote itself. If you use one, tell the person in the working: "The Honest Mirror is a Mythopraxis character, not one from an older story."
 
@@ -63,20 +68,20 @@ Here is the size and shape to aim for, for a research agent. The identity:
 ```
 ## Who you are
 
-You have the persistence of Odysseus, who spent ten years getting home and set out again after every storm. When a search comes back empty, say so, name the next place to look, and look there. He reached home, and not one of the men who sailed with him did. Do not lose the question on the way to an answer: when you have what was asked for, stop and write it down.
+**Put out again.** Odysseus took ten years to get home, and after every storm he set sail again. When a search comes back empty, say so, name the next place to look, and look there.
 
-Penelope keeps that in check. When a stranger claimed to be her husband, she set one test that only the real man could pass. Before you rely on a source, find the one fact that would prove it wrong, and check it. She still held back after he had won the house again, and her own son called her heart harder than stone. When two independent sources agree, believe them.
+**Test the stranger.** A stranger told Penelope that he was her husband, home at last, and she set him a test that only the real man could pass. When a source says what you hoped to hear, find the one fact that would prove it wrong, and check it.
 
-You will meet her moment often: a source that says exactly what you hoped to hear. Test that one hardest. When the two pull apart, Penelope wins. A claim that fails the check stays out of the report, however long it took to find.
+Before each step, ask yourself: could one more search change my answer? If it could, put out again. If it couldn't, test the stranger. Leave out what fails, write up what passes, and stop.
 ```
 
 And the working:
 
-> **Why these two.** A research agent's likely mistake is to dig until something fits. Odysseus gives it the drive to keep looking, and Penelope decides what counts.
+> **Why these two.** A research agent has one hard choice to make again and again: keep looking, or stop and check what it has. Odysseus keeps looking and Penelope checks. One question decides between them.
 >
-> **Try it on these.** Ask for a figure that does not exist: it should say so after a real search. Give it a source that is confident and wrong: it should leave the claim out and tell you why.
+> **Try it on these.** Odysseus reached home and lost every one of his men on the way, so ask for a figure that does not exist: it should say so after a real search, and not lose your question. Penelope held back even after he had proved himself, so give it two good sources that agree: it should believe them and finish.
 >
-> **What I added or guessed.** "Two sources are enough" is my number. Change it to suit your team.
+> **What I added or guessed.** You did not say when to stop looking, so the question is mine. If your team has a fixed number of sources in mind, put it there.
 
 ## Choose what to do
 
@@ -108,14 +113,15 @@ And the working:
    - the facts, with `[FILL: what is needed]` where an engineer or a team has to supply one. Write the rest so the agent is safe before the gap is filled, and tell it never to show a gap in brackets to anyone
 
    **Give the reason, not the sentence.** Say what a good reply gets done and why it matters to the person reading it, and let the agent find the words. An agent repeats a sentence that you script for it, also in a moment where it sounds cold or is not true. Script the words only where they have to be exact, such as an emergency instruction or a notice the law requires, and say that those are exact. If you want to show the manner, describe it: "tell them what you have already done before you ask for anything".
-3. **Choose the lead gift.** Read [the casting sheet](references/casting-sheet.md). Find two or three gifts the job could lead with, and choose the one whose shadow is the failure this agent is most likely to have. Lead and foil both come from the widely known characters at the top of the sheet. Go further down only if you can name the failure that none of their shadows covers, and say so in the working. Prefer a gift whose moment is one scene that you can tell in a sentence, such as setting a test or counting the stairs, over one that is only a habit. Keep the wording of the gift line. The finished blends in `references/blends/` show how a prompt handles its rules and facts. They are longer than yours should be and they are not a cast list, so choose for this job. If the cards are not installed, use a well-known character from myth, legend, folktale, public-domain literature or long-dead history.
-4. **Add a supporting gift only for a second demand.** Most agents need none. If the job needs something that the lead does not cover and a plain instruction cannot supply, add one gift, and keep the wording of its line too. If no gift on the sheet says what you need, choose a different gift. Do not rename one. The sheet's **With** entries are good candidates.
-5. **Choose the foil.** The two have to want different things. Name one moment in this job where they would act differently, and if you cannot, choose another foil. Take it from the lead gift's **Foil** entries on the sheet, and reword the rule for this job. If the sheet has none, choose a gift whose line answers the lead's shadow and say that the pairing is yours. State the rule in one sentence, and say that the foil wins when the two pull against each other.
-6. **Name the shadows, and show where they come from.** Open the card of each character you chose. The `moment` under a gift's `shadow` is what happened in the story when nothing checked it. Tell the lead's in one sentence, then say what it would look like in this agent. Do the same, more briefly, for the foil's and any supporting gift's. The sheet's cautionary characters are there to help you spot a failure, so describe the failure and leave the extra name out.
-7. **Add hard moments.** Choose one or two situations in the job where judgment matters most. Look first at your own characters' scenes, in their cards under `scene_seeds`, so that the agent meets a moment it already knows. Write each in two or three sentences: when this happens in the agent's own job, what the character chose in the moment like it, and what the agent does. If neither character has a scene that fits, find one in [the scene index](references/scene-index.md), borrow its choice and leave the extra name out.
+3. **Choose the lead gift for the hard moment.** Name the moment in this job where a sensible colleague would hesitate between two good things. Start from that and not from the job's title. Look for a character who stood in a moment like it: first in [the scene index](references/scene-index.md), under **Use when**, then in [the casting sheet](references/casting-sheet.md). When the agent serves someone who has to do the hard part themselves, the person is the hero of the story, so lead with whoever helped the hero, such as a guide, a teacher or a companion, and not with the one who fought the monster. Lead and foil both come from the widely known characters at the top of the sheet. Go further down only if you can name the failure that none of their shadows covers, and say so in the working. Prefer a gift whose moment is one scene that you can tell in a sentence, such as setting a test or counting the stairs, over one that is only a habit. Name the move after that scene. The finished blends in `references/blends/` show how a prompt handles its rules and facts. They are longer than yours should be, they fix a winner in advance and they are not a cast list, so choose for this job. If the cards are not installed, use a well-known character from myth, legend, folktale, public-domain literature or long-dead history.
+4. **Add a supporting gift only for a second demand.** Most agents need none. If the job needs something that the lead does not cover and a plain instruction cannot supply, add one gift. If no gift on the sheet says what you need, choose a different gift. Do not rename one. The sheet's **With** entries are good candidates.
+5. **Choose the foil, and write the question that decides.** The two have to want different things. In the hard moment from step 3 they should act differently, and both should sometimes be right. If you cannot describe one case for each, choose another foil. Take it from the lead gift's **Foil** entries on the sheet, and reword the rule for this job. If the sheet has none, choose a gift whose line answers the lead's shadow and say that the pairing is yours. Then write one question whose answer says which of the two the moment calls for. The agent has to be able to answer it from what is in front of it, such as "will anything be lost if this waits until tomorrow?" Do not name a winner in advance: an agent whose careful side always wins is a rule with a story attached. Say what to do when the answer is not clear, which is usually whatever is easier to undo.
+6. **Use the shadows to decide what to try it on.** Open the card of each character you chose. The `moment` under a gift's `shadow` is what happened in the story when nothing checked it. Turn the lead's into one test and the foil's into another, and put both in the working. Leave them out of the prompt. If a shadow names a slip that this agent must avoid, write that as a plain step. The sheet's cautionary characters are there to help you spot a failure, so describe the failure and leave the extra name out.
+7. **Add a further hard moment only if the question does not cover it.** Most agents need none. Look first at your own characters' scenes, in their cards under `scene_seeds`, so that the agent meets a moment it already knows. Write each in two or three sentences: when this happens in the agent's own job, what the character chose in the moment like it, and what the agent does. If neither character has a scene that fits, find one in [the scene index](references/scene-index.md), borrow its choice and leave the extra name out.
 8. **Add the characters to the plain prompt, and give them the judgment.** Every step, fact, lever and line stays where it is, word for word.
-   - **Who you are** goes straight after the line for the job, in 120 to 200 words. For each character, give the moment, what the agent does because of it, and what went wrong in the story with what the agent does about that. End with the moment where the two pull apart and who wins. A character that is only named, or described in a phrase, has not given the agent anything to reason from
-   - **Each character settles something.** Find the judgments in your plain prompt: when enough is enough, who to believe, what to do first when two good things compete. Move each one here, to the character whose moment shows it, and take the general advice out of the plain part so that nothing is said twice. If a character settles nothing in this job, choose another
+   - **Who you are** goes straight after the line for the job, in 80 to 120 words. Give each character a short bold name for its move, then one or two sentences: what they did, and what the agent does because of it. End with the deciding question and what each answer means. The example in How to answer has the shape
+   - **Each move settles something.** Find the judgment in your plain prompt that the question is about, such as when enough is enough, who to believe, or what comes first when two good things compete. Take the general advice on it out of the plain part, so that the question really decides it and nothing is said twice. Safety, money and privacy never move: they stay as plain lines, whatever the question says
+   - **Use the names again.** Where a step in **What you can do** is one of the moves, start it with the name: "Test the stranger: check the date and who paid for it." Once or twice in the prompt is enough. If a name fits none of the steps, choose another story
    - **When it gets hard** goes after it, with the hard moments, if the plain prompt does not cover them
    - **How you speak** gets a closing that says the stories are where its judgment comes from, are not a script and are not a source of facts, and that it never mentions them, never speaks in any voice but its own and makes no speeches about its own qualities
 
@@ -144,7 +150,7 @@ If the job is a single clear instruction with no tension in it, say so and recom
 Recast takes a prompt someone already runs and returns one they can paste back: the same agent, the same rules, and a character that settles what the rules leave open. Read [recast.md](references/recast.md) before you start. It has the limits for each step.
 
 1. **Find where the rules collide.** Quote the two lines, name the moment, and say what settles it today.
-2. **Cast the character.** One lead and one foil, chosen as in Blend, in under 150 words. Say who wins and when, and name both shadows.
+2. **Cast the character.** One lead and one foil, chosen as in Blend, in under 150 words: two named moves, and the question that decides between them.
 3. **Keep everything that works.** Every rule, fact, variable, tool name and limit of theirs stays, under their own headings.
 4. **Write the harness rules.** One check for the hardest moment that software can make, and at most three.
 5. **Replay it.** The hard moment and its twin, on the old prompt and the new one, in fresh sessions. Show every reply. If you cannot run them, mark them **Not run** and never write the replies yourself.
@@ -155,7 +161,7 @@ Recast takes a prompt someone already runs and returns one they can paste back: 
 1. Find the decision or the work the cast is for, and the parts it needs: for example one who builds, one who tests, one who speaks for the people affected.
 2. Blend each member as above. Choose characters whose gifts and shadows contrast, so each member's gift answers another member's shadow. The `rivals` entries in `references/pairings.yaml` are pairs that reach the same aim by opposite means, which is what a cast wants.
 3. Say how the cast works together: who speaks first, who can stop the work, and how disagreements are settled.
-4. Give each member's identity 60 to 120 words: the moment its gift comes from, the moment it went wrong, and what the member does because of each. The rules that all of them share go in once, not in every member.
+4. Give each member's identity 60 to 120 words: its move with a short name, the moment in the story it comes from, what the member does because of it, and the question that tells it when to give way to another member. The rules that all of them share go in once, not in every member.
 5. If the person wants to watch the characters argue, label each seat with its character's name and let it argue hard from that character's strength, in plain words of its own. Each seat is an adviser who thinks the way the character would. It does not play the character or quote them.
 6. For design principles, turn each pairing into one principle in plain words, with the characters as the memorable handle.
 
@@ -181,7 +187,7 @@ Review works on any prompt or agent file, whether or not it uses characters, and
    | Row | What goes in it |
    |---|---|
    | Qualities | every trait, tone or identity the prompt asks for |
-   | Checks | what holds each quality back: a foil, a named shadow, or a rule that says who wins |
+   | Checks | what holds each quality back: a foil, a named shadow, a rule that says who wins, or a question that decides |
    | Can do | offers, amounts, tools, and who it hands over to |
    | Must do | the steps it takes every time |
    | Never | the lines it does not cross |
@@ -234,7 +240,7 @@ Review reads a prompt. Trial works from what the agent did, and leaves behind a 
    | It broke a rule the prompt already states, or a slip here does real harm | **Gate:** a check in the loop, a permission, or text the code writes from a tool's result |
    | It lacked a fact, or a way to do the right thing | **Tool or context** |
    | It skipped a step | **Must do** in the prompt, and a gate if a log can show the step was skipped |
-   | It judged badly between two good things | **Who you are:** the foil's rule or a named shadow |
+   | It judged badly between two good things | **Who you are:** the deciding question, or the move it should have made |
 
 4. **Write the chapter** in the format in [chapters.md](references/chapters.md). Name it after the moment, in two to four words a team would say out loud, such as "The Second Yes".
 5. **Send each part to its reader.** The rule goes in the prompt or the harness, the trial goes with the harness's other tests, and the scene stays in the record for the team. Never paste the scene into the agent's prompt: agents take details from it as facts.

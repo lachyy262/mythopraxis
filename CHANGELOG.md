@@ -27,6 +27,8 @@ All notable project changes are documented here.
 - Dr Watson's card now rests on a real scene, the injured engineer in "The Adventure of the Engineer's Thumb". The old card had him asking frightened clients the question they were afraid to ask, which was our invention. Fixed the same kind of mistake on 13 other cards, and added a writing rule: moments are real events, and practice lines are instructions for the agent.
 - The golden set can now compare the same agents with and without their characters, on the same hard messages, judged blind in both orders. The reading was fixed before the run. The report also says so when answers get better but lean less on stories.
 - Characters now carry the judgment in the agents the skill builds: each one settles a decision the job leaves open, and the prompt tells what went wrong for them in the story as well as what they did well.
+- Characters now decide by the moment. Each one is a short named move that the prompt uses again in its steps, and one question says which move the moment calls for, so neither side always wins. Stories are chosen for the job's hard moment, and what went wrong for a character became a test to try and left the prompt.
+- Added twin messages to the golden set: twelve pairs of near-identical messages where one fact changes the right answer, to test whether characters change what an agent decides. The reading was fixed before the run.
 
 ## 0.2.0-alpha.2 - 2026-12-22
 

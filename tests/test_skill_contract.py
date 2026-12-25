@@ -50,14 +50,15 @@ def test_blend_keeps_levers_steps_and_lines_out_of_the_story() -> None:
         assert part in blend, part
     assert "references/casting-sheet.md" in blend
     assert "references/scene-index.md" in blend
-    assert "the foil wins" in blend
+    assert "write the question that decides" in blend and "Do not name a winner in advance" in blend
+    assert "the foil wins" not in blend
     assert "What I added or guessed" in blend
     assert "held for review" in blend
     assert "ten years in this job" in blend and "each with its reason" in blend
     assert blend.index("Write the plain prompt first") < blend.index("Choose the lead gift") < blend.index(
         "Add the characters to the plain prompt")
     assert "Give the reason, not the sentence" in blend
-    assert "Each character settles something" in blend and "The `moment` under a gift's `shadow`" in blend
+    assert "Each move settles something" in blend and "Use the names again" in blend and "The `moment` under a gift's `shadow`" in blend
     for phrase in ("Give every no its yes", "Safe steps first", "No wider than they drew it"):
         assert phrase in blend, phrase
 
@@ -65,7 +66,7 @@ def test_blend_keeps_levers_steps_and_lines_out_of_the_story() -> None:
 def test_answers_are_written_for_someone_who_has_not_read_the_skill() -> None:
     how = section(SKILL.read_text(encoding="utf-8"), "How to answer")
     for phrase in ("at most 200 words", "| You think | You write |", "Say when a character is ours", "Match the reader",
-                   "Retell only what happened", "Claim only what you can stand behind",
+                   "Retell only what happened", "Keep a story sentence only if it comes back", "Claim only what you can stand behind",
                    "Hand back the size they asked for"):
         assert phrase in how, phrase
     example = how[how.index("```") :]
