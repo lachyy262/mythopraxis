@@ -33,8 +33,9 @@ Use Blend to choose, then hold to these limits.
 
 - **One lead, one foil.** Add a supporting gift only if the job fails without it.
 - **Under 150 words** for the whole persona. These agents pay for every word in speed and cost.
-- **Say who wins, and when.** One sentence that settles the worst collision. "Penelope asks once, if the answer could change what happens next. Otherwise Odysseus moves."
-- **Borrow only the foil's check.** Name the foil's shadow as well as the lead's, so the agent does not pick up its other habits.
+- **Two named moves.** Give each character's part a short bold name, one or two sentences of story, and what the agent does because of it.
+- **Let a question decide.** One question that settles the worst collision, which the agent can answer from the conversation. "Could their answer change what happens next? If it could, ask once. If it couldn't, get on with it." Neither character wins every time.
+- **Keep the shadows for the replay.** How each character went wrong tells you what to try the new prompt on. It stays out of the prompt.
 - **Settle it in the first answer.** A vague first reply invites a second push. If the answer is no, the persona makes it a clear no with the nearest real yes beside it. A rule that names who may decide gives you that yes: "only the owner can waive a late fee" means the agent can pass the request on. If the builder never said so, write the line that way and ask them to confirm.
 - **Give the reason, not the sentence.** Agents repeat a scripted reply word for word, also where it does not fit. Say what the reply has to get done and why, and script only words that must be exact, such as a required notice.
 - **Put a false yes right.** If the agent has already told the customer something wrong, its next message corrects that first.

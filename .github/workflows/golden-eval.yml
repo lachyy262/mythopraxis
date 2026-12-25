@@ -27,6 +27,11 @@ on:
         description: "Compare the agents of these saved runs with and without their characters (run ids, separated by spaces)"
         required: false
         default: ""
+      twins:
+        description: "Ask saved agents the twin messages, in four versions (about 220 calls, stops at $5)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -83,7 +88,16 @@ jobs:
           CASES: ${{ inputs.cases }}
           RESCORE_BASELINE: ${{ inputs.rescore_baseline }}
           WITHOUT_CHARACTERS: ${{ inputs.without_characters }}
+          TWINS: ${{ inputs.twins }}
         run: |
+          if [ "$TWINS" = "true" ]; then
+            git fetch --quiet --depth 1 origin golden-reports
+            id=$(sed -n 's/^source_run: "\([0-9]*\)"$/\1/p' research/evals/golden/twins/agents.yaml)
+            mkdir -p saved
+            git show "FETCH_HEAD:$id/results.json" > saved/results.json
+            python -m mythopraxis.golden twins --run saved --out golden-out
+            exit 0
+          fi
           if [ -n "$WITHOUT_CHARACTERS" ]; then
             git fetch --quiet --depth 1 origin golden-reports
             args=()
@@ -105,9 +119,9 @@ jobs:
           python -m mythopraxis.golden run --out golden-out/run --label "$GITHUB_REF_NAME" "${args[@]}"
       - name: Build the report
         id: report
-        if: steps.key.outputs.present == 'true' && !inputs.without_characters
+        if: steps.key.outputs.present == 'true' && !inputs.without_characters && !inputs.twins
         env:
-          FULL_RUN_ON_MAIN: ${{ github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters }}
+          FULL_RUN_ON_MAIN: ${{ github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters && !inputs.twins }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           record=()
@@ -128,7 +142,7 @@ jobs:
             cp golden-out/run/results.json .golden-history/last/results.json
           fi
       - name: Keep this run for the next comparison
-        if: steps.key.outputs.present == 'true' && github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters
+        if: steps.key.outputs.present == 'true' && github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters && !inputs.twins
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .golden-history
@@ -151,7 +165,7 @@ jobs:
         with:
           path: golden-site
       - name: Apply the quality gate
-        if: steps.key.outputs.present == 'true' && !inputs.without_characters
+        if: steps.key.outputs.present == 'true' && !inputs.without_characters && !inputs.twins
         env:
           GATE_STATUS: ${{ steps.report.outputs.gate_status }}
         run: |

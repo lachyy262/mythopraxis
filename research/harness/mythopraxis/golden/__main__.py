@@ -1,4 +1,4 @@
-"""Command line: python -m mythopraxis.golden {run,rescore,report,promote,demo}."""
+"""Command line: python -m mythopraxis.golden {run,rescore,without-characters,twins,report,promote,demo}."""
 import argparse
 import json
 import shutil
@@ -80,6 +80,11 @@ def main(argv=None) -> int:
     wit.add_argument("--run", type=Path, action="append", required=True, help="a saved run (repeatable)")
     wit.add_argument("--out", type=Path, required=True)
 
+    twi = sub.add_parser("twins", help="ask saved agents the twin messages, in four versions (about 220 calls)")
+    twi.add_argument("--run", type=Path, required=True, help="the saved run the agents come from")
+    twi.add_argument("--out", type=Path, required=True)
+    twi.add_argument("--fake", action="store_true", help="use the fake client: checks the plumbing, costs nothing")
+
     rep = sub.add_parser("report", help="compare a run with the baseline and write the HTML report")
     rep.add_argument("--current", type=Path, required=True)
     rep.add_argument("--baseline", type=Path)
@@ -131,6 +136,16 @@ def main(argv=None) -> int:
         summary = run_without(root, saved, args.out, AnthropicClient())
         print(f"::notice title=With and without characters::{headline(summary)}")
         return 1 if summary["errors"] else 0
+
+    if args.command == "twins":
+        from mythopraxis.golden.client import AnthropicClient, FakeClient
+        from mythopraxis.golden.twins import headline, run_twins
+        saved = _load(args.run)
+        if saved is None:
+            raise SystemExit(f"no results.json in {args.run}")
+        summary = run_twins(root, saved, args.out, FakeClient() if args.fake else AnthropicClient())
+        print(f"::notice title=Twin messages{' (fake)' if args.fake else ''}::{headline(summary)}")
+        return 0  # a lost reply is counted in the report, which has to be saved either way
 
     if args.command == "report":
         comparison = build_report(root, args.current, args.baseline, args.previous, args.html, args.history,
