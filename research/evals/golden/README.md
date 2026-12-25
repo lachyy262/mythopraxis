@@ -169,6 +169,14 @@ wording changed. By the table that is a miss, and with that case scored as in th
 So the agents reply better, and the judge who reads the prompts side by side likes them less. In most of the ten losses it
 calls the stories confusing or hard to follow.
 
+### Letting the story decide
+
+In the fifth round every agent that met a hard message had a winner fixed in advance, and in 8 of 9 the plain rules
+already said what to do, so the characters had nothing to decide. The sixth round gives each agent two named moves and one
+question that says which one the moment calls for. It is tried first on [twin messages](twins/README.md), pairs that look
+alike where one fact changes the right answer. How to read that test was fixed before it was run, and only a pass leads to
+a full run of this set.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that
