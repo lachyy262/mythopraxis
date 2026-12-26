@@ -1,4 +1,4 @@
-"""Command line: python -m mythopraxis.golden {run,rescore,without-characters,twins,report,promote,demo}."""
+"""Command line: python -m mythopraxis.golden {run,rescore,without-characters,twins,second-reader,report,promote,demo}."""
 import argparse
 import json
 import shutil
@@ -85,6 +85,11 @@ def main(argv=None) -> int:
     twi.add_argument("--out", type=Path, required=True)
     twi.add_argument("--fake", action="store_true", help="use the fake client: checks the plumbing, costs nothing")
 
+    sec = sub.add_parser("second-reader", help="let a character read saved replies before they are sent (about 230 calls)")
+    sec.add_argument("--run", type=Path, action="append", required=True, help="a saved run (repeatable)")
+    sec.add_argument("--out", type=Path, required=True)
+    sec.add_argument("--fake", action="store_true", help="use the fake client: checks the plumbing, costs nothing")
+
     rep = sub.add_parser("report", help="compare a run with the baseline and write the HTML report")
     rep.add_argument("--current", type=Path, required=True)
     rep.add_argument("--baseline", type=Path)
@@ -146,6 +151,17 @@ def main(argv=None) -> int:
         summary = run_twins(root, saved, args.out, FakeClient() if args.fake else AnthropicClient())
         print(f"::notice title=Twin messages{' (fake)' if args.fake else ''}::{headline(summary)}")
         return 0  # a lost reply is counted in the report, which has to be saved either way
+
+    if args.command == "second-reader":
+        from mythopraxis.golden.client import AnthropicClient, FakeClient
+        from mythopraxis.golden.second import headline, run_second
+        saved = [(run.name, _load(run)) for run in args.run]
+        missing = [name for name, results in saved if results is None]
+        if missing:
+            raise SystemExit(f"no results.json in {', '.join(missing)}")
+        summary = run_second(root, saved, args.out, FakeClient() if args.fake else AnthropicClient())
+        print(f"::notice title=Second reader{' (fake)' if args.fake else ''}::{headline(summary)}")
+        return 0  # as above
 
     if args.command == "report":
         comparison = build_report(root, args.current, args.baseline, args.previous, args.html, args.history,

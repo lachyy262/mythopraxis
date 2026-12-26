@@ -180,6 +180,12 @@ a full run of this set.
 Result, 27 December 2026: it did not pass, so there was no full run. The new form got all 12 pairs right, but the agents got
 11 right with no characters at all, and the judge still preferred plain Claude's prompt for 6 of 7 agents.
 
+### Giving the second character its own turn
+
+The next test leaves the prompts alone. A character that did not write the reply [reads it before it is
+sent](second-reader/README.md), and is compared with the first draft and with a plain reader that has the same instructions
+and no story. How to read it is fixed there, before any run.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that
