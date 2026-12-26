@@ -37,6 +37,11 @@ on:
         type: boolean
         required: false
         default: false
+      choices:
+        description: "See whether a character's story changes which move an agent makes (280 calls, stops at $4)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -95,7 +100,12 @@ jobs:
           WITHOUT_CHARACTERS: ${{ inputs.without_characters }}
           TWINS: ${{ inputs.twins }}
           SECOND_READER: ${{ inputs.second_reader }}
+          CHOICES: ${{ inputs.choices }}
         run: |
+          if [ "$CHOICES" = "true" ]; then
+            python -m mythopraxis.golden choices --out golden-out
+            exit 0
+          fi
           if [ "$SECOND_READER" = "true" ]; then
             git fetch --quiet --depth 1 origin golden-reports
             args=()
@@ -136,9 +146,9 @@ jobs:
           python -m mythopraxis.golden run --out golden-out/run --label "$GITHUB_REF_NAME" "${args[@]}"
       - name: Build the report
         id: report
-        if: steps.key.outputs.present == 'true' && !inputs.without_characters && !inputs.twins && !inputs.second_reader
+        if: steps.key.outputs.present == 'true' && !inputs.without_characters && !inputs.twins && !inputs.second_reader && !inputs.choices
         env:
-          FULL_RUN_ON_MAIN: ${{ github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters && !inputs.twins && !inputs.second_reader }}
+          FULL_RUN_ON_MAIN: ${{ github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters && !inputs.twins && !inputs.second_reader && !inputs.choices }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           record=()
@@ -159,7 +169,7 @@ jobs:
             cp golden-out/run/results.json .golden-history/last/results.json
           fi
       - name: Keep this run for the next comparison
-        if: steps.key.outputs.present == 'true' && github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters && !inputs.twins && !inputs.second_reader
+        if: steps.key.outputs.present == 'true' && github.ref == 'refs/heads/main' && inputs.cases == '' && !inputs.rescore_baseline && !inputs.without_characters && !inputs.twins && !inputs.second_reader && !inputs.choices
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .golden-history
@@ -182,7 +192,7 @@ jobs:
         with:
           path: golden-site
       - name: Apply the quality gate
-        if: steps.key.outputs.present == 'true' && !inputs.without_characters && !inputs.twins && !inputs.second_reader
+        if: steps.key.outputs.present == 'true' && !inputs.without_characters && !inputs.twins && !inputs.second_reader && !inputs.choices
         env:
           GATE_STATUS: ${{ steps.report.outputs.gate_status }}
         run: |

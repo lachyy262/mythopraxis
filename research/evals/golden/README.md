@@ -189,6 +189,12 @@ and no story. How to read it is fixed there, before any run.
 Result, 27 December 2026: it did not pass. The character's version beat the first draft in 15 of 29, where 20 were needed, and
 lost 4. Against the plain reader it won 10 and lost 8, so the story is not shown to help.
 
+### Choosing when both moves are reasonable
+
+Those tests asked whether a character makes a reply more correct. The next one asks what a character is for: whether its story
+[changes which move an agent makes](choices/README.md) when either would be reasonable. It has no judge and no right answers.
+How to read it is fixed there, before any run.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that

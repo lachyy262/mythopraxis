@@ -1,4 +1,4 @@
-"""Command line: python -m mythopraxis.golden {run,rescore,without-characters,twins,second-reader,report,promote,demo}."""
+"""Command line: python -m mythopraxis.golden {run,rescore,without-characters,twins,second-reader,choices,report,promote,demo}."""
 import argparse
 import json
 import shutil
@@ -90,6 +90,10 @@ def main(argv=None) -> int:
     sec.add_argument("--out", type=Path, required=True)
     sec.add_argument("--fake", action="store_true", help="use the fake client: checks the plumbing, costs nothing")
 
+    cho = sub.add_parser("choices", help="see whether a character's story changes which move an agent makes (280 calls)")
+    cho.add_argument("--out", type=Path, required=True)
+    cho.add_argument("--fake", action="store_true", help="use the fake client: checks the plumbing, costs nothing")
+
     rep = sub.add_parser("report", help="compare a run with the baseline and write the HTML report")
     rep.add_argument("--current", type=Path, required=True)
     rep.add_argument("--baseline", type=Path)
@@ -161,6 +165,13 @@ def main(argv=None) -> int:
             raise SystemExit(f"no results.json in {', '.join(missing)}")
         summary = run_second(root, saved, args.out, FakeClient() if args.fake else AnthropicClient())
         print(f"::notice title=Second reader{' (fake)' if args.fake else ''}::{headline(summary)}")
+        return 0  # as above
+
+    if args.command == "choices":
+        from mythopraxis.golden.choices import headline, run_choices
+        from mythopraxis.golden.client import AnthropicClient, FakeClient
+        summary = run_choices(root, args.out, FakeClient() if args.fake else AnthropicClient())
+        print(f"::notice title=Choices{' (fake)' if args.fake else ''}::{headline(summary)}")
         return 0  # as above
 
     if args.command == "report":

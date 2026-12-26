@@ -29,6 +29,7 @@ All notable project changes are documented here.
 - Characters now carry the judgment in the agents the skill builds: each one settles a decision the job leaves open, and the prompt tells what went wrong for them in the story as well as what they did well.
 - Added twin messages to the golden set: twelve pairs of near-identical messages where one fact changes the right answer, to test whether characters change what an agent decides. The first run did not pass, so the wording it tested stays out of the skill.
 - The golden set can now test a second reader: a character that did not write the reply reads it before it is sent, against the first draft and against a plain reader with the same instructions. The first run did not pass, so it is not part of the skill.
+- The golden set can now test whether a character's story changes which move an agent makes when two moves are both reasonable, against plain advice with no story and against no character at all.
 
 ## 0.2.0-alpha.2 - 2026-12-22
 
