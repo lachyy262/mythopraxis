@@ -177,6 +177,9 @@ question that says which one the moment calls for. It is tried first on [twin me
 alike where one fact changes the right answer. How to read that test was fixed before it was run, and only a pass leads to
 a full run of this set.
 
+Result, 27 December 2026: it did not pass, so there was no full run. The new form got all 12 pairs right, but the agents got
+11 right with no characters at all, and the judge still preferred plain Claude's prompt for 6 of 7 agents.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that

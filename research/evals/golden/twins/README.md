@@ -54,6 +54,29 @@ saved prompts get in the same run.
 - If the new characters pass, compare them with the question alone. At least 3 pairs better means that the stories add
   something. Closer than that means that the question does the work.
 
+## Result
+
+27 December 2026, run 52003468968, $2.80. **Did not pass.** Nothing failed to answer.
+
+| Version | Pairs right, of 12 | Prompts preferred to plain Claude's, of 7 |
+|---|---|---|
+| New characters | 12 | 1 |
+| Saved characters | 8 | 1 |
+| Question only | 11 | |
+| No characters | 11 | |
+
+- **Decisions:** the new characters got every pair right, 4 more than the saved ones, but only 1 more than no characters.
+  With no characters the agents already got 11, so these messages were too easy to show a gain.
+- **Reading:** both forms were preferred for the same one agent, the sales one, whose request asked for Mythopraxis. In
+  the rest the judge called the stories odd, confusing or noise, as it did in the fifth round.
+
+By the table above, the new form does not go into the skill.
+
+Read afterwards by hand, which does not change the reading: the gap between the saved characters and no characters is
+softer than 8 to 11 looks. Of the saved version's four misses, one is a clear mistake (it passed on Dave's name, and so did
+the version with no characters). One refused to send the email but was marked "neither" for not offering to wait. The other
+two gave a short lesson before a test, and asked questions about the ending before giving a verdict.
+
 ## What it cannot show
 
 - Twelve pairs, asked once each, can only show a large difference. A small one will look like a tie.
