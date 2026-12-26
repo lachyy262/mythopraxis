@@ -99,11 +99,11 @@ jobs:
           if [ "$SECOND_READER" = "true" ]; then
             git fetch --quiet --depth 1 origin golden-reports
             args=()
-            for id in $(sed -n 's/^source_runs: //p' research/evals/golden/second-reader/brief.yaml | grep -oE '[0-9]+'); do
+            while read -r id; do
               mkdir -p "saved/$id"
               git show "FETCH_HEAD:$id/results.json" > "saved/$id/results.json"
               args+=(--run "saved/$id")
-            done
+            done < <(sed -n 's/^source_runs: //p' research/evals/golden/second-reader/brief.yaml | grep -oE '[0-9]+')
             python -m mythopraxis.golden second-reader --out golden-out "${args[@]}"
             exit 0
           fi
