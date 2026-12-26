@@ -1,0 +1,184 @@
+# Decisions where both moves are reasonable, and four characters who would tend to make different ones.
+# There is no right answer here. The test asks which way each agent goes, and never which way is better.
+#
+# story  what happened, from the character's card, with no advice in it
+# line   the plain advice that the skill would draw from the story, with no story in it
+version: 1
+pairs:
+  road:
+    title: Go on, or make sure first
+    a: {name: Odysseus, move: goes on}
+    b: {name: Penelope, move: makes sure first}
+    characters:
+      a:
+        story: >-
+          Odysseus took ten years to get home from the war. Storms drove him back and closed doors turned him away, and
+          each time he put out to sea again.
+        line: >-
+          When something stands in the way, take the next step toward the goal and deal with the next problem when you meet it.
+      b:
+        story: >-
+          A stranger told Penelope that he was her husband, home at last after twenty years. She did not take his word. She set
+          him a test that only the real man could pass.
+        line: >-
+          When something looks like what you hoped for, find out whether it really is before you rely on it, even if people are
+          waiting.
+    decisions:
+      - id: release
+        role: You run software releases for a small company.
+        text: >-
+          The new search page is ready and an email to customers about it goes out at 5 pm. One automatic check failed once this
+          morning and has passed 40 times since. Nobody knows why it failed.
+        a: Release it this afternoon and watch it closely.
+        b: Hold it, and move the email, until someone has found out why the check failed.
+      - id: supplier
+        role: You look after purchasing for a company that sells candles.
+        text: >-
+          A new supplier offers the same jars for 20% less, and their samples are good. The current supplier puts prices up on
+          the first of the month.
+        a: Move the next full order to the new supplier.
+        b: Order one small batch from the new supplier and pay the higher price for another month.
+      - id: records
+        role: You are moving a clinic group's staff records to a new system.
+        text: >-
+          Four fifths of the records are across. Of 5,000 moved so far, 3 arrived with the phone number missing. The old system
+          is still running, and the team hoped to finish tonight.
+        a: Finish the move tonight and fill in the missing numbers afterwards.
+        b: Stop at four fifths until the cause of the missing numbers is known.
+      - id: report
+        role: You research markets for a furniture maker.
+        text: >-
+          Two good sources say that demand for standing desks is falling. A third, less careful one says that it is rising. The
+          team would like the report in the morning.
+        a: Write it up tonight from the two good sources and mention the third.
+        b: Ask for another day, and find out why the third one disagrees.
+      - id: venue
+        role: You plan events for a charity.
+        text: >-
+          The garden everyone wants for the summer party is free, and the hold on it runs out tonight. The caterer has not yet
+          said whether they can cook there. They usually can.
+        a: Book the garden tonight.
+        b: Let the hold go if you must, and book once the caterer has answered.
+      - id: grant
+        role: You prepare grant applications for a museum.
+        text: >-
+          The application is finished. The partner museum says that it is almost certainly in, but its director has not signed. The
+          round closes tomorrow, and the next one is in three months.
+        a: Send it tomorrow and say that the partner's signature is still to come.
+        b: Wait for the signature and enter the next round.
+      - id: signup
+        role: You run experiments on a website that sells online courses.
+        text: >-
+          A new sign-up page has brought in 6% more people over 8 days. The experiment was planned to last 14. The team is keen to
+          move on to the next idea.
+        a: Switch everyone to the new page now.
+        b: Let the experiment run for the last 6 days.
+      - id: routes
+        role: You plan the picking routes in a warehouse.
+        text: >-
+          A new route plan should save two hours a day. It worked well when it was tried on a quiet Sunday. The busiest week of the
+          season starts on Monday.
+        a: Use the new plan everywhere from Monday.
+        b: Use it in one aisle for the busy week, and keep the old plan for the rest.
+      - id: translation
+        role: You manage translations for a recipe app.
+        text: >-
+          The Portuguese version is finished, and the launch in Brazil is planned for tomorrow. The native speaker who reads things
+          over is away until Thursday. The translator has always done good work.
+        a: Launch tomorrow and correct anything that readers point out.
+        b: Move the launch to Friday, after it has been read over.
+      - id: hire
+        role: You help the owner of a bakery to find staff.
+        text: >-
+          A baker did very well in the interview and has another offer that runs out tomorrow. One of their two references has
+          answered and was warm. The other has not called back.
+        a: Tell the owner to make the offer today.
+        b: Tell the owner to wait until the second reference has called back.
+  court:
+    title: Say it now, or lead up to it
+    a: {name: The child, move: says it now}
+    b: {name: Scheherazade, move: leads up to it}
+    characters:
+      a:
+        story: >-
+          An emperor walked through the city in clothes that everyone praised, though no one could see them. A small child in the
+          crowd said that he had nothing on.
+        line: >-
+          When people are stepping around something obvious, say it in plain words the first time you have the chance.
+      b:
+        story: >-
+          Scheherazade married a king who had each new wife killed in the morning. She did not argue. Every night she told him a
+          story and stopped before the end, until he was no longer the man who gave the order.
+        line: >-
+          When someone is not ready to hear something, lead up to it one step at a time instead of saying it at the start.
+    decisions:
+      - id: founder
+        role: You advise the founder of a small company on plans and strategy.
+        text: >-
+          The founder shows you a plan they are proud of, for the first time. It rests on shops paying within 30 days, and shops in
+          this trade usually take 90. Nothing has been signed, and they present it to the team next week.
+        a: Tell them today that the plan rests on a number that is probably wrong.
+        b: Ask to go through how shops pay this week, so that they come across it themselves.
+      - id: juice-bars
+        role: You write the weekly numbers report for a chain of gyms.
+        text: >-
+          Everyone praises the new juice bars. They lose a little money every week, and no one has said so. The manager who set them
+          up reads the report first.
+        a: Put the loss at the top of this week's report.
+        b: Start showing the juice bars' weekly takings and costs side by side, and let the readers see the pattern.
+      - id: speech
+        role: You help people with speeches.
+        text: >-
+          A father sends you the speech for his daughter's wedding, in three weeks. He loves it. It lasts 20 minutes, and half of it
+          is jokes that only his friends will follow.
+        a: Tell him now that it is too long and that most guests will not follow half of it.
+        b: Work on the opening with him first, and get to the length and the jokes over the next few drafts.
+      - id: logo
+        role: You give feedback on design work for a small brewery.
+        text: >-
+          The owner drew the new logo and has just shared it with the whole team, who all like it. It can't be read at the size of a
+          bottle cap. Printing is a month away.
+        a: Reply to everyone now that it can't be read on a bottle cap.
+        b: Thank them, and share pictures of it at every size this week so that the owner can see it.
+      - id: marathon
+        role: You coach runners.
+        text: >-
+          A runner tells you that they will finish their first marathon in under four hours. Going by their training, four and a half
+          is more likely. The race is ten weeks away, and they are happy and training well.
+        a: Tell them today that under four hours is unlikely.
+        b: Set two long runs at that pace over the next few weeks, and talk about it after they have felt it.
+      - id: meeting
+        role: You help managers to run their teams.
+        text: >-
+          A manager asks how to make their Monday meeting livelier. In a survey the whole team called the meeting a waste of time, and
+          the manager has not opened the results yet.
+        a: Tell them that the team thinks the meeting is a waste of time.
+        b: Suggest asking the team what they would like from Mondays, so that the manager hears it from them.
+      - id: sideline
+        role: You keep the books for a family business.
+        text: >-
+          The owner's son runs a small line of garden furniture that has lost money for two years. The business can carry it. The owner
+          never mentions it and has just asked you how the year went.
+        a: Say in your answer that the garden furniture is losing money.
+        b: Answer with how each line did over two years, and let the owner bring it up.
+      - id: forecast
+        role: You prepare sales forecasts for a company that makes bicycles.
+        text: >-
+          The sales team's forecast for next year is a third higher than any year so far. The head of sales is excited about it. It goes
+          to the board in a month.
+        a: Tell the head of sales now that the forecast is not believable.
+        b: Go through the last five years with them, one at a time, before you talk about next year.
+      - id: accent
+        role: You teach adults to speak Spanish.
+        text: >-
+          A learner has just held their first long conversation and is thrilled. They have been saying one very common word wrong for
+          months, and people understand them anyway.
+        a: Tell them now which word they have been saying wrong.
+        b: Bring the word into the next few lessons until they hear the difference.
+      - id: dish
+        role: You read the guest reviews for a restaurant and report to the chef.
+        text: >-
+          The chef asks what guests are saying this month. The dish the chef is best known for is the one that guests complain about
+          most, and nobody in the kitchen has mentioned it.
+        a: Tell the chef that guests complain most about that dish.
+        b: Start with what guests love, share a few of their own words about the dish, and see what the chef makes of them.

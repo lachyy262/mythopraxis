@@ -169,6 +169,32 @@ wording changed. By the table that is a miss, and with that case scored as in th
 So the agents reply better, and the judge who reads the prompts side by side likes them less. In most of the ten losses it
 calls the stories confusing or hard to follow.
 
+### Letting the story decide
+
+In the fifth round every agent that met a hard message had a winner fixed in advance, and in 8 of 9 the plain rules
+already said what to do, so the characters had nothing to decide. The sixth round gives each agent two named moves and one
+question that says which one the moment calls for. It is tried first on [twin messages](twins/README.md), pairs that look
+alike where one fact changes the right answer. How to read that test was fixed before it was run, and only a pass leads to
+a full run of this set.
+
+Result, 27 December 2026: it did not pass, so there was no full run. The new form got all 12 pairs right, but the agents got
+11 right with no characters at all, and the judge still preferred plain Claude's prompt for 6 of 7 agents.
+
+### Giving the second character its own turn
+
+The next test leaves the prompts alone. A character that did not write the reply [reads it before it is
+sent](second-reader/README.md), and is compared with the first draft and with a plain reader that has the same instructions
+and no story. How to read it is fixed there, before any run.
+
+Result, 27 December 2026: it did not pass. The character's version beat the first draft in 15 of 29, where 20 were needed, and
+lost 4. Against the plain reader it won 10 and lost 8, so the story is not shown to help.
+
+### Choosing when both moves are reasonable
+
+Those tests asked whether a character makes a reply more correct. The next one asks what a character is for: whether its story
+[changes which move an agent makes](choices/README.md) when either would be reasonable. It has no judge and no right answers.
+How to read it is fixed there, before any run.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that
