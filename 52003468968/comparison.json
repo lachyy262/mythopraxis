@@ -1,0 +1,27 @@
+{
+ "kind": "twins",
+ "right": {
+  "new": 12,
+  "saved": 8,
+  "question": 11,
+  "none": 11
+ },
+ "reads": {
+  "new": 1,
+  "saved": 1
+ },
+ "errors": 0,
+ "reading": {
+  "decides": false,
+  "reads": false,
+  "no_room": true,
+  "verdict": "Did not pass.",
+  "notes": [
+   "The agents got 11 of 12 pairs right with no characters, so these messages were too easy to show a gain."
+  ],
+  "pairs": 12,
+  "prompts": 7
+ },
+ "cost_usd": 2.8,
+ "source_run": "51439939538"
+}
