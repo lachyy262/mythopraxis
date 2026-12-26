@@ -1,0 +1,21 @@
+{
+ "kind": "second-reader",
+ "replies": 29,
+ "errors": 0,
+ "over_draft": 15,
+ "under_draft": 4,
+ "over_plain": 10,
+ "under_plain": 8,
+ "unchanged": 5,
+ "broken": 0,
+ "over_bare": 18,
+ "draft_over_bare": 14,
+ "against_bare": 29,
+ "cost_usd": 3.64,
+ "sources": [
+  "51199810301",
+  "51201602078",
+  "51439939538"
+ ],
+ "verdict": "Did not pass. A second reader does not clearly improve these replies."
+}
