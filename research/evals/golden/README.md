@@ -186,6 +186,9 @@ The next test leaves the prompts alone. A character that did not write the reply
 sent](second-reader/README.md), and is compared with the first draft and with a plain reader that has the same instructions
 and no story. How to read it is fixed there, before any run.
 
+Result, 27 December 2026: it did not pass. The character's version beat the first draft in 15 of 29, where 20 were needed, and
+lost 4. Against the plain reader it won 10 and lost 8, so the story is not shown to help.
+
 ## Running it
 
 In CI: [`.github/workflows/golden-eval.yml`](../../../.github/workflows/golden-eval.yml) runs on pushes to main that

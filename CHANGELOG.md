@@ -28,7 +28,7 @@ All notable project changes are documented here.
 - The golden set can now compare the same agents with and without their characters, on the same hard messages, judged blind in both orders. The reading was fixed before the run. The report also says so when answers get better but lean less on stories.
 - Characters now carry the judgment in the agents the skill builds: each one settles a decision the job leaves open, and the prompt tells what went wrong for them in the story as well as what they did well.
 - Added twin messages to the golden set: twelve pairs of near-identical messages where one fact changes the right answer, to test whether characters change what an agent decides. The first run did not pass, so the wording it tested stays out of the skill.
-- The golden set can now test a second reader: a character that did not write the reply reads it before it is sent, against the first draft and against a plain reader with the same instructions. The reading was fixed before the run.
+- The golden set can now test a second reader: a character that did not write the reply reads it before it is sent, against the first draft and against a plain reader with the same instructions. The first run did not pass, so it is not part of the skill.
 
 ## 0.2.0-alpha.2 - 2026-12-22
 
