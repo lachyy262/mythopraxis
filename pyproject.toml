@@ -35,7 +35,7 @@ audit = [
   "bandit>=1.9,<2",
 ]
 providers = [
-  "anthropic>=0.60,<2",
+  "anthropic>=0.60,<3",
   "openai>=1.100,<3",
 ]
 
